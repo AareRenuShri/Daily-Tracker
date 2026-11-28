@@ -1,14 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
+  Edit3,
   Flame,
   Plus,
+  RefreshCw,
   Sparkles,
   Trophy,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MoodType } from '../types';
-import { getDailySakhiQuote, KANHA_IMAGES } from '../data/kanhaAssets';
+import { DAILY_CHALLENGES, getDailySakhiQuote, KANHA_IMAGES } from '../data/kanhaAssets';
 import {
   formatReadableDate,
   formatShortDate,
@@ -75,8 +77,13 @@ export function HomePage({
   );
 
   const reflection = data.reflections[today] ?? { date: today, note: '', updatedAt: '' };
-  const challenge = getDailyChallengeForDate(today);
+  const defaultChallenge = getDailyChallengeForDate(today);
+  const activeChallenge =
+    DAILY_CHALLENGES.find((c) => c.id === reflection.challengeId) ?? defaultChallenge;
+  const challengeText = reflection.customChallengeTitle?.trim() || activeChallenge.title;
   const [noteDraft, setNoteDraft] = useState(reflection.note);
+  const [editingChallenge, setEditingChallenge] = useState(false);
+  const [challengeDraft, setChallengeDraft] = useState(challengeText);
 
   const allDone = summary.totalCount > 0 && summary.completionPercent === 100;
 
@@ -394,32 +401,108 @@ export function HomePage({
           />
 
           {/* Daily Challenge */}
-          <div className="rounded-3xl bg-[#FFF9E6] border border-[#F0DF9F] p-5 shadow-xs">
-            <div className="flex items-center justify-between mb-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-pixel text-[#7A6121]">
+          <div
+            className={`rounded-3xl border p-5 shadow-xs transition-all ${
+              reflection.challengeCompleted
+                ? 'bg-gradient-to-br from-[#D9EFE3]/75 to-[#F8EDC9]/70 border-[#9BD7B7]'
+                : 'bg-[#FFF9E6] border-[#F0DF9F]'
+            }`}
+          >
+            <div className="flex items-center justify-between mb-3">
+              <span className="inline-flex items-center gap-1.5 text-sm font-pixel text-[#7A6121]">
                 <Trophy className="w-4 h-4 text-[#D9A738]" />
-                Daily Challenge
+                Daily Side Quest
               </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-bold text-[#7A6121]">
-                +{challenge.xp} XP
-              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  title="Shuffle another quest"
+                  onClick={() => {
+                    const idx = DAILY_CHALLENGES.findIndex((c) => c.id === activeChallenge.id);
+                    const next = DAILY_CHALLENGES[(idx + 1) % DAILY_CHALLENGES.length];
+                    updateReflection(today, {
+                      challengeId: next.id,
+                      customChallengeTitle: '',
+                      challengeCompleted: false,
+                    });
+                    setChallengeDraft(next.title);
+                  }}
+                  className="p-1.5 rounded-xl bg-white/80 hover:bg-white text-[#7A6121] transition-colors"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  title="Write your own quest"
+                  onClick={() => {
+                    setChallengeDraft(challengeText);
+                    setEditingChallenge((v) => !v);
+                  }}
+                  className="p-1.5 rounded-xl bg-white/80 hover:bg-white text-[#7A6121] transition-colors"
+                >
+                  <Edit3 className="w-3.5 h-3.5" />
+                </button>
+                <span className="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-bold text-[#7A6121]">
+                  +{activeChallenge.xp} XP
+                </span>
+              </div>
             </div>
-            <p className="text-sm font-bold text-[#514D60]">{challenge.title}</p>
+
+            <div className="flex items-center gap-3.5">
+              <img
+                src={
+                  reflection.challengeCompleted
+                    ? KANHA_IMAGES.eatingMakhan
+                    : KANHA_IMAGES.potReach
+                }
+                alt="Kanha side quest"
+                className="w-16 h-16 object-contain shrink-0"
+              />
+              {editingChallenge ? (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    updateReflection(today, {
+                      customChallengeTitle: challengeDraft.trim() || activeChallenge.title,
+                    });
+                    setEditingChallenge(false);
+                  }}
+                  className="flex-1 flex gap-1.5"
+                >
+                  <input
+                    type="text"
+                    value={challengeDraft}
+                    onChange={(e) => setChallengeDraft(e.target.value)}
+                    placeholder="Write your own side quest..."
+                    className="flex-1 rounded-xl border border-[#EAD794] bg-white px-2.5 py-1.5 text-xs text-[#514D60] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="px-2.5 py-1.5 rounded-xl bg-[#D9A738] text-white text-xs font-bold"
+                  >
+                    Save
+                  </button>
+                </form>
+              ) : (
+                <p className="text-sm font-bold text-[#514D60] leading-snug">{challengeText}</p>
+              )}
+            </div>
+
             <button
               onClick={() =>
                 updateReflection(today, {
-                  challengeId: challenge.id,
+                  challengeId: activeChallenge.id,
                   challengeCompleted: !reflection.challengeCompleted,
                 })
               }
-              className={`mt-3 w-full py-2 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+              className={`mt-3.5 w-full py-2 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                 reflection.challengeCompleted
                   ? 'bg-[#9BD7B7] text-[#28563D]'
                   : 'bg-white hover:bg-[#F8EDC9] text-[#514D60] border border-[#EAD794]'
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
-              {reflection.challengeCompleted ? 'Challenge Completed!' : 'Mark Challenge Complete'}
+              {reflection.challengeCompleted ? 'Side Quest Complete! (+40 XP)' : 'Complete Side Quest'}
             </button>
           </div>
 

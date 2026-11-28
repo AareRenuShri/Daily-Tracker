@@ -74,6 +74,7 @@ export interface DailyReflection {
   mood?: MoodType;
   note: string;
   challengeId?: string;
+  customChallengeTitle?: string;
   challengeCompleted?: boolean;
   updatedAt: string;
 }

@@ -42,7 +42,12 @@ interface AppContextValue {
   ) => void;
   updateReflection: (
     dateKey: string,
-    updates: Partial<Pick<DailyReflection, 'mood' | 'note' | 'challengeCompleted' | 'challengeId'>>
+    updates: Partial<
+      Pick<
+        DailyReflection,
+        'mood' | 'note' | 'challengeCompleted' | 'challengeId' | 'customChallengeTitle'
+      >
+    >
   ) => void;
   updateProfile: (updates: Partial<UserProfile>) => void;
   loadStarterPack: () => void;
@@ -178,7 +183,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const updateReflection = (
     dateKey: string,
-    updates: Partial<Pick<DailyReflection, 'mood' | 'note' | 'challengeCompleted' | 'challengeId'>>
+    updates: Partial<
+      Pick<
+        DailyReflection,
+        'mood' | 'note' | 'challengeCompleted' | 'challengeId' | 'customChallengeTitle'
+      >
+    >
   ) => {
     setData((prev) => {
       const existing = prev.reflections[dateKey] ?? {
