@@ -5,6 +5,7 @@ let sharedAudioCtx: AudioContext | null = null;
 let loopTimerId: number | null = null;
 let isFluteLooping = false;
 let customAudioEl: HTMLAudioElement | null = null;
+let focusAmbientEl: HTMLAudioElement | null = null;
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -23,11 +24,19 @@ function getAudioContext(): AudioContext | null {
 
 export function unlockFluteAudio(): void {
   getAudioContext();
-  if (typeof window !== 'undefined' && !customAudioEl) {
-    const audio = new Audio('audio/flute.mp3');
-    audio.loop = true;
-    audio.preload = 'auto';
-    customAudioEl = audio;
+  if (typeof window !== 'undefined') {
+    if (!customAudioEl) {
+      const audio = new Audio('audio/flute.mp3');
+      audio.loop = true;
+      audio.preload = 'auto';
+      customAudioEl = audio;
+    }
+    if (!focusAmbientEl) {
+      const amb = new Audio('audio/focus-flute.mp3');
+      amb.loop = true;
+      amb.preload = 'metadata';
+      focusAmbientEl = amb;
+    }
   }
 }
 
@@ -163,12 +172,28 @@ export function startFluteLoop(): void {
   }
 }
 
+export function startFocusAmbientLoop(): void {
+  if (typeof window === 'undefined') return;
+  if (!focusAmbientEl) {
+    focusAmbientEl = new Audio('audio/focus-flute.mp3');
+  }
+  focusAmbientEl.loop = true;
+  focusAmbientEl.play().catch(() => {});
+}
+
+export function stopFocusAmbientLoop(): void {
+  if (focusAmbientEl) {
+    focusAmbientEl.pause();
+  }
+}
+
 export function stopFluteLoop(): void {
   isFluteLooping = false;
   if (customAudioEl) {
     customAudioEl.pause();
     customAudioEl.currentTime = 0;
   }
+  stopFocusAmbientLoop();
   if (loopTimerId !== null) {
     window.clearInterval(loopTimerId);
     loopTimerId = null;

@@ -5,7 +5,9 @@ import { FOCUS_BG_IMAGES, KANHA_IMAGES } from '../data/kanhaAssets';
 import {
   playFluteMelody,
   startFluteLoop,
+  startFocusAmbientLoop,
   stopFluteLoop,
+  stopFocusAmbientLoop,
   unlockFluteAudio,
 } from '../utils/fluteSound';
 
@@ -116,6 +118,7 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
     setSecondsLeft(0);
     setIsFullscreenFocus(true);
     setIsFluteRinging(true);
+    stopFocusAmbientLoop();
     startFluteLoop();
 
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
@@ -160,7 +163,7 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
       const remaining = Math.max(0, Math.ceil((endTimeMs! - Date.now()) / 1000));
       setEndTimeMs(null);
       setSecondsLeft(remaining);
-      stopFluteLoop();
+      stopFocusAmbientLoop();
     } else {
       const startSec = secondsLeft === 0 ? minutesSetting * 60 : secondsLeft;
       hasRungRef.current = false;
@@ -169,7 +172,7 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
       setBgIndex(getNextFocusBgIndex());
       setIsFullscreenFocus(true);
       if (playDuringFocus) {
-        startFluteLoop();
+        startFocusAmbientLoop();
       }
     }
   };
@@ -185,9 +188,9 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
     }
     if (running && !isFluteRinging) {
       if (next) {
-        startFluteLoop();
+        startFocusAmbientLoop();
       } else {
-        stopFluteLoop();
+        stopFocusAmbientLoop();
       }
     }
   };
