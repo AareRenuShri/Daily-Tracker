@@ -9,7 +9,7 @@ export const DEFAULT_DATA: AppData = {
     name: 'Friend',
     title: 'Cozy Explorer',
     bio: 'Taking one gentle, joyful step every day.',
-    avatar: '/images/kanha/kanha-crawling-happy.png',
+    avatar: 'images/kanha/kanha-crawling-happy.png',
     wakeTime: '07:00',
     sleepTime: '22:30',
     dailyGoalPercent: 80,

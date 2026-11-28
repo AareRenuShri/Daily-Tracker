@@ -24,7 +24,7 @@ function getAudioContext(): AudioContext | null {
 export function unlockFluteAudio(): void {
   getAudioContext();
   if (typeof window !== 'undefined' && !customAudioEl) {
-    const audio = new Audio('/audio/flute.mp3');
+    const audio = new Audio('audio/flute.mp3');
     audio.loop = true;
     audio.preload = 'auto';
     customAudioEl = audio;
@@ -94,7 +94,7 @@ function playFluteNote(
 export function playFluteMelody(): void {
   if (typeof window !== 'undefined') {
     if (!customAudioEl) {
-      customAudioEl = new Audio('/audio/flute.mp3');
+      customAudioEl = new Audio('audio/flute.mp3');
       customAudioEl.loop = false;
     } else {
       customAudioEl.loop = false;
@@ -148,7 +148,7 @@ export function startFluteLoop(): void {
 
   if (typeof window !== 'undefined') {
     if (!customAudioEl) {
-      customAudioEl = new Audio('/audio/flute.mp3');
+      customAudioEl = new Audio('audio/flute.mp3');
     }
     customAudioEl.loop = true;
     customAudioEl.currentTime = 0;

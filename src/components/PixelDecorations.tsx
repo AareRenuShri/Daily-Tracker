@@ -68,7 +68,7 @@ export function PixelFlower({ className = 'w-5 h-5' }: { className?: string }) {
 export function PixelPeacockFeather({ className = 'w-6 h-6' }: { className?: string }) {
   return (
     <img
-      src="/images/peacock-feather.png"
+      src="images/peacock-feather.png"
       alt="Peacock Feather"
       className={`${className} object-contain shrink-0`}
     />

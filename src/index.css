@@ -235,7 +235,7 @@ html.dark button.bg-\[\#B4A7EE\] {
 }
 
 /* Soft luminous glow behind Kanha illustrations in Oceanic Peacock Dark Mode */
-html.dark img[src*="/images/kanha/"],
+html.dark img[src*="images/kanha/"],
 html.dark img[src*="peacock-feather"] {
   filter: drop-shadow(0 0 12px rgba(255, 253, 248, 0.36));
 }
@@ -406,7 +406,7 @@ html.peacock textarea {
   border-color: #2DD4BF !important;
 }
 
-html.peacock img[src*="/images/kanha/"],
+html.peacock img[src*="images/kanha/"],
 html.peacock img[src*="peacock-feather"] {
   filter: drop-shadow(0 0 10px rgba(255, 253, 248, 0.35));
 }

@@ -144,7 +144,7 @@ function AppShell() {
             }`}
           >
             <img
-              src="/images/near_profile.jpg"
+              src="images/near_profile.jpg"
               alt="Divine Krishna"
               className="w-full h-auto object-contain block"
             />

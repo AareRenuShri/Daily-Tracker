@@ -433,7 +433,7 @@ export function SettingsPage() {
             }`}
           >
             <img
-              src="/images/near_profile.jpg"
+              src="images/near_profile.jpg"
               alt="Divine Krishna"
               className="w-full min-h-[480px] object-cover block"
             />
