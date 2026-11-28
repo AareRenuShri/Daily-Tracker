@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Maximize2, Minimize2, Music, Pause, Play, RotateCcw, Timer, Volume2, VolumeX } from 'lucide-react';
+import { Maximize2, Minimize2, Music, Pause, Play, RotateCcw, Timer, Upload, Volume2, VolumeX } from 'lucide-react';
 import { FOCUS_BG_IMAGES, KANHA_IMAGES } from '../data/kanhaAssets';
 import {
+  FluteTrackId,
   playFluteMelody,
+  setCustomUploadedAudioUrl,
   startFluteLoop,
   startFocusAmbientLoop,
   stopFluteLoop,
@@ -14,6 +16,8 @@ import {
 const TIMER_STORAGE_KEY = 'kanha_focus_timer_v1';
 const BG_INDEX_KEY = 'kanha_focus_bg_idx_v1';
 const PLAY_DURING_KEY = 'kanha_focus_play_during_v1';
+const FOCUS_TRACK_KEY = 'kanha_focus_track_v1';
+const END_TRACK_KEY = 'kanha_end_track_v1';
 
 interface PersistedTimer {
   minutesSetting: number;
@@ -81,6 +85,22 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
       return false;
     }
   });
+  const [focusTrack, setFocusTrack] = useState<FluteTrackId>(() => {
+    try {
+      return (localStorage.getItem(FOCUS_TRACK_KEY) as FluteTrackId) || 'peaceful-long';
+    } catch {
+      return 'peaceful-long';
+    }
+  });
+  const [endTrack, setEndTrack] = useState<FluteTrackId>(() => {
+    try {
+      return (localStorage.getItem(END_TRACK_KEY) as FluteTrackId) || 'little-krishna';
+    } catch {
+      return 'little-krishna';
+    }
+  });
+  const [customTrackName, setCustomTrackName] = useState<string>('');
+  const audioFileRef = useRef<HTMLInputElement>(null);
   const hasRungRef = useRef(false);
 
   const running = endTimeMs !== null;
@@ -119,7 +139,7 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
     setIsFullscreenFocus(true);
     setIsFluteRinging(true);
     stopFocusAmbientLoop();
-    startFluteLoop();
+    startFluteLoop(endTrack);
 
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
       new Notification('Kanha Quest — Focus Complete!', {
@@ -172,7 +192,7 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
       setBgIndex(getNextFocusBgIndex());
       setIsFullscreenFocus(true);
       if (playDuringFocus) {
-        startFocusAmbientLoop();
+        startFocusAmbientLoop(focusTrack);
       }
     }
   };
@@ -188,11 +208,44 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
     }
     if (running && !isFluteRinging) {
       if (next) {
-        startFocusAmbientLoop();
+        startFocusAmbientLoop(focusTrack);
       } else {
         stopFocusAmbientLoop();
       }
     }
+  };
+
+  const handleSelectFocusTrack = (t: FluteTrackId) => {
+    setFocusTrack(t);
+    try {
+      localStorage.setItem(FOCUS_TRACK_KEY, t);
+    } catch {
+      // ignore
+    }
+    if (running && playDuringFocus && !isFluteRinging) {
+      stopFocusAmbientLoop();
+      startFocusAmbientLoop(t);
+    }
+  };
+
+  const handleSelectEndTrack = (t: FluteTrackId) => {
+    setEndTrack(t);
+    try {
+      localStorage.setItem(END_TRACK_KEY, t);
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleCustomAudioUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setCustomUploadedAudioUrl(url);
+    setCustomTrackName(file.name);
+    handleSelectFocusTrack('custom');
+    handleSelectEndTrack('custom');
+    e.target.value = '';
   };
 
   const switchPreset = (m: number) => {
@@ -263,9 +316,9 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
               type="button"
               onClick={() => {
                 unlockFluteAudio();
-                playFluteMelody();
+                playFluteMelody(endTrack);
               }}
-              title="Preview Little Krishna flute"
+              title="Preview selected flute song"
               className="p-1.5 rounded-lg bg-[#F8EDC9]/70 hover:bg-[#F8EDC9] text-[#6E5B24] ml-0.5"
             >
               <Volume2 className="w-3.5 h-3.5" />
@@ -343,19 +396,65 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
           </button>
         )}
 
-        <div className="mt-3 flex items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={togglePlayDuringFocus}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-colors border ${
-              playDuringFocus
-                ? 'bg-[#D9EFE3] border-[#96CFAF] text-[#2B5D4A]'
-                : 'bg-[#F7F5FC] border-[#ECE8F6] text-[#7E7991]'
-            }`}
-          >
-            <Music className="w-3 h-3" />
-            {playDuringFocus ? 'Flute During Focus: ON' : 'Silent Focus (Flute at End)'}
-          </button>
+        <div className="mt-3 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={togglePlayDuringFocus}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-colors border ${
+                playDuringFocus
+                  ? 'bg-[#D9EFE3] border-[#96CFAF] text-[#2B5D4A]'
+                  : 'bg-[#F7F5FC] border-[#ECE8F6] text-[#7E7991]'
+              }`}
+            >
+              <Music className="w-3 h-3" />
+              {playDuringFocus ? 'Flute During Focus: ON' : 'Silent Focus (Flute at End)'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => audioFileRef.current?.click()}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF8FF] border border-[#E5DFF7] text-[#6B667C] hover:bg-[#F1ECFC]"
+              title="Pick an audio file from your computer"
+            >
+              <Upload className="w-3 h-3" />
+              {customTrackName ? `Custom: ${customTrackName.slice(0, 14)}` : 'Custom MP3'}
+            </button>
+            <input
+              ref={audioFileRef}
+              type="file"
+              accept="audio/*"
+              onChange={handleCustomAudioUpload}
+              className="hidden"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 text-[10px]">
+            <label className="block">
+              <span className="font-bold text-[#7E7991] block mb-0.5">During Focus Song</span>
+              <select
+                value={focusTrack}
+                onChange={(e) => handleSelectFocusTrack(e.target.value as FluteTrackId)}
+                className="w-full rounded-xl border border-[#E5E0F5] bg-[#FAF8FF] px-2 py-1 text-[11px] font-bold text-[#514D60]"
+              >
+                <option value="peaceful-long">Peaceful Long Flute</option>
+                <option value="little-krishna">Little Krishna Flute</option>
+                {customTrackName && <option value="custom">{customTrackName}</option>}
+              </select>
+            </label>
+            <label className="block">
+              <span className="font-bold text-[#7E7991] block mb-0.5">Timer End Chime</span>
+              <select
+                value={endTrack}
+                onChange={(e) => handleSelectEndTrack(e.target.value as FluteTrackId)}
+                className="w-full rounded-xl border border-[#E5E0F5] bg-[#FAF8FF] px-2 py-1 text-[11px] font-bold text-[#514D60]"
+              >
+                <option value="little-krishna">Little Krishna Flute</option>
+                <option value="peaceful-long">Peaceful Long Flute</option>
+                {customTrackName && <option value="custom">{customTrackName}</option>}
+              </select>
+            </label>
+          </div>
         </div>
 
         <div className="mt-2.5 h-1.5 w-full rounded-full bg-[#F1EEF9] overflow-hidden">

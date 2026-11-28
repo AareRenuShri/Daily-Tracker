@@ -1,11 +1,33 @@
 // Plays user-uploaded /audio/flute.mp3 (or .m4a/.wav) in a continuous loop,
 // with automatic fallback to synthesized Little Krishna Bansuri flute melody.
 
+export type FluteTrackId = 'little-krishna' | 'peaceful-long' | 'custom';
+
 let sharedAudioCtx: AudioContext | null = null;
 let loopTimerId: number | null = null;
 let isFluteLooping = false;
 let customAudioEl: HTMLAudioElement | null = null;
 let focusAmbientEl: HTMLAudioElement | null = null;
+let customUploadedUrl: string | null = null;
+
+export function setCustomUploadedAudioUrl(url: string | null): void {
+  customUploadedUrl = url;
+  if (focusAmbientEl) {
+    focusAmbientEl.pause();
+    focusAmbientEl = null;
+  }
+  if (customAudioEl) {
+    customAudioEl.pause();
+    customAudioEl = null;
+  }
+}
+
+export function resolveTrackSrc(track: FluteTrackId, fallbackSrc: string): string {
+  if (track === 'custom' && customUploadedUrl) return customUploadedUrl;
+  if (track === 'peaceful-long') return 'audio/focus-flute.mp3';
+  if (track === 'little-krishna') return 'audio/flute.mp3';
+  return fallbackSrc;
+}
 
 function getAudioContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -100,14 +122,14 @@ function playFluteNote(
   vibrato.stop(startTime + duration + 0.06);
 }
 
-export function playFluteMelody(): void {
+export function playFluteMelody(track: FluteTrackId = 'little-krishna'): void {
   if (typeof window !== 'undefined') {
-    if (!customAudioEl) {
-      customAudioEl = new Audio('audio/flute.mp3');
-      customAudioEl.loop = false;
-    } else {
-      customAudioEl.loop = false;
+    const src = resolveTrackSrc(track, 'audio/flute.mp3');
+    if (!customAudioEl || !customAudioEl.src.endsWith(src)) {
+      if (customAudioEl) customAudioEl.pause();
+      customAudioEl = new Audio(src);
     }
+    customAudioEl.loop = false;
     customAudioEl.currentTime = 0;
     customAudioEl.play().catch(() => {
       playSynthFluteMelody();
@@ -151,18 +173,19 @@ function startSynthFluteLoop(): void {
   }, 6450);
 }
 
-export function startFluteLoop(): void {
+export function startFluteLoop(track: FluteTrackId = 'little-krishna'): void {
   if (isFluteLooping) return;
   isFluteLooping = true;
 
   if (typeof window !== 'undefined') {
-    if (!customAudioEl) {
-      customAudioEl = new Audio('audio/flute.mp3');
+    const src = resolveTrackSrc(track, 'audio/flute.mp3');
+    if (!customAudioEl || !customAudioEl.src.endsWith(src)) {
+      if (customAudioEl) customAudioEl.pause();
+      customAudioEl = new Audio(src);
     }
     customAudioEl.loop = true;
     customAudioEl.currentTime = 0;
     customAudioEl.play().catch(() => {
-      // Fallback to synthesized Little Krishna flute if /audio/flute.mp3 is absent
       if (isFluteLooping && loopTimerId === null) {
         startSynthFluteLoop();
       }
@@ -172,10 +195,12 @@ export function startFluteLoop(): void {
   }
 }
 
-export function startFocusAmbientLoop(): void {
+export function startFocusAmbientLoop(track: FluteTrackId = 'peaceful-long'): void {
   if (typeof window === 'undefined') return;
-  if (!focusAmbientEl) {
-    focusAmbientEl = new Audio('audio/focus-flute.mp3');
+  const src = resolveTrackSrc(track, 'audio/focus-flute.mp3');
+  if (!focusAmbientEl || !focusAmbientEl.src.endsWith(src)) {
+    if (focusAmbientEl) focusAmbientEl.pause();
+    focusAmbientEl = new Audio(src);
   }
   focusAmbientEl.loop = true;
   focusAmbientEl.play().catch(() => {});
