@@ -1,0 +1,481 @@
+import React, { useMemo, useState } from 'react';
+import {
+  CheckCircle2,
+  Flame,
+  Plus,
+  Sparkles,
+  Trophy,
+} from 'lucide-react';
+import { useApp } from '../context/AppContext';
+import { MoodType } from '../types';
+import { getDailySakhiQuote, KANHA_IMAGES } from '../data/kanhaAssets';
+import {
+  formatReadableDate,
+  formatShortDate,
+  getGreeting,
+  getTodayKey,
+} from '../utils/dateUtils';
+import {
+  getDailyChallengeForDate,
+  getDaySummary,
+} from '../utils/analytics';
+import { CircularProgress } from '../components/Charts';
+import { KanhaCompanion } from '../components/KanhaCompanion';
+import { FocusTimerCard } from '../components/FocusTimerCard';
+import { TaskItemRow } from '../components/TaskItemRow';
+import { PixelFlower, PixelStar } from '../components/PixelDecorations';
+
+interface HomePageProps {
+  onOpenNewHabit: () => void;
+  onOpenNewExtraTask: () => void;
+  onOpenMissedModal: (target: {
+    kind: 'habit' | 'extra';
+    id: string;
+    dateKey: string;
+    title: string;
+    initialTag?: string;
+    initialText?: string;
+  }) => void;
+}
+
+const MOODS: Array<{ id: MoodType; emoji: string; label: string }> = [
+  { id: 'happy', emoji: '😊', label: 'Happy' },
+  { id: 'calm', emoji: '🌸', label: 'Calm' },
+  { id: 'grateful', emoji: '🙏', label: 'Grateful' },
+  { id: 'inspired', emoji: '✨', label: 'Inspired' },
+  { id: 'playful', emoji: '🦚', label: 'Playful' },
+  { id: 'focused', emoji: '🎯', label: 'Focused' },
+  { id: 'cozy', emoji: '🍵', label: 'Cozy' },
+  { id: 'tired', emoji: '😴', label: 'Tired' },
+  { id: 'anxious', emoji: '🌧️', label: 'Anxious' },
+  { id: 'stressed', emoji: '🫧', label: 'Stressed' },
+];
+
+export function HomePage({
+  onOpenNewHabit,
+  onOpenNewExtraTask,
+  onOpenMissedModal,
+}: HomePageProps) {
+  const {
+    data,
+    gamification,
+    setHabitStatus,
+    setExtraTaskStatus,
+    updateReflection,
+    loadStarterPack,
+  } = useApp();
+
+  const today = getTodayKey();
+  const greeting = getGreeting();
+  const summary = useMemo(() => getDaySummary(data, today), [data, today]);
+  const overdueTasks = useMemo(
+    () =>
+      data.extraTasks.filter((t) => t.date < today && t.status === 'pending'),
+    [data.extraTasks, today]
+  );
+
+  const reflection = data.reflections[today] ?? { date: today, note: '', updatedAt: '' };
+  const challenge = getDailyChallengeForDate(today);
+  const [noteDraft, setNoteDraft] = useState(reflection.note);
+
+  const allDone = summary.totalCount > 0 && summary.completionPercent === 100;
+
+  return (
+    <div className="space-y-6">
+      {/* Hero Banner */}
+      <div className="rounded-3xl bg-gradient-to-r from-[#DCD6F7]/70 via-[#F6DCE8]/55 to-[#D9EAF7]/70 border border-[#E5DFF7] p-5 sm:p-6 shadow-xs">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="flex items-center gap-4">
+            <img
+              src={
+                allDone
+                  ? KANHA_IMAGES.starJar
+                  : greeting.period === 'morning'
+                  ? KANHA_IMAGES.sunrise
+                  : greeting.period === 'night'
+                  ? KANHA_IMAGES.moonSleep
+                  : KANHA_IMAGES.crawlingHappy
+              }
+              alt="Kanha greeting"
+              className="w-28 h-28 sm:w-32 sm:h-32 object-contain shrink-0 drop-shadow-xs animate-float-slow"
+            />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#7E7991]">
+                {formatReadableDate(today)}
+              </p>
+              <h1 className="font-pixel text-lg sm:text-2xl text-[#514D60] mt-1">
+                {greeting.text}, {data.profile.name}!
+              </h1>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/80 text-xs font-bold text-[#514D60]">
+                  <PixelStar className="w-3.5 h-3.5" />
+                  Lvl {gamification.level} · {gamification.totalXP} XP
+                </span>
+                <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F8EDC9]/90 text-xs font-bold text-[#6E5B24]">
+                  <Flame className="w-3.5 h-3.5 text-[#D98B3A]" />
+                  {gamification.currentStreak} day streak
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Quick Progress & Add Buttons */}
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-4">
+            <div className="bg-white/85 rounded-3xl p-3 px-4 flex items-center gap-4 border border-white">
+              <CircularProgress percent={summary.completionPercent} size={88} stroke={9} label="Today" />
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+                <div>
+                  <span className="text-[#7E7991] block">Done</span>
+                  <strong className="text-sm text-[#4A8B68]">{summary.completedCount}</strong>
+                </div>
+                <div>
+                  <span className="text-[#7E7991] block">Pending</span>
+                  <strong className="text-sm text-[#6E5EC2]">{summary.pendingCount}</strong>
+                </div>
+                <div>
+                  <span className="text-[#7E7991] block">Missed</span>
+                  <strong className="text-sm text-[#B85A7C]">{summary.missedCount}</strong>
+                </div>
+                <div>
+                  <span className="text-[#7E7991] block">Skipped</span>
+                  <strong className="text-sm text-[#9A7B2C]">{summary.skippedCount}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex sm:flex-col gap-2">
+              <button
+                onClick={onOpenNewHabit}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#B4A7EE] hover:bg-[#A090E6] text-white text-xs font-bold shadow-xs transition-colors"
+              >
+                <Plus className="w-4 h-4" /> New Habit
+              </button>
+              <button
+                onClick={onOpenNewExtraTask}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white hover:bg-[#D9EAF7]/50 text-[#514D60] border border-[#DCE8F3] text-xs font-bold shadow-xs transition-colors"
+              >
+                <Plus className="w-4 h-4" /> Extra Task
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Daily Sakhi Quotation */}
+        {data.profile.showMotivationalQuotes && (
+          <div className="mt-4 rounded-2xl bg-white/80 border border-[#E7E2F7] px-4 py-3 flex items-center gap-3">
+            <img
+              src={KANHA_IMAGES.youveGotThis}
+              alt="Daily Sakhi Quote"
+              className="w-16 h-16 object-contain shrink-0"
+            />
+            <div className="min-w-0">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E6BC4] block">
+                Today&apos;s Sakhi Quote
+              </span>
+              <p className="font-pixel text-lg text-[#514D60] leading-snug">
+                “{getDailySakhiQuote(today)}”
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* All Done Celebration */}
+        {allDone && (
+          <div className="mt-4 rounded-2xl bg-[#D9EFE3]/85 border border-[#A5DEC0] px-4 py-3 flex items-center gap-3 animate-pop">
+            <Sparkles className="w-5 h-5 text-[#4A8B68] shrink-0" />
+            <p className="text-xs sm:text-sm font-bold text-[#356A4E]">
+              Yay! You completed 100% of today&apos;s quests! Bonus +50 XP unlocked!
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Main Two-Column Grid */}
+      <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+        {/* Left 2 Columns: Tasks */}
+        <div className="xl:col-span-2 space-y-6">
+          {/* Today's Recurring Habits */}
+          <section className="rounded-3xl bg-white border border-[#E7E2F7] p-5 shadow-xs">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <PixelFlower className="w-5 h-5" />
+                <h2 className="font-pixel text-sm text-[#514D60]">
+                  Today&apos;s Recurring Habits ({summary.habits.length})
+                </h2>
+              </div>
+              <button
+                onClick={onOpenNewHabit}
+                className="text-xs font-bold text-[#7E6BC4] hover:underline"
+              >
+                + Add Habit
+              </button>
+            </div>
+
+            {summary.habits.length === 0 ? (
+              <div className="rounded-2xl bg-[#FAF8FF] border border-dashed border-[#DCD6F7] p-6 text-center">
+                <img
+                  src={KANHA_IMAGES.basket}
+                  alt="Empty habits"
+                  className="w-20 h-20 object-contain mx-auto mb-2"
+                />
+                <p className="font-pixel text-xs text-[#514D60]">No habits scheduled for today</p>
+                <p className="text-xs text-[#7E7991] mt-1 max-w-sm mx-auto">
+                  Add your own daily habits (like studying, coding, or drinking water), or try our cozy starter pack.
+                </p>
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
+                  <button
+                    onClick={onOpenNewHabit}
+                    className="px-4 py-2 rounded-2xl bg-[#B4A7EE] text-white text-xs font-bold hover:bg-[#A090E6]"
+                  >
+                    Create First Habit
+                  </button>
+                  {data.habits.length === 0 && (
+                    <button
+                      onClick={loadStarterPack}
+                      className="px-4 py-2 rounded-2xl bg-[#D9EFE3] text-[#356A4E] text-xs font-bold hover:bg-[#C6E8D5]"
+                    >
+                      Load Starter Habits
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {summary.habits.map(({ habit, status, log }) => (
+                  <TaskItemRow
+                    key={habit.id}
+                    title={habit.name}
+                    subtitle={[habit.target, habit.description].filter(Boolean).join(' · ')}
+                    category={habit.category}
+                    priority={habit.priority}
+                    status={status}
+                    timeLabel={habit.preferredTime}
+                    tintColor={habit.color}
+                    missedReasonTag={log?.missedReasonTag}
+                    missedReasonText={log?.missedReasonText}
+                    onComplete={() => setHabitStatus(habit.id, today, 'completed')}
+                    onMarkMissed={() =>
+                      onOpenMissedModal({
+                        kind: 'habit',
+                        id: habit.id,
+                        dateKey: today,
+                        title: habit.name,
+                        initialTag: log?.missedReasonTag,
+                        initialText: log?.missedReasonText,
+                      })
+                    }
+                    onSkip={() => setHabitStatus(habit.id, today, 'skipped')}
+                    onResetPending={() => setHabitStatus(habit.id, today, 'pending')}
+                    onEditReason={() =>
+                      onOpenMissedModal({
+                        kind: 'habit',
+                        id: habit.id,
+                        dateKey: today,
+                        title: habit.name,
+                        initialTag: log?.missedReasonTag,
+                        initialText: log?.missedReasonText,
+                      })
+                    }
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Today's Extra Tasks + Overdue */}
+          <section className="rounded-3xl bg-white border border-[#DCE8F3] p-5 shadow-xs">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <PixelStar className="w-4 h-4" />
+                <h2 className="font-pixel text-sm text-[#514D60]">
+                  Today&apos;s Extra Tasks ({summary.extraTasks.length + overdueTasks.length})
+                </h2>
+              </div>
+              <button
+                onClick={onOpenNewExtraTask}
+                className="text-xs font-bold text-[#5A8FBC] hover:underline"
+              >
+                + Add Extra Task
+              </button>
+            </div>
+
+            {summary.extraTasks.length === 0 && overdueTasks.length === 0 ? (
+              <div className="rounded-2xl bg-[#F7FBFF] border border-dashed border-[#D9EAF7] p-5 flex items-center gap-4">
+                <img
+                  src={KANHA_IMAGES.daisy}
+                  alt="Kanha daisy"
+                  className="w-16 h-16 object-contain shrink-0"
+                />
+                <div>
+                  <p className="text-sm font-bold text-[#514D60]">No extra tasks for today</p>
+                  <p className="text-xs text-[#7E7991] mt-0.5">
+                    Add one-time assignments, meetings, or milestones for any specific date.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {overdueTasks.map((t) => (
+                  <TaskItemRow
+                    key={t.id}
+                    title={t.title}
+                    subtitle={t.description}
+                    category={t.category}
+                    priority={t.priority}
+                    status={t.status}
+                    timeLabel={t.deadline}
+                    badgeText={`Overdue · ${formatShortDate(t.date)}`}
+                    tintColor="#F6DCE8"
+                    onComplete={() => setExtraTaskStatus(t.id, 'completed')}
+                    onMarkMissed={() =>
+                      onOpenMissedModal({
+                        kind: 'extra',
+                        id: t.id,
+                        dateKey: t.date,
+                        title: t.title,
+                        initialTag: t.missedReasonTag,
+                        initialText: t.missedReasonText,
+                      })
+                    }
+                    onSkip={() => setExtraTaskStatus(t.id, 'skipped')}
+                    onResetPending={() => setExtraTaskStatus(t.id, 'pending')}
+                  />
+                ))}
+                {summary.extraTasks.map((t) => (
+                  <TaskItemRow
+                    key={t.id}
+                    title={t.title}
+                    subtitle={t.description}
+                    category={t.category}
+                    priority={t.priority}
+                    status={t.status}
+                    timeLabel={t.deadline}
+                    tintColor="#D9EAF7"
+                    missedReasonTag={t.missedReasonTag}
+                    missedReasonText={t.missedReasonText}
+                    onComplete={() => setExtraTaskStatus(t.id, 'completed')}
+                    onMarkMissed={() =>
+                      onOpenMissedModal({
+                        kind: 'extra',
+                        id: t.id,
+                        dateKey: t.date,
+                        title: t.title,
+                        initialTag: t.missedReasonTag,
+                        initialText: t.missedReasonText,
+                      })
+                    }
+                    onSkip={() => setExtraTaskStatus(t.id, 'skipped')}
+                    onResetPending={() => setExtraTaskStatus(t.id, 'pending')}
+                    onEditReason={() =>
+                      onOpenMissedModal({
+                        kind: 'extra',
+                        id: t.id,
+                        dateKey: t.date,
+                        title: t.title,
+                        initialTag: t.missedReasonTag,
+                        initialText: t.missedReasonText,
+                      })
+                    }
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        </div>
+
+        {/* Right Column: Companion, Challenge, Timer, Mood & Notes */}
+        <div className="space-y-5">
+          <KanhaCompanion
+            companionName={data.profile.companionName}
+            completionPercent={summary.completionPercent}
+            totalCount={summary.totalCount}
+            completedCount={summary.completedCount}
+            streak={gamification.currentStreak}
+          />
+
+          {/* Daily Challenge */}
+          <div className="rounded-3xl bg-[#FFF9E6] border border-[#F0DF9F] p-5 shadow-xs">
+            <div className="flex items-center justify-between mb-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-pixel text-[#7A6121]">
+                <Trophy className="w-4 h-4 text-[#D9A738]" />
+                Daily Challenge
+              </span>
+              <span className="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-bold text-[#7A6121]">
+                +{challenge.xp} XP
+              </span>
+            </div>
+            <p className="text-sm font-bold text-[#514D60]">{challenge.title}</p>
+            <button
+              onClick={() =>
+                updateReflection(today, {
+                  challengeId: challenge.id,
+                  challengeCompleted: !reflection.challengeCompleted,
+                })
+              }
+              className={`mt-3 w-full py-2 rounded-2xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                reflection.challengeCompleted
+                  ? 'bg-[#9BD7B7] text-[#28563D]'
+                  : 'bg-white hover:bg-[#F8EDC9] text-[#514D60] border border-[#EAD794]'
+              }`}
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              {reflection.challengeCompleted ? 'Challenge Completed!' : 'Mark Challenge Complete'}
+            </button>
+          </div>
+
+          <FocusTimerCard defaultMinutes={data.profile.pomodoroMinutes} />
+
+          {/* Mood & Daily Journal */}
+          <div className="rounded-3xl bg-white border border-[#F6DCE8] p-5 shadow-xs">
+            <div className="flex items-center gap-2.5 mb-3">
+              <img
+                src={KANHA_IMAGES.stillHere}
+                alt="Kanha reflection"
+                className="w-14 h-14 object-contain"
+              />
+              <div>
+                <h3 className="font-pixel text-xs text-[#514D60]">Mood &amp; Daily Notes</h3>
+                <p className="text-[11px] text-[#7E7991]">How are you feeling today?</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-5 gap-1.5 mb-3">
+              {MOODS.map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => updateReflection(today, { mood: m.id })}
+                  title={m.label}
+                  className={`flex-1 py-1.5 rounded-xl text-center transition-all border ${
+                    reflection.mood === m.id
+                      ? 'bg-[#F6DCE8] border-[#DFAAC2] scale-105'
+                      : 'bg-[#FAF8FC] border-transparent hover:bg-[#F6DCE8]/40'
+                  }`}
+                >
+                  <span className="text-base block">{m.emoji}</span>
+                  <span className="text-[9px] font-bold text-[#6B667C]">{m.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <textarea
+              rows={3}
+              value={noteDraft}
+              onChange={(e) => setNoteDraft(e.target.value)}
+              onBlur={() => updateReflection(today, { note: noteDraft })}
+              placeholder="Write a cozy note, win, or reflection for today..."
+              className="w-full rounded-2xl border border-[#F1DCE6] bg-[#FFFDF8] px-3 py-2 text-xs text-[#514D60] placeholder-[#A8A3BA] focus:outline-none focus:ring-2 focus:ring-[#F6DCE8]"
+            />
+            <div className="mt-2 flex justify-end">
+              <button
+                onClick={() => updateReflection(today, { note: noteDraft })}
+                className="px-3 py-1 rounded-xl bg-[#F6DCE8] hover:bg-[#ECC8D9] text-[11px] font-bold text-[#514D60]"
+              >
+                Save Note
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

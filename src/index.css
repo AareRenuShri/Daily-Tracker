@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --lavender: #DCD6F7;
+    --pink: #F6DCE8;
+    --baby-blue: #D9EAF7;
+    --mint: #D9EFE3;
+    --butter: #F8EDC9;
+    --cream: #FFFDF8;
+    --ink: #514D60;
+    --ink-soft: #7E7991;
+  }
+
+  html {
+    font-size: 17px;
+  }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FFFDF8;
+    color: #514D60;
+    overflow-x: hidden;
+  }
+}
+
+.font-pixel {
+  font-family: 'Dancing Script', cursive;
+  letter-spacing: 0.015em;
+  font-size: 1.15em;
+}
+
+/* Cozy subtle animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes popCelebrate {
+  0% { transform: scale(0.88); opacity: 0.7; }
+  50% { transform: scale(1.06); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes sparkleDrift {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
+
+.animate-pop {
+  animation: popCelebrate 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-sparkle {
+  animation: sparkleDrift 0.9s ease-out forwards;
+}
+
+/* Custom soft scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFDF8;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCD6F7;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C5BCEE;
+}
+
+/* Oceanic Blue Blur + Peacock Feather Dark Mode */
+html.dark body {
+  background-color: #061322;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.24) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(37, 99, 235, 0.26) 0%, transparent 44%),
+    radial-gradient(circle at 75% 82%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(56, 189, 248, 0.18) 0%, transparent 40%);
+  background-attachment: fixed;
+  color: #EBF6FA;
+}
+
+html.dark .bg-\[\#FFFDF8\],
+html.dark .bg-\[\#FFFDF8\]\/95 {
+  background-color: rgba(7, 22, 38, 0.85) !important;
+}
+
+html.dark .bg-\[\#FAF8FF\],
+html.dark .bg-\[\#FAF8FD\],
+html.dark .bg-\[\#FAF8FC\],
+html.dark .bg-\[\#F8F6FC\],
+html.dark .bg-\[\#F7F5FC\],
+html.dark .bg-\[\#F7F5FA\],
+html.dark .bg-\[\#F5F2FC\] {
+  background-color: rgba(12, 36, 58, 0.78) !important;
+  backdrop-filter: blur(14px);
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80 {
+  background-color: rgba(11, 32, 52, 0.74) !important;
+  backdrop-filter: blur(16px);
+}
+
+html.dark .border-\[\#E7E2F7\],
+html.dark .border-\[\#EFEBF9\],
+html.dark .border-\[\#ECE8F6\],
+html.dark .border-\[\#E5DFF7\],
+html.dark .border-\[\#E5E0F5\],
+html.dark .border-\[\#DCE8F3\],
+html.dark .border-\[\#D4E4F2\],
+html.dark .border-\[\#D4E9DF\],
+html.dark .border-\[\#F6DCE8\] {
+  border-color: rgba(72, 202, 228, 0.24) !important;
+}
+
+html.dark .text-\[\#514D60\],
+html.dark .text-\[\#514D60\]\/80,
+html.dark .text-\[\#356A4E\],
+html.dark .text-\[\#6E5B24\],
+html.dark .text-\[\#7A6121\],
+html.dark .text-\[\#2B5D4A\],
+html.dark .text-\[\#2F6347\],
+html.dark .text-\[\#28563D\] {
+  color: #EBF6FA !important;
+}
+
+html.dark .text-\[\#7E7991\],
+html.dark .text-\[\#6B667C\],
+html.dark .text-\[\#8B869E\],
+html.dark .text-\[\#8D88A0\] {
+  color: #A8D4E6 !important;
+}
+
+html.dark .text-\[\#4A8B68\] { color: #7EE2B8 !important; }
+html.dark .text-\[\#6E5EC2\],
+html.dark .text-\[\#7E6BC4\] { color: #A5D8FF !important; }
+html.dark .text-\[\#B85A7C\],
+html.dark .text-\[\#9A4E6E\],
+html.dark .text-\[\#8E3F61\] { color: #F7A8C4 !important; }
+html.dark .text-\[\#9A7B2C\],
+html.dark .text-\[\#9A7421\] { color: #F7D98C !important; }
+html.dark .text-\[\#3F6A8E\],
+html.dark .text-\[\#5A8FBC\],
+html.dark .text-\[\#4C6D8A\] { color: #8ED4F7 !important; }
+
+/* Oceanic Peacock Dark Mode — darken pastel pills & cards so light text is always crisp */
+html.dark .bg-\[\#DCD6F7\],
+html.dark .bg-\[\#DCD6F7\]\/80,
+html.dark .bg-\[\#DCD6F7\]\/70,
+html.dark .bg-\[\#DCD6F7\]\/50,
+html.dark .bg-\[\#DCD6F7\]\/45,
+html.dark .bg-\[\#DCD6F7\]\/40,
+html.dark .bg-\[\#DCD6F7\]\/35,
+html.dark .bg-\[\#F3F0FA\],
+html.dark .bg-\[\#F2EFF9\],
+html.dark .bg-\[\#F1EEF9\],
+html.dark .bg-\[\#ECE8F6\] {
+  background-color: rgba(24, 64, 96, 0.78) !important;
+}
+
+html.dark .bg-\[\#D9EAF7\],
+html.dark .bg-\[\#D9EAF7\]\/70,
+html.dark .bg-\[\#D9EAF7\]\/55 {
+  background-color: rgba(18, 72, 104, 0.78) !important;
+}
+
+html.dark .bg-\[\#D9EFE3\],
+html.dark .bg-\[\#D9EFE3\]\/85,
+html.dark .bg-\[\#D9EFE3\]\/45,
+html.dark .bg-\[\#D9EFE3\]\/35 {
+  background-color: rgba(18, 82, 76, 0.76) !important;
+}
+
+html.dark .bg-\[\#F8EDC9\],
+html.dark .bg-\[\#F8EDC9\]\/90,
+html.dark .bg-\[\#F8EDC9\]\/70,
+html.dark .bg-\[\#F8EDC9\]\/55,
+html.dark .bg-\[\#F8EDC9\]\/35,
+html.dark .bg-\[\#FFF9E6\] {
+  background-color: rgba(74, 62, 26, 0.78) !important;
+}
+
+html.dark .bg-\[\#F6DCE8\],
+html.dark .bg-\[\#F6DCE8\]\/65,
+html.dark .bg-\[\#F6DCE8\]\/60,
+html.dark .bg-\[\#F6DCE8\]\/45,
+html.dark .bg-\[\#F6DCE8\]\/30,
+html.dark .bg-\[\#FFF6FA\],
+html.dark .bg-\[\#FFF3F7\] {
+  background-color: rgba(74, 34, 58, 0.75) !important;
+}
+
+html.dark .from-\[\#DCD6F7\]\/70,
+html.dark .from-\[\#DCD6F7\]\/75,
+html.dark .from-\[\#D9EFE3\]\/70,
+html.dark .from-\[\#D9EAF7\]\/75,
+html.dark .from-\[\#F6DCE8\]\/65,
+html.dark .from-\[\#F6DCE8\]\/45,
+html.dark .from-\[\#F8EDC9\]\/65,
+html.dark .from-\[\#F8EDC9\]\/55,
+html.dark .from-\[\#D9EFE3\]\/55,
+html.dark .from-\[\#D9EAF7\]\/55 {
+  --tw-gradient-from: rgba(14, 52, 82, 0.82) !important;
+}
+
+html.dark .to-\[\#D9EAF7\]\/70,
+html.dark .to-\[\#DCD6F7\]\/60,
+html.dark .to-\[\#F8EDC9\]\/60,
+html.dark .to-\[\#D9EFE3\]\/70,
+html.dark .to-\[\#F6DCE8\]\/70,
+html.dark .to-\[\#DCD6F7\]\/65,
+html.dark .to-\[\#D9EAF7\]\/65,
+html.dark .to-\[\#DCD6F7\]\/35,
+html.dark .to-\[\#D9EFE3\]\/55,
+html.dark .to-\[\#D9EAF7\]\/45,
+html.dark .to-\[\#DCD6F7\]\/40,
+html.dark .to-\[\#F6DCE8\]\/40 {
+  --tw-gradient-to: rgba(14, 72, 74, 0.78) !important;
+}
+
+html.dark .bg-\[\#B4A7EE\],
+html.dark button.bg-\[\#B4A7EE\] {
+  background-color: #1D6F8A !important;
+  color: #FFFFFF !important;
+}
+
+/* Soft luminous glow behind Kanha illustrations in Oceanic Peacock Dark Mode */
+html.dark img[src*="/images/kanha/"],
+html.dark img[src*="peacock-feather"] {
+  filter: drop-shadow(0 0 12px rgba(255, 253, 248, 0.36));
+}
+
+/* =========================================================
+   Thick Peacock Feather Mode (Vibrant Multi-Color Jewel Blend)
+   ========================================================= */
+html.peacock body {
+  background-color: #064E3B;
+  background-image:
+    radial-gradient(circle at 10% 15%, rgba(16, 185, 129, 0.52) 0%, transparent 45%),
+    radial-gradient(circle at 88% 12%, rgba(109, 40, 217, 0.58) 0%, transparent 46%),
+    radial-gradient(circle at 80% 85%, rgba(190, 24, 93, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(14, 165, 233, 0.48) 0%, transparent 48%),
+    linear-gradient(135deg, #065F46 0%, #0E7490 36%, #1E40AF 72%, #5B21B6 100%);
+  background-attachment: fixed;
+  color: #FFFFFF;
+}
+
+html.peacock .bg-\[\#FFFDF8\],
+html.peacock .bg-\[\#FFFDF8\]\/95 {
+  background: linear-gradient(160deg, rgba(6, 78, 59, 0.92) 0%, rgba(14, 116, 144, 0.90) 52%, rgba(49, 46, 129, 0.92) 100%) !important;
+}
+
+html.peacock .bg-\[\#FAF8FF\],
+html.peacock .bg-\[\#FAF8FD\],
+html.peacock .bg-\[\#FAF8FC\],
+html.peacock .bg-\[\#F8F6FC\],
+html.peacock .bg-\[\#F7F5FC\],
+html.peacock .bg-\[\#F7F5FA\],
+html.peacock .bg-\[\#F5F2FC\] {
+  background: linear-gradient(155deg, rgba(6, 95, 70, 0.88) 0%, rgba(14, 116, 144, 0.86) 50%, rgba(76, 29, 149, 0.86) 100%) !important;
+}
+
+html.peacock .bg-white,
+html.peacock .bg-white\/85,
+html.peacock .bg-white\/80 {
+  background: linear-gradient(135deg, rgba(8, 104, 88, 0.90) 0%, rgba(14, 116, 144, 0.88) 50%, rgba(67, 56, 202, 0.86) 100%) !important;
+}
+
+html.peacock .border-\[\#E7E2F7\],
+html.peacock .border-\[\#EFEBF9\],
+html.peacock .border-\[\#ECE8F6\],
+html.peacock .border-\[\#E5DFF7\],
+html.peacock .border-\[\#E5E0F5\],
+html.peacock .border-\[\#DCE8F3\],
+html.peacock .border-\[\#D4E4F2\],
+html.peacock .border-\[\#D4E9DF\],
+html.peacock .border-\[\#F6DCE8\] {
+  border-color: #14B8A6 !important;
+}
+
+html.peacock .text-\[\#514D60\],
+html.peacock .text-\[\#514D60\]\/80,
+html.peacock .text-\[\#356A4E\],
+html.peacock .text-\[\#6E5B24\],
+html.peacock .text-\[\#7A6121\],
+html.peacock .text-\[\#2B5D4A\],
+html.peacock .text-\[\#2F6347\],
+html.peacock .text-\[\#28563D\] {
+  color: #FFFFFF !important;
+}
+
+html.peacock .text-\[\#7E7991\],
+html.peacock .text-\[\#6B667C\],
+html.peacock .text-\[\#8B869E\],
+html.peacock .text-\[\#8D88A0\] {
+  color: #A7F3D0 !important;
+}
+
+html.peacock .text-\[\#4A8B68\] { color: #34D399 !important; }
+html.peacock .text-\[\#6E5EC2\],
+html.peacock .text-\[\#7E6BC4\] { color: #FDE68A !important; }
+html.peacock .text-\[\#B85A7C\],
+html.peacock .text-\[\#9A4E6E\],
+html.peacock .text-\[\#8E3F61\] { color: #FDA4AF !important; }
+html.peacock .text-\[\#9A7B2C\],
+html.peacock .text-\[\#9A7421\] { color: #FCD34D !important; }
+html.peacock .text-\[\#3F6A8E\],
+html.peacock .text-\[\#5A8FBC\],
+html.peacock .text-\[\#4C6D8A\] { color: #67E8F9 !important; }
+
+html.peacock .bg-\[\#DCD6F7\],
+html.peacock .bg-\[\#DCD6F7\]\/80,
+html.peacock .bg-\[\#DCD6F7\]\/70,
+html.peacock .bg-\[\#DCD6F7\]\/50,
+html.peacock .bg-\[\#DCD6F7\]\/45,
+html.peacock .bg-\[\#DCD6F7\]\/40,
+html.peacock .bg-\[\#DCD6F7\]\/35,
+html.peacock .bg-\[\#F3F0FA\],
+html.peacock .bg-\[\#F2EFF9\],
+html.peacock .bg-\[\#F1EEF9\],
+html.peacock .bg-\[\#ECE8F6\] {
+  background-color: #4C1D95 !important;
+}
+
+html.peacock .bg-\[\#D9EAF7\],
+html.peacock .bg-\[\#D9EAF7\]\/70,
+html.peacock .bg-\[\#D9EAF7\]\/55 {
+  background-color: #1E40AF !important;
+}
+
+html.peacock .bg-\[\#D9EFE3\],
+html.peacock .bg-\[\#D9EFE3\]\/85,
+html.peacock .bg-\[\#D9EFE3\]\/45,
+html.peacock .bg-\[\#D9EFE3\]\/35 {
+  background-color: #047857 !important;
+}
+
+html.peacock .bg-\[\#F8EDC9\],
+html.peacock .bg-\[\#F8EDC9\]\/90,
+html.peacock .bg-\[\#F8EDC9\]\/70,
+html.peacock .bg-\[\#F8EDC9\]\/55,
+html.peacock .bg-\[\#F8EDC9\]\/35,
+html.peacock .bg-\[\#FFF9E6\] {
+  background-color: #B45309 !important;
+}
+
+html.peacock .bg-\[\#F6DCE8\],
+html.peacock .bg-\[\#F6DCE8\]\/65,
+html.peacock .bg-\[\#F6DCE8\]\/60,
+html.peacock .bg-\[\#F6DCE8\]\/45,
+html.peacock .bg-\[\#F6DCE8\]\/30,
+html.peacock .bg-\[\#FFF6FA\],
+html.peacock .bg-\[\#FFF3F7\] {
+  background-color: #9D174D !important;
+}
+
+html.peacock .bg-\[\#B4A7EE\],
+html.peacock button.bg-\[\#B4A7EE\] {
+  background-color: #D97706 !important;
+  color: #FFFFFF !important;
+}
+
+html.peacock .from-\[\#DCD6F7\]\/70,
+html.peacock .from-\[\#DCD6F7\]\/75,
+html.peacock .from-\[\#D9EFE3\]\/70,
+html.peacock .from-\[\#D9EAF7\]\/75,
+html.peacock .from-\[\#F6DCE8\]\/65,
+html.peacock .from-\[\#F6DCE8\]\/45,
+html.peacock .from-\[\#F8EDC9\]\/65,
+html.peacock .from-\[\#F8EDC9\]\/55,
+html.peacock .from-\[\#D9EFE3\]\/55,
+html.peacock .from-\[\#D9EAF7\]\/55 {
+  --tw-gradient-from: #0F766E !important;
+}
+
+html.peacock .to-\[\#D9EAF7\]\/70,
+html.peacock .to-\[\#DCD6F7\]\/60,
+html.peacock .to-\[\#F8EDC9\]\/60,
+html.peacock .to-\[\#D9EFE3\]\/70,
+html.peacock .to-\[\#F6DCE8\]\/70,
+html.peacock .to-\[\#DCD6F7\]\/65,
+html.peacock .to-\[\#D9EAF7\]\/65,
+html.peacock .to-\[\#DCD6F7\]\/35,
+html.peacock .to-\[\#D9EFE3\]\/55,
+html.peacock .to-\[\#D9EAF7\]\/45,
+html.peacock .to-\[\#DCD6F7\]\/40,
+html.peacock .to-\[\#F6DCE8\]\/40 {
+  --tw-gradient-to: #3730A3 !important;
+}
+
+html.peacock input,
+html.peacock select,
+html.peacock textarea {
+  background-color: #063847 !important;
+  color: #FFFFFF !important;
+  border-color: #2DD4BF !important;
+}
+
+html.peacock img[src*="/images/kanha/"],
+html.peacock img[src*="peacock-feather"] {
+  filter: drop-shadow(0 0 10px rgba(255, 253, 248, 0.35));
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: rgba(8, 25, 42, 0.85) !important;
+  color: #EBF6FA !important;
+  border-color: rgba(72, 202, 228, 0.3) !important;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #061322;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1B5E7A;
+}
