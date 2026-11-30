@@ -213,18 +213,18 @@ export const LEVEL_NICKNAMES = [
 ] as const;
 
 export const PIXEL_LEVEL_NICKNAMES = [
-  'Tiny Sprout',
-  'Cozy Pebble',
-  'Starlight Seeker',
-  'Sunny Dewdrop',
-  'Pixel Dreamer',
-  'Clover Explorer',
-  'Moonbeam Reader',
-  'Honeybee Scholar',
-  'Cloud Hopper',
-  'Golden Firefly',
-  'Meadow Keeper',
-  'Velvet Twilight',
+  'Pixel Initiate',
+  'Quest Runner',
+  'Starlight Ranger',
+  'Arcade Strategist',
+  'Emerald Knight',
+  'Dungeon Scholar',
+  'Crystal Sage',
+  'Skyward Explorer',
+  'Shadow Tactician',
+  'Golden Paladin',
+  'Aurora Vanguard',
+  'Mythic Legend',
 ] as const;
 
 export function getLevelNickname(level: number, kanhaMode = false): string {

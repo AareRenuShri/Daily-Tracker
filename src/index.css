@@ -25,7 +25,7 @@
 }
 
 .font-pixel {
-  font-family: 'Silkscreen', monospace;
+  font-family: 'Pixelify Sans', sans-serif;
   letter-spacing: 0.01em;
 }
 
@@ -104,6 +104,8 @@ html.dark .bg-\[\#FAF8FC\],
 html.dark .bg-\[\#F8F6FC\],
 html.dark .bg-\[\#F7F5FC\],
 html.dark .bg-\[\#F7F5FA\],
+html.dark .bg-\[\#F7FBFF\],
+html.dark .bg-\[\#F3F8FD\],
 html.dark .bg-\[\#F5F2FC\] {
   background-color: rgba(12, 36, 58, 0.78) !important;
   backdrop-filter: blur(14px);
@@ -271,6 +273,8 @@ html.peacock .bg-\[\#FAF8FC\],
 html.peacock .bg-\[\#F8F6FC\],
 html.peacock .bg-\[\#F7F5FC\],
 html.peacock .bg-\[\#F7F5FA\],
+html.peacock .bg-\[\#F7FBFF\],
+html.peacock .bg-\[\#F3F8FD\],
 html.peacock .bg-\[\#F5F2FC\] {
   background: linear-gradient(155deg, rgba(6, 95, 70, 0.88) 0%, rgba(14, 116, 144, 0.86) 50%, rgba(76, 29, 149, 0.86) 100%) !important;
 }

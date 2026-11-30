@@ -12,7 +12,7 @@ import {
   stopFocusAmbientLoop,
   unlockFluteAudio,
 } from '../utils/fluteSound';
-import { PixelCat, PixelCloud, PixelStar } from './PixelDecorations';
+import { PixelCloud, PixelDragon, PixelGamepad, PixelStar } from './PixelDecorations';
 
 const TIMER_STORAGE_KEY = 'kanha_focus_timer_v1';
 const BG_INDEX_KEY = 'kanha_focus_bg_idx_v1';
@@ -351,7 +351,7 @@ export function FocusTimerCard({
               />
             ) : (
               <div className="w-16 h-16 rounded-2xl bg-[#FAF8FF] border border-[#ECE8F6] flex items-center justify-center shrink-0">
-                <PixelCat className="w-14 h-14" />
+                <PixelGamepad className="w-11 h-11" />
               </div>
             )}
             <div>
@@ -511,8 +511,8 @@ export function FocusTimerCard({
                   <PixelCloud className="w-16 h-10" />
                   <PixelStar className="w-6 h-6 animate-float-slow" />
                 </div>
-                <PixelCat className="w-36 h-36 animate-float-slow" />
-                <p className="font-pixel text-lg text-[#DCD6F7] mt-4">Cozy Focus Sanctuary</p>
+                <PixelDragon className="w-36 h-36 animate-float-slow" />
+                <p className="font-pixel text-xl text-[#DCD6F7] mt-4">Arcade Focus Sanctuary</p>
               </div>
             )}
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/50 via-transparent to-black/25 pointer-events-none" />

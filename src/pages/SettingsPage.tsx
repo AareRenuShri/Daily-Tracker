@@ -7,12 +7,14 @@ import { ConfirmDialog } from '../components/ConfirmDialog';
 import { PixelAvatarIcon, PixelPeacockFeather, PixelStar } from '../components/PixelDecorations';
 
 const PIXEL_AVATAR_OPTIONS = [
+  { label: 'Pixel Fox', id: 'pixel-fox' },
+  { label: 'Pixel Dragon', id: 'pixel-dragon' },
+  { label: 'Pixel Knight', id: 'pixel-knight' },
+  { label: 'Pixel Slime', id: 'pixel-slime' },
+  { label: 'Pixel Owl', id: 'pixel-owl' },
   { label: 'Pixel Cat', id: 'pixel-cat' },
   { label: 'Pixel Bunny', id: 'pixel-bunny' },
   { label: 'Pixel Chick', id: 'pixel-chick' },
-  { label: 'Pixel Sprout', id: 'pixel-sprout' },
-  { label: 'Pixel Flower', id: 'pixel-flower' },
-  { label: 'Pixel Star', id: 'pixel-star' },
 ];
 
 const AVATAR_OPTIONS = [
@@ -270,7 +272,7 @@ export function SettingsPage() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                 {PIXEL_AVATAR_OPTIONS.map((opt) => (
                   <button
                     type="button"

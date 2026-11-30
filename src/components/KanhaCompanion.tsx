@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { KANHA_IMAGES } from '../data/kanhaAssets';
 import { playKanhaGiggle, unlockFluteAudio } from '../utils/fluteSound';
-import { PixelCat, PixelChick, PixelHeart, PixelPeacockFeather, PixelStar } from './PixelDecorations';
+import { PixelDragon, PixelFox, PixelHeart, PixelPeacockFeather, PixelSlime, PixelStar } from './PixelDecorations';
 
 interface KanhaCompanionProps {
   companionName: string;
@@ -120,9 +120,11 @@ export function KanhaCompanion({
               className="w-32 h-32 object-contain animate-float-slow drop-shadow-xs transition-transform group-hover:scale-105"
             />
           ) : completionPercent === 100 ? (
-            <PixelChick className="w-28 h-28 animate-float-slow" />
+            <PixelDragon className="w-28 h-28 animate-float-slow" />
+          ) : completionPercent >= 50 ? (
+            <PixelFox className="w-28 h-28 animate-float-slow" />
           ) : (
-            <PixelCat className="w-28 h-28 animate-float-slow" />
+            <PixelSlime className="w-28 h-28 animate-float-slow" />
           )}
           {justPatted && (
             <>

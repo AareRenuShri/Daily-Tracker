@@ -6,7 +6,7 @@ import { CATEGORY_KANHA_MAP, KANHA_IMAGES, TASK_FILTER_KANHA_MAP } from '../data
 import { formatShortDate, getTodayKey } from '../utils/dateUtils';
 import { TaskItemRow } from '../components/TaskItemRow';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { PixelStar } from '../components/PixelDecorations';
+import { PixelGamepad, PixelGem } from '../components/PixelDecorations';
 
 interface TasksPageProps {
   onOpenNewExtraTask: () => void;
@@ -55,7 +55,7 @@ export function TasksPage({
             />
           ) : (
             <div className="w-16 h-16 rounded-3xl bg-white/80 flex items-center justify-center shrink-0">
-              <PixelStar className="w-10 h-10" />
+              <PixelGamepad className="w-10 h-10" />
             </div>
           )}
           <div>
@@ -114,7 +114,7 @@ export function TasksPage({
               className="w-20 h-20 object-contain mx-auto mb-3"
             />
           ) : (
-            <PixelStar className="w-14 h-14 mx-auto mb-3" />
+            <PixelGem className="w-14 h-14 mx-auto mb-3" />
           )}
           <h3 className="font-pixel text-sm text-[#514D60]">No tasks in this view</h3>
           <p className="text-xs text-[#7E7991] mt-1">

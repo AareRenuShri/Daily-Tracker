@@ -25,7 +25,7 @@ import { CircularProgress } from '../components/Charts';
 import { KanhaCompanion } from '../components/KanhaCompanion';
 import { FocusTimerCard } from '../components/FocusTimerCard';
 import { TaskItemRow } from '../components/TaskItemRow';
-import { PixelBunny, PixelCat, PixelChick, PixelFlower, PixelHeart, PixelSprout, PixelStar } from '../components/PixelDecorations';
+import { PixelChest, PixelDragon, PixelFlower, PixelFox, PixelGamepad, PixelGem, PixelHeart, PixelKnight, PixelOwl, PixelSprout, PixelStar } from '../components/PixelDecorations';
 
 interface HomePageProps {
   onOpenNewHabit: () => void;
@@ -111,11 +111,13 @@ export function HomePage({
             ) : (
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/75 border border-white flex items-center justify-center shrink-0 animate-float-slow">
                 {allDone ? (
-                  <PixelChick className="w-20 h-20" />
+                  <PixelDragon className="w-20 h-20" />
                 ) : greeting.period === 'night' ? (
-                  <PixelBunny className="w-20 h-20" />
+                  <PixelOwl className="w-20 h-20" />
+                ) : greeting.period === 'morning' ? (
+                  <PixelFox className="w-20 h-20" />
                 ) : (
-                  <PixelCat className="w-20 h-20" />
+                  <PixelKnight className="w-20 h-20" />
                 )}
               </div>
             )}
@@ -488,8 +490,8 @@ export function HomePage({
                   className="w-16 h-16 object-contain shrink-0"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-2xl bg-white/80 flex items-center justify-center shrink-0">
-                  <PixelStar className="w-7 h-7" />
+                <div className="w-12 h-12 rounded-2xl bg-[#F8EDC9]/70 flex items-center justify-center shrink-0">
+                  <PixelChest className="w-8 h-8" />
                 </div>
               )}
               {editingChallenge ? (
