@@ -51,6 +51,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
   const isDark = data.profile.theme === 'dark';
   const kanhaMode = Boolean(data.profile.kanhaMode);
   const today = getTodayKey();
+  const startDate = data.firstUsedDate || today;
 
   const [isOpen, setIsOpen] = useState(false);
   const [dateKey, setDateKey] = useState<string>(today);
@@ -131,7 +132,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
   const turnPage = (dir: 'prev' | 'next') => {
     if (flipDirection) return;
     const nextDate = addDays(dateKey, dir === 'next' ? 1 : -1);
-    if (nextDate > today) return;
+    if (nextDate > today || nextDate < startDate) return;
 
     const currentParts = formatJournalDate(dateKey);
     setTurningSnapshot({
@@ -182,6 +183,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
   const coverSrc = isDark ? 'images/journal-cover-night.jpg' : 'images/journal-cover-day.jpg';
   const dateParts = formatJournalDate(dateKey);
   const canGoNext = dateKey < today;
+  const canGoPrev = dateKey > startDate;
 
   // Shared Left Page Content (rendered on back of Front Cover on desktop, and as Reflect tab on mobile)
   const renderLeftPage = (isMobileView = false) => (
@@ -372,9 +374,13 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
         <button
           type="button"
           onClick={() => turnPage('prev')}
-          disabled={Boolean(flipDirection)}
+          disabled={!canGoPrev || Boolean(flipDirection)}
           className={`inline-flex items-center gap-1 font-semibold px-3 py-1.5 rounded-full transition-colors ${
-            isDark ? 'text-[#D7CEBC] hover:bg-white/10' : 'text-[#635975] hover:bg-black/5'
+            canGoPrev
+              ? isDark
+                ? 'text-[#D7CEBC] hover:bg-white/10'
+                : 'text-[#635975] hover:bg-black/5'
+              : 'opacity-30 cursor-not-allowed'
           }`}
         >
           <ChevronLeft className="w-4 h-4" /> Earlier Day
@@ -453,9 +459,13 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
         <button
           type="button"
           onClick={() => turnPage('prev')}
-          disabled={Boolean(flipDirection)}
+          disabled={!canGoPrev || Boolean(flipDirection)}
           className={`md:hidden inline-flex items-center gap-1 font-semibold px-3 py-1.5 rounded-full transition-colors ${
-            isDark ? 'text-[#D7CEBC] hover:bg-white/10' : 'text-[#635975] hover:bg-black/5'
+            canGoPrev
+              ? isDark
+                ? 'text-[#D7CEBC] hover:bg-white/10'
+                : 'text-[#635975] hover:bg-black/5'
+              : 'opacity-30 cursor-not-allowed'
           }`}
         >
           <ChevronLeft className="w-4 h-4" /> Earlier

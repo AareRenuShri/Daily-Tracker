@@ -26,21 +26,35 @@ export const DEFAULT_DATA: AppData = {
 };
 
 export function loadAppData(): AppData {
+  const today = getTodayKey();
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_DATA;
+    if (!raw) return { ...DEFAULT_DATA, firstUsedDate: today };
     const parsed = JSON.parse(raw) as Partial<AppData>;
+    const habits = Array.isArray(parsed.habits) ? parsed.habits : [];
+    const extraTasks = Array.isArray(parsed.extraTasks) ? parsed.extraTasks : [];
+    const reflections =
+      parsed.reflections && typeof parsed.reflections === 'object' ? parsed.reflections : {};
+    const earliestCandidate = [
+      parsed.firstUsedDate,
+      ...Object.keys(reflections),
+      ...habits.map((h) => h.createdAt),
+      ...extraTasks.map((t) => t.date),
+      today,
+    ]
+      .filter((d): d is string => Boolean(d && /^\d{4}-\d{2}-\d{2}$/.test(d)))
+      .sort()[0];
     return {
       version: 1,
+      firstUsedDate: earliestCandidate || today,
       profile: { ...DEFAULT_DATA.profile, ...(parsed.profile ?? {}) },
-      habits: Array.isArray(parsed.habits) ? parsed.habits : [],
+      habits,
       habitLogs: parsed.habitLogs && typeof parsed.habitLogs === 'object' ? parsed.habitLogs : {},
-      extraTasks: Array.isArray(parsed.extraTasks) ? parsed.extraTasks : [],
-      reflections:
-        parsed.reflections && typeof parsed.reflections === 'object' ? parsed.reflections : {},
+      extraTasks,
+      reflections,
     };
   } catch {
-    return DEFAULT_DATA;
+    return { ...DEFAULT_DATA, firstUsedDate: today };
   }
 }
 

@@ -100,6 +100,7 @@ export interface UserProfile {
 
 export interface AppData {
   version: number;
+  firstUsedDate?: string; // YYYY-MM-DD
   profile: UserProfile;
   habits: Habit[];
   habitLogs: Record<string, HabitLog>; // keyed by `${date}::${habitId}`
