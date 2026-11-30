@@ -1,7 +1,7 @@
 import Cocoa
 import WebKit
 
-let LIVE_URL = "https://aarerenushri.github.io/qwest/"
+let LIVE_URL = "https://aarerenushri.github.io/Qwest/"
 
 class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
     var statusItem: NSStatusItem!
