@@ -57,6 +57,12 @@ const MOODS: Array<{ id: MoodType; emoji: string; label: string }> = [
   { id: 'stressed', emoji: '🫧', label: 'Stressed' },
 ];
 
+const PRIORITY_ORDER: Record<string, number> = {
+  high: 0,
+  medium: 1,
+  low: 2,
+};
+
 export function HomePage({
   onOpenNewHabit,
   onOpenNewExtraTask,
@@ -350,7 +356,13 @@ export function HomePage({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {summary.habits.map(({ habit, status, log }) => (
+                {[...summary.habits]
+                  .sort(
+                    (a, b) =>
+                      (PRIORITY_ORDER[a.habit.priority] ?? 3) -
+                      (PRIORITY_ORDER[b.habit.priority] ?? 3)
+                  )
+                  .map(({ habit, status, log }) => (
                   <TaskItemRow
                     key={habit.id}
                     title={habit.name}
