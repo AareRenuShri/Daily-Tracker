@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, Minimize2, Music, Pause, Play, RotateCcw, Timer, Upload, Volume2, VolumeX } from 'lucide-react';
-import { FOCUS_BG_IMAGES, KANHA_IMAGES } from '../data/kanhaAssets';
+import { FOCUS_BG_IMAGES, KANHA_IMAGES, PIXEL_IMAGES } from '../data/kanhaAssets';
 import {
   FluteTrackId,
   playFluteMelody,
@@ -350,9 +350,17 @@ export function FocusTimerCard({
                 className="w-20 h-20 object-contain shrink-0"
               />
             ) : (
-              <div className="w-16 h-16 rounded-2xl bg-[#FAF8FF] border border-[#ECE8F6] flex items-center justify-center shrink-0">
-                <PixelGamepad className="w-11 h-11" />
-              </div>
+              <img
+                src={
+                  running
+                    ? PIXEL_IMAGES.harry
+                    : secondsLeft === 0
+                    ? PIXEL_IMAGES.spiderman
+                    : PIXEL_IMAGES.ghostCat
+                }
+                alt="Focus Mascot"
+                className="w-16 h-16 object-contain rounded-2xl shrink-0"
+              />
             )}
             <div>
               <div className="text-2xl font-extrabold text-[#514D60] tracking-wider tabular-nums">
@@ -511,8 +519,12 @@ export function FocusTimerCard({
                   <PixelCloud className="w-16 h-10" />
                   <PixelStar className="w-6 h-6 animate-float-slow" />
                 </div>
-                <PixelDragon className="w-36 h-36 animate-float-slow" />
-                <p className="font-pixel text-xl text-[#DCD6F7] mt-4">Arcade Focus Sanctuary</p>
+                <img
+                  src={PIXEL_IMAGES.gojo}
+                  alt="Focus Sanctuary"
+                  className="w-44 h-44 object-contain rounded-3xl animate-float-slow drop-shadow-2xl"
+                />
+                <p className="font-pixel text-2xl text-[#DCD6F7] mt-4">Focus Sanctuary</p>
               </div>
             )}
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/50 via-transparent to-black/25 pointer-events-none" />

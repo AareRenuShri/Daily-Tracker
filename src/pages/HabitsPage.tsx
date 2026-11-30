@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Clock, Edit2, Plus, Sparkles, Trash2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { Habit } from '../types';
-import { CATEGORIES, CATEGORY_KANHA_MAP, KANHA_IMAGES } from '../data/kanhaAssets';
+import { CATEGORIES, CATEGORY_KANHA_MAP, KANHA_IMAGES, PIXEL_CATEGORY_MAP, PIXEL_IMAGES } from '../data/kanhaAssets';
 import { WEEKDAY_LABELS } from '../utils/dateUtils';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { PixelFlower, PixelSprout } from '../components/PixelDecorations';
@@ -31,17 +31,15 @@ export function HabitsPage({ onOpenNewHabit, onEditHabit }: HabitsPageProps) {
       {/* Header */}
       <div className="rounded-3xl bg-gradient-to-r from-[#D9EFE3]/70 to-[#DCD6F7]/60 border border-[#D4E9DF] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          {kanhaMode ? (
-            <img
-              src={CATEGORY_KANHA_MAP[categoryFilter] || KANHA_IMAGES.flowers}
-              alt={`Kanha ${categoryFilter}`}
-              className="w-24 h-24 object-contain shrink-0"
-            />
-          ) : (
-            <div className="w-16 h-16 rounded-3xl bg-white/80 flex items-center justify-center shrink-0">
-              <PixelFlower className="w-10 h-10" />
-            </div>
-          )}
+          <img
+            src={
+              kanhaMode
+                ? CATEGORY_KANHA_MAP[categoryFilter] || KANHA_IMAGES.flowers
+                : PIXEL_CATEGORY_MAP[categoryFilter] || PIXEL_IMAGES.luffy
+            }
+            alt={categoryFilter}
+            className="w-24 h-24 object-contain rounded-2xl shrink-0"
+          />
           <div>
             <h1 className="font-pixel text-xl sm:text-2xl text-[#514D60]">My Recurring Habits &amp; Rituals</h1>
             <p className="text-xs sm:text-sm text-[#6B667C] mt-0.5">
@@ -70,13 +68,15 @@ export function HabitsPage({ onOpenNewHabit, onEditHabit }: HabitsPageProps) {
                 : 'bg-white border-[#ECE8F6] text-[#7E7991] hover:bg-[#F5F2FC]'
             }`}
           >
-            {kanhaMode && (
-              <img
-                src={CATEGORY_KANHA_MAP[cat] || KANHA_IMAGES.flowers}
-                alt=""
-                className="w-5 h-5 object-contain"
-              />
-            )}
+            <img
+              src={
+                kanhaMode
+                  ? CATEGORY_KANHA_MAP[cat] || KANHA_IMAGES.flowers
+                  : PIXEL_CATEGORY_MAP[cat] || PIXEL_IMAGES.luffy
+              }
+              alt=""
+              className="w-5 h-5 object-contain rounded-md"
+            />
             {cat}
           </button>
         ))}

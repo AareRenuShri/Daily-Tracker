@@ -1,20 +1,29 @@
 import React, { useRef, useState } from 'react';
 import { Download, Flame, Moon, RotateCcw, Sparkles, Sun, Upload } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { getLevelNickname, KANHA_IMAGES } from '../data/kanhaAssets';
+import { getLevelNickname, KANHA_IMAGES, PIXEL_IMAGES } from '../data/kanhaAssets';
 import { exportAsCSV, exportAsJSON, validateBackupJSON } from '../utils/storage';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { PixelAvatarIcon, PixelPeacockFeather, PixelStar } from '../components/PixelDecorations';
 
 const PIXEL_AVATAR_OPTIONS = [
-  { label: 'Pixel Fox', id: 'pixel-fox' },
-  { label: 'Pixel Dragon', id: 'pixel-dragon' },
-  { label: 'Pixel Knight', id: 'pixel-knight' },
-  { label: 'Pixel Slime', id: 'pixel-slime' },
-  { label: 'Pixel Owl', id: 'pixel-owl' },
-  { label: 'Pixel Cat', id: 'pixel-cat' },
-  { label: 'Pixel Bunny', id: 'pixel-bunny' },
-  { label: 'Pixel Chick', id: 'pixel-chick' },
+  { label: 'Shark Cat', src: PIXEL_IMAGES.sharkCat },
+  { label: 'Gojo', src: PIXEL_IMAGES.gojo },
+  { label: 'Naruto', src: PIXEL_IMAGES.naruto },
+  { label: 'Luffy', src: PIXEL_IMAGES.luffy },
+  { label: 'Tanjiro', src: PIXEL_IMAGES.tanjiro },
+  { label: 'Nezuko', src: PIXEL_IMAGES.nezuko },
+  { label: 'Yor', src: PIXEL_IMAGES.yor },
+  { label: 'Asta', src: PIXEL_IMAGES.asta },
+  { label: 'Sukuna', src: PIXEL_IMAGES.sukuna },
+  { label: 'Spider-Man', src: PIXEL_IMAGES.spiderman },
+  { label: 'Deadpool', src: PIXEL_IMAGES.deadpool },
+  { label: 'Harry Potter', src: PIXEL_IMAGES.harry },
+  { label: 'Groot', src: PIXEL_IMAGES.groot },
+  { label: 'Ghost & Cat', src: PIXEL_IMAGES.ghostCat },
+  { label: 'Pixel Bunny', src: PIXEL_IMAGES.bunny },
+  { label: 'Lop Bunny', src: PIXEL_IMAGES.lopBunny },
+  { label: 'Sleepy Duck', src: PIXEL_IMAGES.duck },
 ];
 
 const AVATAR_OPTIONS = [
@@ -128,11 +137,11 @@ export function SettingsPage() {
         {/* Live Profile Card */}
         <div className="rounded-3xl bg-gradient-to-r from-[#F6DCE8]/65 via-[#DCD6F7]/55 to-[#D9EAF7]/65 border border-[#E5DFF7] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-4">
-            {kanhaMode && avatar.includes('images/') ? (
+            {avatar.includes('images/') ? (
               <img
                 src={avatar}
                 alt="Profile avatar"
-                className="w-20 h-20 object-contain rounded-3xl bg-white/85 p-1.5 border border-white shadow-xs"
+                className="w-20 h-20 object-contain rounded-3xl bg-white/85 p-1 border border-white shadow-xs"
               />
             ) : (
               <div className="w-20 h-20 rounded-3xl bg-white/85 p-2 border border-white shadow-xs flex items-center justify-center">
@@ -272,20 +281,23 @@ export function SettingsPage() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
                 {PIXEL_AVATAR_OPTIONS.map((opt) => (
                   <button
                     type="button"
-                    key={opt.id}
-                    onClick={() => setAvatar(opt.id)}
+                    key={opt.src}
+                    onClick={() => setAvatar(opt.src)}
                     title={opt.label}
-                    className={`p-2 rounded-2xl border-2 transition-all bg-[#FFFDF8] flex items-center justify-center ${
-                      avatar === opt.id
+                    className={`p-1.5 rounded-2xl border-2 transition-all bg-[#FFFDF8] flex flex-col items-center gap-1 ${
+                      avatar === opt.src
                         ? 'border-[#9B8FE2] bg-[#DCD6F7]/35 scale-105'
                         : 'border-[#F1EEF9] hover:border-[#DCD6F7]'
                     }`}
                   >
-                    <PixelAvatarIcon id={opt.id} className="w-10 h-10" />
+                    <img src={opt.src} alt={opt.label} className="w-11 h-11 object-contain rounded-xl" />
+                    <span className="text-[9px] font-bold text-[#6B667C] truncate max-w-full">
+                      {opt.label}
+                    </span>
                   </button>
                 ))}
               </div>

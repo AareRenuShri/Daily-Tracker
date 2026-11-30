@@ -101,11 +101,17 @@ function AppShell() {
               className="w-11 h-11 rounded-2xl bg-[#DCD6F7]/50 p-1 flex items-center justify-center shrink-0 cursor-default focus:outline-none"
               aria-label="App Emblem"
             >
-              {kanhaMode && (data.profile.avatar || '').includes('images/') ? (
+              {(data.profile.avatar || '').includes('images/') ? (
                 <img
-                  src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
-                  alt="Kanha Quest"
-                  className="w-9 h-9 object-contain"
+                  src={
+                    kanhaMode
+                      ? data.profile.avatar || KANHA_IMAGES.crawlingHappy
+                      : (data.profile.avatar || '').includes('kanha')
+                      ? 'images/pixel/pixel-shark-cat.png'
+                      : data.profile.avatar
+                  }
+                  alt="Quest Emblem"
+                  className="w-9 h-9 object-contain rounded-xl"
                 />
               ) : (
                 <PixelAvatarIcon id={data.profile.avatar} className="w-9 h-9" />
@@ -186,14 +192,14 @@ function AppShell() {
               />
             </div>
           ) : (
-            <div className="rounded-2xl bg-white/80 border border-[#E7E2F7] p-3.5 text-center">
-              <div className="flex items-center justify-center gap-2 mb-1">
-                <PixelSprout className="w-5 h-5" />
-                <PixelStar className="w-4 h-4" />
-                <PixelSprout className="w-5 h-5" />
-              </div>
+            <div className="rounded-2xl bg-white/80 border border-[#E7E2F7] p-3 text-center">
+              <img
+                src="images/pixel/pixel-ghost-cat.png"
+                alt="Cozy Quest Mascot"
+                className="w-20 h-20 object-contain mx-auto mb-1"
+              />
               <p className="text-[11px] font-bold text-[#6B667C]">
-                Grow your daily pixel garden!
+                Level up your daily quests!
               </p>
             </div>
           )}
@@ -209,11 +215,17 @@ function AppShell() {
             className="w-8 h-8 rounded-xl bg-[#DCD6F7]/50 p-0.5 flex items-center justify-center cursor-default focus:outline-none"
             aria-label="App Emblem"
           >
-            {kanhaMode && (data.profile.avatar || '').includes('images/') ? (
+            {(data.profile.avatar || '').includes('images/') ? (
               <img
-                src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
-                alt="Kanha Quest"
-                className="w-7 h-7 object-contain"
+                src={
+                  kanhaMode
+                    ? data.profile.avatar || KANHA_IMAGES.crawlingHappy
+                    : (data.profile.avatar || '').includes('kanha')
+                    ? 'images/pixel/pixel-shark-cat.png'
+                    : data.profile.avatar
+                }
+                alt="Quest Emblem"
+                className="w-7 h-7 object-contain rounded-lg"
               />
             ) : (
               <PixelAvatarIcon id={data.profile.avatar} className="w-7 h-7" />

@@ -9,7 +9,7 @@ export const DEFAULT_DATA: AppData = {
     name: 'Friend',
     title: 'Cozy Explorer',
     bio: 'Taking one gentle, joyful step every day.',
-    avatar: 'pixel-cat',
+    avatar: 'images/pixel/pixel-shark-cat.png',
     wakeTime: '07:00',
     sleepTime: '22:30',
     theme: 'light',

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Calendar, Edit2, Plus, Trash2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ExtraTask } from '../types';
-import { CATEGORY_KANHA_MAP, KANHA_IMAGES, TASK_FILTER_KANHA_MAP } from '../data/kanhaAssets';
+import { CATEGORY_KANHA_MAP, KANHA_IMAGES, PIXEL_IMAGES, PIXEL_TASK_FILTER_MAP, TASK_FILTER_KANHA_MAP } from '../data/kanhaAssets';
 import { formatShortDate, getTodayKey } from '../utils/dateUtils';
 import { TaskItemRow } from '../components/TaskItemRow';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -47,17 +47,15 @@ export function TasksPage({
     <div className="space-y-6">
       <div className="rounded-3xl bg-gradient-to-r from-[#D9EAF7]/75 to-[#F8EDC9]/60 border border-[#D4E4F2] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          {kanhaMode ? (
-            <img
-              src={TASK_FILTER_KANHA_MAP[filter] || KANHA_IMAGES.oneDay}
-              alt="Kanha tasks"
-              className="w-24 h-24 object-contain shrink-0"
-            />
-          ) : (
-            <div className="w-16 h-16 rounded-3xl bg-white/80 flex items-center justify-center shrink-0">
-              <PixelGamepad className="w-10 h-10" />
-            </div>
-          )}
+          <img
+            src={
+              kanhaMode
+                ? TASK_FILTER_KANHA_MAP[filter] || KANHA_IMAGES.oneDay
+                : PIXEL_TASK_FILTER_MAP[filter] || PIXEL_IMAGES.naruto
+            }
+            alt="Tasks Mascot"
+            className="w-24 h-24 object-contain rounded-2xl shrink-0"
+          />
           <div>
             <h1 className="font-pixel text-lg sm:text-xl text-[#514D60]">Extra &amp; One-Time Tasks</h1>
             <p className="text-xs sm:text-sm text-[#6B667C] mt-0.5">
@@ -93,13 +91,15 @@ export function TasksPage({
                 : 'bg-white border-[#ECE8F6] text-[#7E7991] hover:bg-[#F3F8FD]'
             }`}
           >
-            {kanhaMode && (
-              <img
-                src={TASK_FILTER_KANHA_MAP[tab.id] || KANHA_IMAGES.oneDay}
-                alt=""
-                className="w-5 h-5 object-contain"
-              />
-            )}
+            <img
+              src={
+                kanhaMode
+                  ? TASK_FILTER_KANHA_MAP[tab.id] || KANHA_IMAGES.oneDay
+                  : PIXEL_TASK_FILTER_MAP[tab.id] || PIXEL_IMAGES.naruto
+              }
+              alt=""
+              className="w-5 h-5 object-contain rounded-md"
+            />
             {tab.label}
           </button>
         ))}

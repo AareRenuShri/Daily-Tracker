@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MoodType } from '../types';
-import { DAILY_CHALLENGES, getDailySakhiQuote, KANHA_IMAGES } from '../data/kanhaAssets';
+import { DAILY_CHALLENGES, getDailySakhiQuote, KANHA_IMAGES, PIXEL_IMAGES } from '../data/kanhaAssets';
 import {
   formatReadableDate,
   formatShortDate,
@@ -109,17 +109,19 @@ export function HomePage({
                 className="w-28 h-28 sm:w-32 sm:h-32 object-contain shrink-0 drop-shadow-xs animate-float-slow"
               />
             ) : (
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/75 border border-white flex items-center justify-center shrink-0 animate-float-slow">
-                {allDone ? (
-                  <PixelDragon className="w-20 h-20" />
-                ) : greeting.period === 'night' ? (
-                  <PixelOwl className="w-20 h-20" />
-                ) : greeting.period === 'morning' ? (
-                  <PixelFox className="w-20 h-20" />
-                ) : (
-                  <PixelKnight className="w-20 h-20" />
-                )}
-              </div>
+              <img
+                src={
+                  allDone
+                    ? PIXEL_IMAGES.luffy
+                    : greeting.period === 'night'
+                    ? PIXEL_IMAGES.ghostCat
+                    : greeting.period === 'morning'
+                    ? PIXEL_IMAGES.tanjiro
+                    : PIXEL_IMAGES.gojo
+                }
+                alt="Hero Mascot"
+                className="w-24 h-24 sm:w-28 sm:h-28 object-contain rounded-3xl shrink-0 drop-shadow-xs animate-float-slow"
+              />
             )}
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#7E7991]">
@@ -192,9 +194,11 @@ export function HomePage({
                 className="w-16 h-16 object-contain shrink-0"
               />
             ) : (
-              <div className="w-12 h-12 rounded-2xl bg-[#F8EDC9]/70 flex items-center justify-center shrink-0">
-                <PixelStar className="w-7 h-7" />
-              </div>
+              <img
+                src={PIXEL_IMAGES.naruto}
+                alt="Daily Quote"
+                className="w-14 h-14 object-contain rounded-2xl shrink-0"
+              />
             )}
             <div className="min-w-0">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E6BC4] block">
@@ -248,7 +252,11 @@ export function HomePage({
                     className="w-20 h-20 object-contain mx-auto mb-2"
                   />
                 ) : (
-                  <PixelSprout className="w-12 h-12 mx-auto mb-2" />
+                  <img
+                    src={PIXEL_IMAGES.lopBunny}
+                    alt="Empty habits"
+                    className="w-20 h-20 object-contain rounded-2xl mx-auto mb-2"
+                  />
                 )}
                 <p className="font-pixel text-xs text-[#514D60]">No habits scheduled for today</p>
                 <p className="text-xs text-[#7E7991] mt-1 max-w-sm mx-auto">
@@ -340,7 +348,11 @@ export function HomePage({
                     className="w-16 h-16 object-contain shrink-0"
                   />
                 ) : (
-                  <PixelFlower className="w-12 h-12 shrink-0" />
+                  <img
+                    src={PIXEL_IMAGES.duck}
+                    alt="No extra tasks"
+                    className="w-16 h-16 object-contain rounded-2xl shrink-0"
+                  />
                 )}
                 <div>
                   <p className="text-sm font-bold text-[#514D60]">No extra tasks for today</p>
@@ -490,9 +502,11 @@ export function HomePage({
                   className="w-16 h-16 object-contain shrink-0"
                 />
               ) : (
-                <div className="w-12 h-12 rounded-2xl bg-[#F8EDC9]/70 flex items-center justify-center shrink-0">
-                  <PixelChest className="w-8 h-8" />
-                </div>
+                <img
+                  src={reflection.challengeCompleted ? PIXEL_IMAGES.deadpool : PIXEL_IMAGES.asta}
+                  alt="Side quest"
+                  className="w-16 h-16 object-contain rounded-2xl shrink-0"
+                />
               )}
               {editingChallenge ? (
                 <form

@@ -1,5 +1,45 @@
 export const PEACOCK_FEATHER_IMG = 'images/peacock-feather.png';
 
+export const PIXEL_IMAGES = {
+  gojo: 'images/pixel/pixel-gojo.png',
+  luffy: 'images/pixel/pixel-luffy.png',
+  ghostCat: 'images/pixel/pixel-ghost-cat.png',
+  spiderman: 'images/pixel/pixel-spiderman.png',
+  harry: 'images/pixel/pixel-harry.png',
+  deadpool: 'images/pixel/pixel-deadpool.png',
+  groot: 'images/pixel/pixel-groot.png',
+  tanjiro: 'images/pixel/pixel-tanjiro.png',
+  yor: 'images/pixel/pixel-yor.png',
+  nezuko: 'images/pixel/pixel-nezuko.png',
+  sukuna: 'images/pixel/pixel-sukuna.png',
+  asta: 'images/pixel/pixel-asta.png',
+  naruto: 'images/pixel/pixel-naruto.png',
+  bunny: 'images/pixel/pixel-bunny.png',
+  sharkCat: 'images/pixel/pixel-shark-cat.png',
+  duck: 'images/pixel/pixel-duck.png',
+  lopBunny: 'images/pixel/pixel-lop-bunny.png',
+} as const;
+
+export const PIXEL_CATEGORY_MAP: Record<string, string> = {
+  All: PIXEL_IMAGES.luffy,
+  Study: PIXEL_IMAGES.harry,
+  Coding: PIXEL_IMAGES.gojo,
+  Projects: PIXEL_IMAGES.asta,
+  Health: PIXEL_IMAGES.tanjiro,
+  Reading: PIXEL_IMAGES.yor,
+  Wellness: PIXEL_IMAGES.nezuko,
+  Mindfulness: PIXEL_IMAGES.groot,
+  Other: PIXEL_IMAGES.spiderman,
+};
+
+export const PIXEL_TASK_FILTER_MAP: Record<string, string> = {
+  all: PIXEL_IMAGES.naruto,
+  upcoming: PIXEL_IMAGES.luffy,
+  overdue: PIXEL_IMAGES.deadpool,
+  completed: PIXEL_IMAGES.gojo,
+  missed: PIXEL_IMAGES.duck,
+};
+
 export const KANHA_IMAGES = {
   crawlingHappy: 'images/kanha/kanha-crawling-happy.png',
   blanketPeek: 'images/kanha/kanha-blanket-peek.png',
