@@ -208,6 +208,34 @@ html.dark:not(.kanha-mode) button.bg-\[\#B4A7EE\] {
   color: #F9F1EC !important;
 }
 
+html.dark:not(.kanha-mode) .hover\:bg-\[\#EFEBF9\]\/70:hover,
+html.dark:not(.kanha-mode) .hover\:bg-\[\#DCD6F7\]\/40:hover,
+html.dark:not(.kanha-mode) .hover\:bg-\[\#DCD6F7\]\/60:hover,
+html.dark:not(.kanha-mode) .hover\:bg-\[\#D9EAF7\]\/50:hover,
+html.dark:not(.kanha-mode) .hover\:bg-\[\#F5F2FC\]:hover,
+html.dark:not(.kanha-mode) .hover\:bg-\[\#F3F8FD\]:hover,
+html.dark:not(.kanha-mode) .hover\:bg-\[\#F1ECFC\]:hover,
+html.dark:not(.kanha-mode) .hover\:bg-\[\#F8EDC9\]:hover,
+html.dark:not(.kanha-mode) .hover\:bg-\[\#F6DCE8\]:hover,
+html.dark:not(.kanha-mode) .hover\:bg-white:hover {
+  background-color: rgba(125, 34, 61, 0.55) !important;
+  color: #F4ECE6 !important;
+}
+
+html.dark.kanha-mode .hover\:bg-\[\#EFEBF9\]\/70:hover,
+html.dark.kanha-mode .hover\:bg-\[\#DCD6F7\]\/40:hover,
+html.dark.kanha-mode .hover\:bg-\[\#DCD6F7\]\/60:hover,
+html.dark.kanha-mode .hover\:bg-\[\#D9EAF7\]\/50:hover,
+html.dark.kanha-mode .hover\:bg-\[\#F5F2FC\]:hover,
+html.dark.kanha-mode .hover\:bg-\[\#F3F8FD\]:hover,
+html.dark.kanha-mode .hover\:bg-\[\#F1ECFC\]:hover,
+html.dark.kanha-mode .hover\:bg-\[\#F8EDC9\]:hover,
+html.dark.kanha-mode .hover\:bg-\[\#F6DCE8\]:hover,
+html.dark.kanha-mode .hover\:bg-white:hover {
+  background-color: rgba(26, 78, 114, 0.72) !important;
+  color: #EBF6FA !important;
+}
+
 html.dark:not(.kanha-mode) input,
 html.dark:not(.kanha-mode) select,
 html.dark:not(.kanha-mode) select option,
