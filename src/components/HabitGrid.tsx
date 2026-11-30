@@ -1,9 +1,9 @@
 import React, { useMemo, useState } from 'react';
+import { LayoutGrid } from 'lucide-react';
 import { AppData, Habit, TaskStatus } from '../types';
 import { isHabitScheduledOnDate } from '../utils/analytics';
 import { formatShortDate, getLastNDays, getTodayKey, getWeekDates } from '../utils/dateUtils';
 import { KANHA_IMAGES } from '../data/kanhaAssets';
-import { PixelFlower } from './PixelDecorations';
 
 interface CellDetail {
   habit: Habit;
@@ -48,7 +48,9 @@ export function HabitGrid({ data }: { data: AppData }) {
             className="w-20 h-20 object-contain mx-auto mb-3"
           />
         ) : (
-          <PixelFlower className="w-14 h-14 mx-auto mb-3" />
+          <div className="w-12 h-12 rounded-2xl bg-[#F4F0FD] border border-[#E5DFF7] flex items-center justify-center mx-auto mb-3">
+            <LayoutGrid className="w-6 h-6 text-[#6F5BBF]" />
+          </div>
         )}
         <p className="font-pixel text-sm text-[#514D60]">No habits to plot yet</p>
         <p className="text-xs text-[#7E7991] mt-1">
