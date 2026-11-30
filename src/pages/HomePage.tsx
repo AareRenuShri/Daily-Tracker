@@ -301,11 +301,7 @@ export function HomePage({
           <section className="rounded-3xl bg-white border border-[#E7E2F7] p-5 shadow-xs">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                {kanhaMode ? (
-                  <PixelFlower className="w-5 h-5" />
-                ) : (
-                  <Repeat className="w-4 h-4 text-[#7E6BC4]" />
-                )}
+                <Repeat className="w-4 h-4 text-[#7E6BC4]" />
                 <h2 className="font-pixel text-sm text-[#514D60]">
                   Today&apos;s Recurring Habits ({summary.habits.length})
                 </h2>
@@ -399,11 +395,7 @@ export function HomePage({
           <section className="rounded-3xl bg-white border border-[#DCE8F3] p-5 shadow-xs">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                {kanhaMode ? (
-                  <PixelStar className="w-4 h-4" />
-                ) : (
-                  <CheckSquare className="w-4 h-4 text-[#5A8FBC]" />
-                )}
+                <CheckSquare className="w-4 h-4 text-[#5A8FBC]" />
                 <h2 className="font-pixel text-sm text-[#514D60]">
                   Today&apos;s Extra Tasks ({summary.extraTasks.length + overdueTasks.length})
                 </h2>
