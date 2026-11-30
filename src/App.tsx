@@ -50,16 +50,15 @@ function AppShell() {
   } = useApp();
 
   const kanhaMode = Boolean(data.profile.kanhaMode);
-  const theme = data.profile.theme ?? 'light';
+  const theme = data.profile.theme === 'dark' ? 'dark' : 'light';
   const isDark = theme === 'dark';
-  const isPeacock = kanhaMode && theme === 'peacock';
   const [logoTaps, setLogoTaps] = useState(0);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
-    document.documentElement.classList.toggle('peacock', isPeacock);
+    document.documentElement.classList.remove('peacock');
     document.documentElement.classList.toggle('kanha-mode', kanhaMode);
-  }, [isDark, isPeacock, kanhaMode]);
+  }, [isDark, kanhaMode]);
 
   const handleSecretLogoTap = () => {
     const next = logoTaps + 1;
@@ -67,7 +66,7 @@ function AppShell() {
       const nextMode = !kanhaMode;
       updateProfile({
         kanhaMode: nextMode,
-        theme: nextMode ? theme : theme === 'peacock' ? 'light' : theme,
+        theme,
       });
       setLogoTaps(0);
     } else {
@@ -175,11 +174,7 @@ function AppShell() {
           <div className="mt-4">
             <div
               className={`rounded-2xl overflow-hidden border-2 shadow-xs ${
-                isPeacock
-                  ? 'border-[#2DD4BF]/80'
-                  : isDark
-                  ? 'border-[#2A9D8F]/50'
-                  : 'border-[#E9C46A]/65'
+                isDark ? 'border-[#2A9D8F]/50' : 'border-[#E9C46A]/65'
               }`}
             >
               <img

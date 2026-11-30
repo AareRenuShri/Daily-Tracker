@@ -73,9 +73,8 @@ export function SettingsPage() {
   const [confirmReset, setConfirmReset] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const theme = data.profile.theme ?? 'light';
+  const theme = data.profile.theme === 'dark' ? 'dark' : 'light';
   const isDark = theme === 'dark';
-  const isPeacock = theme === 'peacock';
   const kanhaMode = Boolean(data.profile.kanhaMode);
   const [secretClicks, setSecretClicks] = useState(0);
 
@@ -85,10 +84,10 @@ export function SettingsPage() {
       const nextMode = !kanhaMode;
       updateProfile({
         kanhaMode: nextMode,
-        theme: nextMode ? theme : theme === 'peacock' ? 'light' : theme,
+        theme,
       });
       setSecretClicks(0);
-      setStatusMsg(nextMode ? 'Kanha Mode unlocked ♡' : 'Switched back to Pixel Mode');
+      setStatusMsg(nextMode ? 'Kanha Mode unlocked ♡' : 'Switched back to Simple Mode');
     } else {
       setSecretClicks(next);
     }
@@ -208,10 +207,10 @@ export function SettingsPage() {
           <h2 className="font-pixel text-lg text-[#514D60] mb-1">Appearance &amp; Vibe</h2>
           <p className="text-xs text-[#7E7991] mb-4">
             {kanhaMode
-              ? 'Choose Soft Pastel Cream, Oceanic Peacock Dark, or Thick Jewel Peacock Feather mode.'
-              : 'Choose between Soft Pastel Cream and Oceanic Night mode.'}
+              ? 'Choose between Soft Pastel Cream and Oceanic Peacock Dark mode.'
+              : 'Choose between Day Mode and Night Mode.'}
           </p>
-          <div className={`grid grid-cols-1 ${kanhaMode ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3`}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
               type="button"
               onClick={() => updateProfile({ theme: 'light' })}
@@ -263,26 +262,6 @@ export function SettingsPage() {
                 </div>
               </div>
             </button>
-
-            {kanhaMode && (
-              <button
-                type="button"
-                onClick={() => updateProfile({ theme: 'peacock' })}
-                className={`p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5 ${
-                  isPeacock
-                    ? 'border-[#F59E0B] bg-[#065F46]'
-                    : 'border-[#ECE8F6] hover:border-[#14B8A6]'
-                }`}
-              >
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#047857] via-[#1D4ED8] to-[#6D28D9] flex items-center justify-center shrink-0">
-                  <PixelPeacockFeather className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-extrabold text-[#514D60]">Peacock Rich</div>
-                  <div className="text-[10px] text-[#7E7991]">Thick jewel tones</div>
-                </div>
-              </button>
-            )}
           </div>
         </div>
 
@@ -529,9 +508,7 @@ export function SettingsPage() {
         <div className="md:col-span-6 md:sticky md:top-6">
         <div
           className={`rounded-3xl p-3 sm:p-4 border shadow-lg relative overflow-hidden ${
-            isPeacock
-              ? 'bg-gradient-to-br from-[#065F46] via-[#0E7490] to-[#4C1D95] border-[#2DD4BF]'
-              : isDark
+            isDark
               ? 'bg-gradient-to-b from-[#0E2B44]/85 via-[#091F33]/90 to-[#0C2F3E]/85 border-[#2A9D8F]/35'
               : 'bg-gradient-to-b from-[#FFF9EC] via-[#F9EDD4] to-[#F4E6D8] border-[#EED9B7]'
           }`}
@@ -539,18 +516,14 @@ export function SettingsPage() {
           {/* Soft ambient golden/peacock glow */}
           <div
             className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full blur-3xl opacity-50"
-            style={{ background: isPeacock ? '#10B981' : isDark ? '#2A9D8F' : '#F3D28B' }}
+            style={{ background: isDark ? '#2A9D8F' : '#F3D28B' }}
           />
           <div
             className="pointer-events-none absolute -bottom-16 -left-16 w-48 h-48 rounded-full blur-3xl opacity-45"
-            style={{ background: isPeacock ? '#7C3AED' : isDark ? '#2563EB' : '#E9C89B' }}
+            style={{ background: isDark ? '#2563EB' : '#E9C89B' }}
           />
 
-          <div
-            className={`relative rounded-2xl overflow-hidden border-2 shadow-md ${
-              isPeacock ? 'border-[#2DD4BF]/80' : 'border-[#E9C46A]/60'
-            }`}
-          >
+          <div className="relative rounded-2xl overflow-hidden border-2 border-[#E9C46A]/60 shadow-md">
             <img
               src="images/near_profile.jpg"
               alt="Divine Krishna"
