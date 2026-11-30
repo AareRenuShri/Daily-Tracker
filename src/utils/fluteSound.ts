@@ -122,6 +122,37 @@ function playFluteNote(
   vibrato.stop(startTime + duration + 0.06);
 }
 
+export function playSimpleBellChime(): void {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime + 0.02;
+  const notes = [523.25, 659.25, 783.99];
+  notes.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now + i * 0.18);
+    g.gain.setValueAtTime(0.001, now + i * 0.18);
+    g.gain.linearRampToValueAtTime(0.14, now + i * 0.18 + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.65);
+    osc.connect(g);
+    g.connect(ctx.destination);
+    osc.start(now + i * 0.18);
+    osc.stop(now + i * 0.18 + 0.7);
+  });
+}
+
+export function startSimpleBellLoop(): void {
+  if (isFluteLooping) return;
+  isFluteLooping = true;
+  playSimpleBellChime();
+  loopTimerId = window.setInterval(() => {
+    if (isFluteLooping) {
+      playSimpleBellChime();
+    }
+  }, 2400);
+}
+
 export function playFluteMelody(track: FluteTrackId = 'little-krishna'): void {
   if (typeof window !== 'undefined') {
     const src = resolveTrackSrc(track, 'audio/flute.mp3');

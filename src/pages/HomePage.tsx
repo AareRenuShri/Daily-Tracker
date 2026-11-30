@@ -90,10 +90,24 @@ export function HomePage({
   const kanhaMode = Boolean(data.profile.kanhaMode);
   const allDone = summary.totalCount > 0 && summary.completionPercent === 100;
 
+  const greetingName = kanhaMode
+    ? data.profile.name === 'Friend'
+      ? 'Sakhi'
+      : data.profile.name
+    : data.profile.name === 'Sakhi'
+    ? 'Friend'
+    : data.profile.name;
+
   return (
     <div className="space-y-6">
       {/* Hero Banner */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#DCD6F7]/70 via-[#F6DCE8]/55 to-[#D9EAF7]/70 border border-[#E5DFF7] p-5 sm:p-6 shadow-xs">
+      <div
+        className={`rounded-3xl border border-[#E5DFF7] p-5 sm:p-6 shadow-xs ${
+          kanhaMode
+            ? 'bg-gradient-to-r from-[#DCD6F7]/70 via-[#F6DCE8]/55 to-[#D9EAF7]/70'
+            : 'bg-[#EFEBF9]'
+        }`}
+      >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
             {kanhaMode ? (
@@ -120,7 +134,7 @@ export function HomePage({
                 {formatReadableDate(today)}
               </p>
               <h1 className="font-pixel text-lg sm:text-2xl text-[#514D60] mt-1">
-                {greeting.text}, {data.profile.name}!
+                {greeting.text}, {greetingName}!
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/80 text-xs font-bold text-[#514D60]">
@@ -417,16 +431,18 @@ export function HomePage({
           </section>
         </div>
 
-        {/* Right Column: Companion, Challenge, Timer, Mood & Notes */}
+        {/* Right Column: Companion (Kanha Mode only), Challenge, Timer, Mood & Notes */}
         <div className="space-y-5">
-          <KanhaCompanion
-            companionName={data.profile.companionName}
-            kanhaMode={kanhaMode}
-            completionPercent={summary.completionPercent}
-            totalCount={summary.totalCount}
-            completedCount={summary.completedCount}
-            streak={gamification.currentStreak}
-          />
+          {kanhaMode && (
+            <KanhaCompanion
+              companionName={data.profile.companionName}
+              kanhaMode={kanhaMode}
+              completionPercent={summary.completionPercent}
+              totalCount={summary.totalCount}
+              completedCount={summary.completedCount}
+              streak={gamification.currentStreak}
+            />
+          )}
 
           {/* Daily Challenge */}
           <div

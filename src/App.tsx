@@ -170,9 +170,9 @@ function AppShell() {
           </nav>
         </div>
 
-        {/* Sidebar Bottom Card: Portrait in Kanha Mode, Pixel Garden in Pixel Mode */}
-        <div className="mt-4">
-          {kanhaMode ? (
+        {/* Sidebar Bottom Card: Portrait in Kanha Mode only */}
+        {kanhaMode && (
+          <div className="mt-4">
             <div
               className={`rounded-2xl overflow-hidden border-2 shadow-xs ${
                 isPeacock
@@ -188,14 +188,8 @@ function AppShell() {
                 className="w-full h-auto object-contain block"
               />
             </div>
-          ) : (
-            <div className="rounded-2xl bg-white/75 border border-[#E7E2F7] p-3.5 text-center">
-              <p className="text-[11px] font-bold text-[#6B667C]">
-                Small steps every day.
-              </p>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </aside>
 
       {/* Mobile Top Bar */}

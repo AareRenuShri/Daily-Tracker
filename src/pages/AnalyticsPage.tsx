@@ -62,7 +62,13 @@ export function AnalyticsPage() {
   return (
     <div className="space-y-6">
       {/* Header + Period Switcher */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#DCD6F7]/70 via-[#D9EAF7]/60 to-[#D9EFE3]/70 border border-[#E5DFF7] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div
+        className={`rounded-3xl border border-[#E5DFF7] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 ${
+          data.profile.kanhaMode
+            ? 'bg-gradient-to-r from-[#DCD6F7]/70 via-[#D9EAF7]/60 to-[#D9EFE3]/70'
+            : 'bg-[#EFEBF9]'
+        }`}
+      >
         <div className="flex items-center gap-4">
           {data.profile.kanhaMode ? (
             <img

@@ -82,8 +82,14 @@ html.kanha-mode .font-pixel {
   background: #C5BCEE;
 }
 
-/* Oceanic Blue Blur + Peacock Feather Dark Mode */
-html.dark body {
+/* Simple Mode Night Vibes (clean slate-midnight) vs Kanha Mode Oceanic Peacock Dark */
+html.dark:not(.kanha-mode) body {
+  background-color: #0B1120;
+  background-image: none;
+  color: #F1F5F9;
+}
+
+html.dark.kanha-mode body {
   background-color: #061322;
   background-image:
     radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.24) 0%, transparent 42%),

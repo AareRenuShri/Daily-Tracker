@@ -45,7 +45,11 @@ export function TasksPage({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl bg-gradient-to-r from-[#D9EAF7]/75 to-[#F8EDC9]/60 border border-[#D4E4F2] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div
+        className={`rounded-3xl border border-[#D4E4F2] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 ${
+          kanhaMode ? 'bg-gradient-to-r from-[#D9EAF7]/75 to-[#F8EDC9]/60' : 'bg-[#EBF3FB]'
+        }`}
+      >
         <div className="flex items-center gap-4">
           {kanhaMode ? (
             <img

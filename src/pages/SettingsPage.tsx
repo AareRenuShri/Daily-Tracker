@@ -151,7 +151,13 @@ export function SettingsPage() {
       {/* Left Columns: Profile, Theme & Backups */}
       <div className={kanhaMode ? 'md:col-span-6 space-y-6' : 'space-y-6'}>
         {/* Live Profile Card */}
-        <div className="rounded-3xl bg-gradient-to-r from-[#F6DCE8]/65 via-[#DCD6F7]/55 to-[#D9EAF7]/65 border border-[#E5DFF7] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div
+          className={`rounded-3xl border border-[#E5DFF7] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs ${
+            kanhaMode
+              ? 'bg-gradient-to-r from-[#F6DCE8]/65 via-[#DCD6F7]/55 to-[#D9EAF7]/65'
+              : 'bg-[#F9EDF3]'
+          }`}
+        >
           <div className="flex items-center gap-4">
             {kanhaMode && avatar.includes('images/') ? (
               <img
@@ -353,16 +359,18 @@ export function SettingsPage() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold text-[#6B667C] mb-1">Companion Name</label>
-              <input
-                type="text"
-                value={companionName}
-                onChange={(e) => setCompanionName(e.target.value)}
-                className="w-full rounded-2xl border border-[#E5E0F5] px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#DCD6F7]"
-              />
-            </div>
+          <div className={`grid grid-cols-1 ${kanhaMode ? 'sm:grid-cols-2' : ''} gap-4`}>
+            {kanhaMode && (
+              <div>
+                <label className="block text-xs font-bold text-[#6B667C] mb-1">Companion Name</label>
+                <input
+                  type="text"
+                  value={companionName}
+                  onChange={(e) => setCompanionName(e.target.value)}
+                  className="w-full rounded-2xl border border-[#E5E0F5] px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#DCD6F7]"
+                />
+              </div>
+            )}
             <div>
               <label className="block text-xs font-bold text-[#6B667C] mb-1">
                 Daily Goal Target (%)

@@ -5,9 +5,11 @@ import { FOCUS_BG_IMAGES, KANHA_IMAGES } from '../data/kanhaAssets';
 import {
   FluteTrackId,
   playFluteMelody,
+  playSimpleBellChime,
   setCustomUploadedAudioUrl,
   startFluteLoop,
   startFocusAmbientLoop,
+  startSimpleBellLoop,
   stopFluteLoop,
   stopFocusAmbientLoop,
   unlockFluteAudio,
@@ -146,7 +148,11 @@ export function FocusTimerCard({
     setIsFullscreenFocus(true);
     setIsFluteRinging(true);
     stopFocusAmbientLoop();
-    startFluteLoop(endTrack);
+    if (kanhaMode) {
+      startFluteLoop(endTrack);
+    } else {
+      startSimpleBellLoop();
+    }
 
     if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
       new Notification('Kanha Quest — Focus Complete!', {
@@ -198,7 +204,7 @@ export function FocusTimerCard({
       setEndTimeMs(Date.now() + startSec * 1000);
       setBgIndex(getNextFocusBgIndex());
       setIsFullscreenFocus(true);
-      if (playDuringFocus) {
+      if (kanhaMode && playDuringFocus) {
         startFocusAmbientLoop(focusTrack);
       }
     }
@@ -283,7 +289,9 @@ export function FocusTimerCard({
             </div>
             <div>
               <h3 className="font-pixel text-base text-[#514D60]">Focus Timer</h3>
-              <p className="text-[11px] text-[#7E7991]">Full-screen Kanha Focus</p>
+              <p className="text-[11px] text-[#7E7991]">
+                {kanhaMode ? 'Full-screen Kanha Focus' : 'Distraction-free focus'}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-1 flex-wrap justify-end">
@@ -323,9 +331,13 @@ export function FocusTimerCard({
               type="button"
               onClick={() => {
                 unlockFluteAudio();
-                playFluteMelody(endTrack);
+                if (kanhaMode) {
+                  playFluteMelody(endTrack);
+                } else {
+                  playSimpleBellChime();
+                }
               }}
-              title="Preview selected flute song"
+              title={kanhaMode ? 'Preview selected flute song' : 'Preview timer chime'}
               className="p-1.5 rounded-lg bg-[#F8EDC9]/70 hover:bg-[#F8EDC9] text-[#6E5B24] ml-0.5"
             >
               <Volume2 className="w-3.5 h-3.5" />
@@ -360,7 +372,9 @@ export function FocusTimerCard({
               </div>
               <p className="text-[11px] text-[#7E7991]">
                 {isFluteRinging
-                  ? 'Flute is playing...'
+                  ? kanhaMode
+                    ? 'Flute is playing...'
+                    : 'Timer chime ringing...'
                   : secondsLeft === 0
                   ? 'Session complete!'
                   : running
@@ -405,70 +419,72 @@ export function FocusTimerCard({
             className="mt-3 w-full py-2.5 px-4 rounded-2xl bg-[#F6DCE8] hover:bg-[#EECCE0] border border-[#E2A9C1] text-xs font-extrabold text-[#8E3F61] flex items-center justify-center gap-2 animate-pop"
           >
             <VolumeX className="w-4 h-4" />
-            Flute Ringing — Turn Off Flute
+            {kanhaMode ? 'Flute Ringing — Turn Off Flute' : 'Session Done — Stop Chime'}
           </button>
         )}
 
-        <div className="mt-3 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={togglePlayDuringFocus}
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-colors border ${
-                playDuringFocus
-                  ? 'bg-[#D9EFE3] border-[#96CFAF] text-[#2B5D4A]'
-                  : 'bg-[#F7F5FC] border-[#ECE8F6] text-[#7E7991]'
-              }`}
-            >
-              <Music className="w-3 h-3" />
-              {playDuringFocus ? 'Flute During Focus: ON' : 'Silent Focus (Flute at End)'}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => audioFileRef.current?.click()}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF8FF] border border-[#E5DFF7] text-[#6B667C] hover:bg-[#F1ECFC]"
-              title="Pick an audio file from your computer"
-            >
-              <Upload className="w-3 h-3" />
-              {customTrackName ? `Custom: ${customTrackName.slice(0, 14)}` : 'Custom MP3'}
-            </button>
-            <input
-              ref={audioFileRef}
-              type="file"
-              accept="audio/*"
-              onChange={handleCustomAudioUpload}
-              className="hidden"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2 text-[10px]">
-            <label className="block">
-              <span className="font-bold text-[#7E7991] block mb-0.5">During Focus Song</span>
-              <select
-                value={focusTrack}
-                onChange={(e) => handleSelectFocusTrack(e.target.value as FluteTrackId)}
-                className="w-full rounded-xl border border-[#E5E0F5] bg-[#FAF8FF] px-2 py-1 text-[11px] font-bold text-[#514D60]"
+        {kanhaMode && (
+          <div className="mt-3 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={togglePlayDuringFocus}
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold transition-colors border ${
+                  playDuringFocus
+                    ? 'bg-[#D9EFE3] border-[#96CFAF] text-[#2B5D4A]'
+                    : 'bg-[#F7F5FC] border-[#ECE8F6] text-[#7E7991]'
+                }`}
               >
-                <option value="peaceful-long">Peaceful Long Flute</option>
-                <option value="little-krishna">Little Krishna Flute</option>
-                {customTrackName && <option value="custom">{customTrackName}</option>}
-              </select>
-            </label>
-            <label className="block">
-              <span className="font-bold text-[#7E7991] block mb-0.5">Timer End Chime</span>
-              <select
-                value={endTrack}
-                onChange={(e) => handleSelectEndTrack(e.target.value as FluteTrackId)}
-                className="w-full rounded-xl border border-[#E5E0F5] bg-[#FAF8FF] px-2 py-1 text-[11px] font-bold text-[#514D60]"
+                <Music className="w-3 h-3" />
+                {playDuringFocus ? 'Flute During Focus: ON' : 'Silent Focus (Flute at End)'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => audioFileRef.current?.click()}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FAF8FF] border border-[#E5DFF7] text-[#6B667C] hover:bg-[#F1ECFC]"
+                title="Pick an audio file from your computer"
               >
-                <option value="little-krishna">Little Krishna Flute</option>
-                <option value="peaceful-long">Peaceful Long Flute</option>
-                {customTrackName && <option value="custom">{customTrackName}</option>}
-              </select>
-            </label>
+                <Upload className="w-3 h-3" />
+                {customTrackName ? `Custom: ${customTrackName.slice(0, 14)}` : 'Custom MP3'}
+              </button>
+              <input
+                ref={audioFileRef}
+                type="file"
+                accept="audio/*"
+                onChange={handleCustomAudioUpload}
+                className="hidden"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 text-[10px]">
+              <label className="block">
+                <span className="font-bold text-[#7E7991] block mb-0.5">During Focus Song</span>
+                <select
+                  value={focusTrack}
+                  onChange={(e) => handleSelectFocusTrack(e.target.value as FluteTrackId)}
+                  className="w-full rounded-xl border border-[#E5E0F5] bg-[#FAF8FF] px-2 py-1 text-[11px] font-bold text-[#514D60]"
+                >
+                  <option value="peaceful-long">Peaceful Long Flute</option>
+                  <option value="little-krishna">Little Krishna Flute</option>
+                  {customTrackName && <option value="custom">{customTrackName}</option>}
+                </select>
+              </label>
+              <label className="block">
+                <span className="font-bold text-[#7E7991] block mb-0.5">Timer End Chime</span>
+                <select
+                  value={endTrack}
+                  onChange={(e) => handleSelectEndTrack(e.target.value as FluteTrackId)}
+                  className="w-full rounded-xl border border-[#E5E0F5] bg-[#FAF8FF] px-2 py-1 text-[11px] font-bold text-[#514D60]"
+                >
+                  <option value="little-krishna">Little Krishna Flute</option>
+                  <option value="peaceful-long">Peaceful Long Flute</option>
+                  {customTrackName && <option value="custom">{customTrackName}</option>}
+                </select>
+              </label>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="mt-2.5 h-1.5 w-full rounded-full bg-[#F1EEF9] overflow-hidden">
           <div
@@ -528,7 +544,11 @@ export function FocusTimerCard({
               className="absolute top-5 left-5 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/55 hover:bg-black/75 text-white text-xs font-bold backdrop-blur-md border border-white/20 transition-all"
             >
               <Minimize2 className="w-3.5 h-3.5" />
-              {isFluteRinging ? 'Turn Off Flute & Return Home' : 'Exit Focus View'}
+              {isFluteRinging
+                ? kanhaMode
+                  ? 'Turn Off Flute & Return Home'
+                  : 'Stop Chime & Return Home'
+                : 'Exit Focus View'}
             </button>
 
             {/* Compact Corner Timer Widget */}
@@ -557,22 +577,24 @@ export function FocusTimerCard({
                   className="ml-2 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#E11D48] hover:bg-[#BE123C] text-white text-xs font-extrabold shadow-lg animate-pulse"
                 >
                   <VolumeX className="w-4 h-4" />
-                  Turn Off Flute
+                  {kanhaMode ? 'Turn Off Flute' : 'Stop Chime'}
                 </button>
               ) : (
                 <div className="flex items-center gap-1.5 ml-1">
-                  <button
-                    type="button"
-                    onClick={togglePlayDuringFocus}
-                    title={playDuringFocus ? 'Mute flute during focus' : 'Play flute during focus'}
-                    className={`p-2.5 rounded-2xl transition-colors ${
-                      playDuringFocus
-                        ? 'bg-[#2A9D8F] text-white'
-                        : 'bg-white/15 hover:bg-white/25 text-white/80'
-                    }`}
-                  >
-                    {playDuringFocus ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-                  </button>
+                  {kanhaMode && (
+                    <button
+                      type="button"
+                      onClick={togglePlayDuringFocus}
+                      title={playDuringFocus ? 'Mute flute during focus' : 'Play flute during focus'}
+                      className={`p-2.5 rounded-2xl transition-colors ${
+                        playDuringFocus
+                          ? 'bg-[#2A9D8F] text-white'
+                          : 'bg-white/15 hover:bg-white/25 text-white/80'
+                      }`}
+                    >
+                      {playDuringFocus ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={handleStartPause}

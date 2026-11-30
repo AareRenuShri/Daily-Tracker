@@ -29,7 +29,11 @@ export function HabitsPage({ onOpenNewHabit, onEditHabit }: HabitsPageProps) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#D9EFE3]/70 to-[#DCD6F7]/60 border border-[#D4E9DF] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+      <div
+        className={`rounded-3xl border border-[#D4E9DF] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 ${
+          kanhaMode ? 'bg-gradient-to-r from-[#D9EFE3]/70 to-[#DCD6F7]/60' : 'bg-[#E6F4EC]'
+        }`}
+      >
         <div className="flex items-center gap-4">
           {kanhaMode ? (
             <img
@@ -92,7 +96,9 @@ export function HabitsPage({ onOpenNewHabit, onEditHabit }: HabitsPageProps) {
               className="w-24 h-24 object-contain mx-auto mb-3"
             />
           ) : (
-            <PixelSprout className="w-16 h-16 mx-auto mb-3" />
+            <div className="w-14 h-14 rounded-2xl bg-[#D9EFE3]/60 flex items-center justify-center mx-auto mb-3">
+              <Repeat className="w-7 h-7 text-[#4A8B68]" />
+            </div>
           )}
           <h3 className="font-pixel text-sm text-[#514D60]">No habits here yet</h3>
           <p className="text-xs text-[#7E7991] mt-1 max-w-md mx-auto">

@@ -84,7 +84,13 @@ export function AchievementsPage() {
   return (
     <div className="space-y-6">
       {/* Level & XP Card */}
-      <div className="rounded-3xl bg-gradient-to-r from-[#DCD6F7]/75 via-[#F8EDC9]/65 to-[#F6DCE8]/70 border border-[#E5DFF7] p-6 shadow-xs">
+      <div
+        className={`rounded-3xl border border-[#E5DFF7] p-6 shadow-xs ${
+          kanhaMode
+            ? 'bg-gradient-to-r from-[#DCD6F7]/75 via-[#F8EDC9]/65 to-[#F6DCE8]/70'
+            : 'bg-[#F8EDC9]/55'
+        }`}
+      >
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
             {kanhaMode ? (
