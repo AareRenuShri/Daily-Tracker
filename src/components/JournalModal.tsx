@@ -340,7 +340,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                         >
                           {dateParts.weekday} · {dateParts.year}
                         </div>
-                        <h2 className="font-journal-serif text-3xl sm:text-4xl font-semibold italic mt-0.5 leading-tight">
+                        <h2 className="font-script text-4xl sm:text-[42px] font-bold mt-0.5 leading-tight">
                           {dateParts.monthDay}
                         </h2>
                         <div
@@ -513,7 +513,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                           triggerSavedPulse();
                         }}
                         placeholder="Give today a title..."
-                        className="journal-paper-input font-journal-serif text-2xl sm:text-[28px] font-semibold w-full focus:outline-none placeholder:opacity-35 mb-3 shrink-0"
+                        className="journal-paper-input font-script text-3xl sm:text-[34px] font-bold w-full focus:outline-none placeholder:opacity-35 mb-3 shrink-0"
                       />
 
                       {/* Pure Unlined Editorial Writing Canvas */}
@@ -542,7 +542,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                       >
                         <ChevronLeft className="w-4 h-4" /> Earlier
                       </button>
-                      <span className="hidden md:inline font-journal-serif italic text-sm opacity-45">
+                      <span className="hidden md:inline font-script text-base opacity-55">
                         Qwest Keepsake
                       </span>
                       <button
