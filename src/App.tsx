@@ -149,7 +149,7 @@ function AppShell() {
             </div>
           </div>
 
-          <nav className="flex-1 flex flex-col justify-evenly py-1">
+          <nav className={kanhaMode ? 'flex-1 flex flex-col justify-evenly py-1' : 'space-y-1.5 pt-2'}>
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = page === item.id;
