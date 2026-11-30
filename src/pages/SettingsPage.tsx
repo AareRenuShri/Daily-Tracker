@@ -1,5 +1,20 @@
 import React, { useRef, useState } from 'react';
-import { Download, Flame, Heart, Leaf, Moon, RotateCcw, Sparkles, Star, Sun, Upload } from 'lucide-react';
+import {
+  Cloud,
+  Download,
+  Flame,
+  Heart,
+  Leaf,
+  LogOut,
+  Moon,
+  RefreshCw,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Sun,
+  Upload,
+} from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { getLevelNickname, KANHA_IMAGES } from '../data/kanhaAssets';
 import { exportAsCSV, exportAsJSON, validateBackupJSON } from '../utils/storage';
@@ -58,7 +73,21 @@ const AVATAR_OPTIONS = [
 ];
 
 export function SettingsPage() {
-  const { data, gamification, updateProfile, restoreData, resetAllData, loadStarterPack } = useApp();
+  const {
+    data,
+    gamification,
+    updateProfile,
+    restoreData,
+    resetAllData,
+    loadStarterPack,
+    user,
+    authLoading,
+    syncStatus,
+    syncError,
+    signInWithGoogle,
+    signOut,
+    syncNow,
+  } = useApp();
   const [name, setName] = useState(data.profile.name);
   const [title, setTitle] = useState(data.profile.title || 'Cozy Explorer');
   const [bio, setBio] = useState(data.profile.bio || '');
@@ -201,6 +230,103 @@ export function SettingsPage() {
             {errorMsg}
           </div>
         )}
+
+        {/* Account & Private Cloud Sync Card */}
+        <div className="rounded-3xl bg-white border border-[#E7E2F7] p-6 shadow-xs">
+          <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+            <div>
+              <h2 className="font-pixel text-lg text-[#514D60] flex items-center gap-2">
+                <Cloud className="w-5 h-5 text-[#6F5BBF]" /> Account &amp; Cloud Sync
+              </h2>
+              <p className="text-xs text-[#7E7991] mt-0.5 flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#2F6347] shrink-0" />
+                Private to your Google account (protected by Row-Level Security). Syncs across Web &amp; Mac.
+              </p>
+            </div>
+            {user && (
+              <span
+                className={`px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                  syncStatus === 'error'
+                    ? 'bg-[#F6DCE8] text-[#9A4E6E]'
+                    : syncStatus === 'syncing'
+                    ? 'bg-[#D9EAF7] text-[#355A7A]'
+                    : 'bg-[#D9EFE3] text-[#2F6347]'
+                }`}
+              >
+                {syncStatus === 'syncing'
+                  ? 'Syncing...'
+                  : syncStatus === 'error'
+                  ? 'Sync error'
+                  : 'Synced'}
+              </span>
+            )}
+          </div>
+
+          {syncError && (
+            <div className="mb-3 rounded-2xl bg-[#F6DCE8] border border-[#E2A9C1] px-3.5 py-2.5 text-xs font-semibold text-[#9A4E6E]">
+              {syncError}
+            </div>
+          )}
+
+          {authLoading ? (
+            <p className="text-xs text-[#7E7991]">Checking account session...</p>
+          ) : user ? (
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div className="flex items-center gap-3 min-w-0">
+                {user.user_metadata?.avatar_url ? (
+                  <img
+                    src={String(user.user_metadata.avatar_url)}
+                    alt="Google avatar"
+                    className="w-10 h-10 rounded-full border border-[#E7E2F7] shrink-0"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-[#EFEBF9] flex items-center justify-center font-bold text-sm text-[#6F5BBF] shrink-0">
+                    {(user.email || 'U')[0].toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-[#514D60] truncate">
+                    {String(user.user_metadata?.full_name || user.email || 'Signed-in User')}
+                  </div>
+                  <div className="text-xs text-[#7E7991] truncate">{user.email}</div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => void syncNow()}
+                  disabled={syncStatus === 'syncing'}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFEBF9] text-[#514D60] text-xs font-bold hover:bg-[#E2DAF7] transition-colors"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${syncStatus === 'syncing' ? 'animate-spin' : ''}`} />
+                  Sync Now
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void signOut()}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E7E2F7] text-[#7E7991] text-xs font-bold hover:bg-[#FAF8FF] transition-colors"
+                >
+                  <LogOut className="w-3.5 h-3.5" /> Sign Out
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void signInWithGoogle()}
+              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-[#514D60] text-white text-xs font-bold hover:bg-[#3F3B4D] transition-colors shadow-xs"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#EA4335"
+                  d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.7-2.6C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"
+                />
+              </svg>
+              Continue with Google
+            </button>
+          )}
+        </div>
 
         {/* Appearance / Theme Mode Card */}
         <div className="rounded-3xl bg-white border border-[#E7E2F7] p-6 shadow-xs">

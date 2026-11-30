@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
 import {
   AppData,
   DailyReflection,
@@ -17,6 +18,7 @@ import {
 } from '../utils/storage';
 import { calculateGamification, GamificationStats } from '../utils/analytics';
 import { getTodayKey } from '../utils/dateUtils';
+import { fetchCloudAppData, saveCloudAppData, supabase } from '../utils/supabase';
 
 interface AppContextValue {
   data: AppData;
@@ -61,16 +63,138 @@ interface AppContextValue {
   loadStarterPack: () => void;
   restoreData: (newData: AppData) => void;
   resetAllData: () => void;
+  user: User | null;
+  authLoading: boolean;
+  syncStatus: 'idle' | 'syncing' | 'synced' | 'error';
+  syncError: string | null;
+  signInWithGoogle: () => Promise<void>;
+  signOut: () => Promise<void>;
+  syncNow: () => Promise<void>;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<AppData>(() => loadAppData());
+  const [user, setUser] = useState<User | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'synced' | 'error'>('idle');
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const skipNextCloudSaveRef = useRef(false);
+  const dataRef = useRef(data);
+  dataRef.current = data;
 
   useEffect(() => {
     saveAppData(data);
   }, [data]);
+
+  // Listen for Supabase Auth session & load/hydrate cloud data on sign-in
+  useEffect(() => {
+    let mounted = true;
+
+    const hydrateForUser = async (signedInUser: User) => {
+      setSyncStatus('syncing');
+      setSyncError(null);
+      try {
+        const cloudData = await fetchCloudAppData(signedInUser.id);
+        if (!mounted) return;
+        if (cloudData) {
+          skipNextCloudSaveRef.current = true;
+          setData(cloudData);
+        } else {
+          await saveCloudAppData(signedInUser.id, dataRef.current);
+        }
+        if (mounted) setSyncStatus('synced');
+      } catch (err) {
+        if (!mounted) return;
+        setSyncStatus('error');
+        setSyncError(err instanceof Error ? err.message : 'Cloud sync failed');
+      }
+    };
+
+    supabase.auth.getSession().then(({ data: sessionData }) => {
+      if (!mounted) return;
+      const sessionUser = sessionData.session?.user ?? null;
+      setUser(sessionUser);
+      setAuthLoading(false);
+      if (sessionUser) {
+        void hydrateForUser(sessionUser);
+      }
+    });
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!mounted) return;
+      const nextUser = session?.user ?? null;
+      setUser(nextUser);
+      setAuthLoading(false);
+      if (nextUser) {
+        void hydrateForUser(nextUser);
+      } else {
+        setSyncStatus('idle');
+        setSyncError(null);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      authListener.subscription.unsubscribe();
+    };
+  }, []);
+
+  // Debounced auto-save to Supabase whenever data changes while signed in
+  useEffect(() => {
+    if (!user) return;
+    if (skipNextCloudSaveRef.current) {
+      skipNextCloudSaveRef.current = false;
+      return;
+    }
+
+    setSyncStatus('syncing');
+    const timer = window.setTimeout(async () => {
+      try {
+        await saveCloudAppData(user.id, data);
+        setSyncStatus('synced');
+        setSyncError(null);
+      } catch (err) {
+        setSyncStatus('error');
+        setSyncError(err instanceof Error ? err.message : 'Cloud sync failed');
+      }
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [data, user]);
+
+  const signInWithGoogle = async () => {
+    const redirectTo = `${window.location.origin}${window.location.pathname}`;
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo },
+    });
+    if (error) {
+      setSyncStatus('error');
+      setSyncError(error.message);
+    }
+  };
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    setUser(null);
+    setSyncStatus('idle');
+    setSyncError(null);
+  };
+
+  const syncNow = async () => {
+    if (!user) return;
+    setSyncStatus('syncing');
+    setSyncError(null);
+    try {
+      await saveCloudAppData(user.id, dataRef.current);
+      setSyncStatus('synced');
+    } catch (err) {
+      setSyncStatus('error');
+      setSyncError(err instanceof Error ? err.message : 'Cloud sync failed');
+    }
+  };
 
   const gamification = useMemo(() => calculateGamification(data), [data]);
 
@@ -266,6 +390,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         loadStarterPack,
         restoreData,
         resetAllData,
+        user,
+        authLoading,
+        syncStatus,
+        syncError,
+        signInWithGoogle,
+        signOut,
+        syncNow,
       }}
     >
       {children}

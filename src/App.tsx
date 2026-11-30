@@ -59,6 +59,8 @@ function AppShell() {
     setHabitStatus,
     setExtraTaskStatus,
     updateProfile,
+    user,
+    syncStatus,
   } = useApp();
 
   const kanhaMode = Boolean(data.profile.kanhaMode);
@@ -182,6 +184,28 @@ function AppShell() {
               );
             })}
           </nav>
+
+          {/* Subtle Account & Sync Pill */}
+          <button
+            type="button"
+            onClick={() => setPage('settings')}
+            className="mt-2 w-full flex items-center justify-between px-3 py-2 rounded-2xl bg-white/75 border border-[#E7E2F7] text-[11px] font-semibold text-[#6B667C] hover:bg-white transition-colors"
+          >
+            <span className="truncate">
+              {user ? String(user.user_metadata?.full_name || user.email || 'Synced') : 'Sign in with Google'}
+            </span>
+            <span
+              className={`w-2 h-2 rounded-full shrink-0 ml-2 ${
+                !user
+                  ? 'bg-[#C9C3DA]'
+                  : syncStatus === 'error'
+                  ? 'bg-[#D97296]'
+                  : syncStatus === 'syncing'
+                  ? 'bg-[#7BB4E3] animate-pulse'
+                  : 'bg-[#6CC496]'
+              }`}
+            />
+          </button>
         </div>
 
         {/* Sidebar Bottom Card: Portrait in Kanha Mode only */}
