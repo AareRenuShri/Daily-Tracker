@@ -4,7 +4,6 @@ import {
   Calendar as CalendarIcon,
   ChevronLeft,
   ChevronRight,
-  Feather,
   Moon,
   Sparkles,
   Sun,
@@ -50,6 +49,7 @@ function formatJournalDate(dateKey: string): { weekday: string; monthDay: string
 export function JournalModal({ open, onClose }: JournalModalProps) {
   const { data, updateReflection } = useApp();
   const isDark = data.profile.theme === 'dark';
+  const kanhaMode = Boolean(data.profile.kanhaMode);
   const today = getTodayKey();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -400,7 +400,16 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
               isDark ? 'text-[#C9A962]' : 'text-[#8B7AC9]'
             }`}
           >
-            <Feather className="w-3.5 h-3.5" /> Journal Page
+            {kanhaMode ? (
+              <img
+                src="images/peacock-feather.png"
+                alt="Peacock feather"
+                className="w-4 h-4 object-contain"
+              />
+            ) : (
+              <BookOpen className="w-3.5 h-3.5" />
+            )}{' '}
+            Journal Page
           </span>
           <span
             className={`text-[11px] font-semibold transition-opacity duration-300 ${
@@ -658,15 +667,18 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
 
           {/* 3D INNER PAGE-TURN LEAF OVERLAY (Earlier Day / Next Day) */}
           {flipDirection && isOpen && turningSnapshot && (
-            <>
+            <div
+              className="pointer-events-none absolute inset-0 z-40"
+              style={{ transform: 'translateZ(6px)' }}
+            >
               {/* Soft Cast Shadow Underneath Turning Page */}
               <div
-                className={`pointer-events-none absolute inset-y-2.5 w-[calc(100%-20px)] md:w-[calc(50%-10px)] z-20 rounded-xl animate-journal-under-shadow ${
+                className={`pointer-events-none absolute inset-y-2.5 w-[calc(100%-20px)] md:w-[calc(50%-10px)] rounded-xl animate-journal-under-shadow ${
                   flipDirection === 'next' ? 'right-2.5 bg-black/25' : 'left-2.5 bg-black/25'
                 }`}
               />
               <div
-                className={`pointer-events-none absolute inset-y-2.5 w-[calc(100%-20px)] md:w-[calc(50%-10px)] z-30 journal-preserve-3d ${
+                className={`pointer-events-none absolute inset-y-2.5 w-[calc(100%-20px)] md:w-[calc(50%-10px)] journal-preserve-3d ${
                   flipDirection === 'next'
                     ? 'right-2.5 animate-journal-flip-next'
                     : 'left-2.5 animate-journal-flip-prev'
@@ -710,8 +722,16 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                   }`}
                   style={{ transform: 'rotateY(180deg)' }}
                 >
-                  <div className="h-full flex items-center justify-center opacity-20">
-                    <Feather className="w-8 h-8" />
+                  <div className="h-full flex items-center justify-center opacity-25">
+                    {kanhaMode ? (
+                      <img
+                        src="images/peacock-feather.png"
+                        alt="Peacock feather"
+                        className="w-10 h-10 object-contain"
+                      />
+                    ) : (
+                      <BookOpen className="w-8 h-8" />
+                    )}
                   </div>
                   <div
                     className="absolute inset-0 pointer-events-none"
@@ -721,7 +741,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                   />
                 </div>
               </div>
-            </>
+            </div>
           )}
         </div>
 
