@@ -124,22 +124,24 @@ function AppShell() {
           </div>
 
           {/* Tiny Level & Nickname badge under Title */}
-          <div className="mb-4 px-3 py-2 rounded-2xl bg-white/85 border border-[#E7E2F7]">
-            <div className="flex items-center justify-between text-[11px] font-bold">
-              <span className="inline-flex items-center gap-1">
-                {kanhaMode ? (
-                  <PixelPeacockFeather className="w-6 h-6" />
-                ) : (
-                  <Star className="w-3.5 h-3.5 text-[#E5B84B]" />
-                )}
-                <span>Lvl {gamification.level}</span>
-                <span className="text-[#2A9D8F] truncate max-w-[96px]">
-                  · {getLevelNickname(gamification.level, kanhaMode)}
-                </span>
-              </span>
-              <span className="text-[#7E7991]">{gamification.totalXP} XP</span>
+          <div className="mb-4 px-3 py-2.5 rounded-2xl bg-white/85 border border-[#E7E2F7]">
+            <div className="flex items-center gap-2.5">
+              {kanhaMode ? (
+                <PixelPeacockFeather className="w-9 h-9" />
+              ) : (
+                <Star className="w-4 h-4 text-[#E5B84B] shrink-0" />
+              )}
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center justify-between text-[11px] font-bold">
+                  <span>Lvl {gamification.level}</span>
+                  <span className="text-[#7E7991]">{gamification.totalXP} XP</span>
+                </div>
+                <div className="text-[11px] font-bold text-[#2A9D8F] truncate">
+                  {getLevelNickname(gamification.level, kanhaMode)}
+                </div>
+              </div>
             </div>
-            <div className="mt-1.5 h-1.5 rounded-full bg-[#F1EEF9] overflow-hidden">
+            <div className="mt-2 h-1.5 rounded-full bg-[#F1EEF9] overflow-hidden">
               <div
                 className="h-full rounded-full bg-gradient-to-r from-[#2A9D8F] via-[#56B4D3] to-[#B4A7EE] transition-all duration-500"
                 style={{ width: `${gamification.levelProgressPercent}%` }}
