@@ -96,7 +96,7 @@ export function SettingsPage() {
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     updateProfile({
-      name: name.trim() || 'Friend',
+      name: name.trim() || 'y/n',
       title: title.trim() || 'Cozy Explorer',
       bio: bio.trim(),
       avatar,
@@ -171,7 +171,7 @@ export function SettingsPage() {
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/85 text-[10px] font-bold text-[#7E6BC4]">
                 {title || 'Cozy Explorer'}
               </span>
-              <h1 className="font-pixel text-2xl text-[#514D60] mt-0.5">{name || 'Friend'}</h1>
+              <h1 className="font-pixel text-2xl text-[#514D60] mt-0.5">{name || 'y/n'}</h1>
               {bio && <p className="text-xs text-[#6B667C] italic mt-0.5">“{bio}”</p>}
             </div>
           </div>

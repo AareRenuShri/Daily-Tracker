@@ -93,11 +93,11 @@ export function HomePage({
   const allDone = summary.totalCount > 0 && summary.completionPercent === 100;
 
   const greetingName = kanhaMode
-    ? data.profile.name === 'Friend'
+    ? data.profile.name === 'y/n' || data.profile.name === 'Friend'
       ? 'Sakhi'
       : data.profile.name
-    : data.profile.name === 'Sakhi'
-    ? 'Friend'
+    : data.profile.name === 'Sakhi' || data.profile.name === 'Friend'
+    ? 'y/n'
     : data.profile.name;
 
   return (

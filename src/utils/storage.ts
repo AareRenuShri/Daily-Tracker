@@ -6,7 +6,7 @@ export const STORAGE_KEY = 'kanha_quest_data_v1';
 export const DEFAULT_DATA: AppData = {
   version: 1,
   profile: {
-    name: 'Friend',
+    name: 'y/n',
     title: 'Cozy Explorer',
     bio: 'Taking one gentle, joyful step every day.',
     avatar: 'sparkles',
