@@ -206,9 +206,7 @@ export function SettingsPage() {
         <div className="rounded-3xl bg-white border border-[#E7E2F7] p-6 shadow-xs">
           <h2 className="font-pixel text-lg text-[#514D60] mb-1">Appearance &amp; Vibe</h2>
           <p className="text-xs text-[#7E7991] mb-4">
-            {kanhaMode
-              ? 'Choose between Soft Pastel Cream and Galaxy Milky Way mode.'
-              : 'Choose between Day Mode and Night Mode.'}
+            Choose between Day Mode and Night Mode.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
@@ -224,9 +222,7 @@ export function SettingsPage() {
                 <Sun className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-extrabold text-[#514D60]">
-                  {kanhaMode ? 'Soft Pastel' : 'Day Mode'}
-                </div>
+                <div className="text-xs font-extrabold text-[#514D60]">Day Mode</div>
                 <div className="text-[10px] text-[#7E7991]">
                   {kanhaMode ? 'Warm & airy' : 'Clean solid pastel'}
                 </div>
@@ -254,9 +250,7 @@ export function SettingsPage() {
                 <Moon className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-extrabold text-[#514D60]">
-                  {kanhaMode ? 'Galaxy Milky Way' : 'Night Mode'}
-                </div>
+                <div className="text-xs font-extrabold text-[#514D60]">Night Mode</div>
                 <div className="text-[10px] text-[#7E7991]">
                   {kanhaMode ? 'Peacock nebula & stars' : 'Velvet noir & rose'}
                 </div>
