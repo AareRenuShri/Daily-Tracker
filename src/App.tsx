@@ -120,12 +120,16 @@ function AppShell() {
                   className="w-9 h-9 object-contain rounded-xl"
                 />
               ) : (
-                <Sparkles className="w-5 h-5 text-[#7E6BC4]" />
+                <img
+                  src="images/qwest-icon.png"
+                  alt="Qwest"
+                  className="w-10 h-10 object-cover rounded-xl"
+                />
               )}
             </button>
             <div>
               <div className="font-pixel text-base text-[#514D60] leading-tight">
-                {kanhaMode ? 'Kanha Quest' : 'Daily Flow'}
+                {kanhaMode ? 'Kanha Quest' : 'Qwest'}
               </div>
               <div className="text-[11px] font-semibold text-[#7E7991] flex items-center gap-1">
                 <Compass className="w-3 h-3" /> {data.profile.title || 'Personal Planner'}
@@ -215,11 +219,15 @@ function AppShell() {
                 className="w-7 h-7 object-contain rounded-lg"
               />
             ) : (
-              <Sparkles className="w-4 h-4 text-[#7E6BC4]" />
+              <img
+                src="images/qwest-icon.png"
+                alt="Qwest"
+                className="w-7 h-7 object-cover rounded-lg"
+              />
             )}
           </button>
           <span className="font-pixel text-sm text-[#514D60]">
-            {kanhaMode ? 'Kanha Quest' : 'Daily Flow'}
+            {kanhaMode ? 'Kanha Quest' : 'Qwest'}
           </span>
         </div>
         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#D9EFE3] text-[11px] font-bold text-[#2B5D4A]">

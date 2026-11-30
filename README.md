@@ -1,4 +1,4 @@
-# 🦚 Kanha Quest — Cozy Daily Productivity & Habit Tracker
+# Qwest — Daily Productivity & Habit Tracker
 
 > **Live App:** [https://aarerenushri.github.io/Daily-Tracker/](https://aarerenushri.github.io/Daily-Tracker/)
 

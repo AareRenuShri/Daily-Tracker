@@ -485,7 +485,7 @@ export function SettingsPage() {
         </div>
         {/* Discreet Version Footer with hidden 3-tap secret toggle */}
         <div className="text-center text-[11px] text-[#9A95AC] pt-1 select-none">
-          {kanhaMode ? 'Kanha Quest' : 'Cozy Quest'} v1.0 · Made with{' '}
+          {kanhaMode ? 'Kanha Quest' : 'Qwest'} v1.0 · Made with{' '}
           <button
             type="button"
             onClick={handleSecretTap}
