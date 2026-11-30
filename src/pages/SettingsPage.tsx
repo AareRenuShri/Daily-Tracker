@@ -1,30 +1,46 @@
 import React, { useRef, useState } from 'react';
-import { Download, Flame, Moon, RotateCcw, Sparkles, Sun, Upload } from 'lucide-react';
+import { Download, Flame, Heart, Leaf, Moon, RotateCcw, Sparkles, Star, Sun, Upload } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { getLevelNickname, KANHA_IMAGES, PIXEL_IMAGES } from '../data/kanhaAssets';
+import { getLevelNickname, KANHA_IMAGES } from '../data/kanhaAssets';
 import { exportAsCSV, exportAsJSON, validateBackupJSON } from '../utils/storage';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { PixelAvatarIcon, PixelPeacockFeather, PixelStar } from '../components/PixelDecorations';
+import { PixelPeacockFeather } from '../components/PixelDecorations';
 
-const PIXEL_AVATAR_OPTIONS = [
-  { label: 'Shark Cat', src: PIXEL_IMAGES.sharkCat },
-  { label: 'Gojo', src: PIXEL_IMAGES.gojo },
-  { label: 'Naruto', src: PIXEL_IMAGES.naruto },
-  { label: 'Luffy', src: PIXEL_IMAGES.luffy },
-  { label: 'Tanjiro', src: PIXEL_IMAGES.tanjiro },
-  { label: 'Nezuko', src: PIXEL_IMAGES.nezuko },
-  { label: 'Yor', src: PIXEL_IMAGES.yor },
-  { label: 'Asta', src: PIXEL_IMAGES.asta },
-  { label: 'Sukuna', src: PIXEL_IMAGES.sukuna },
-  { label: 'Spider-Man', src: PIXEL_IMAGES.spiderman },
-  { label: 'Deadpool', src: PIXEL_IMAGES.deadpool },
-  { label: 'Harry Potter', src: PIXEL_IMAGES.harry },
-  { label: 'Groot', src: PIXEL_IMAGES.groot },
-  { label: 'Ghost & Cat', src: PIXEL_IMAGES.ghostCat },
-  { label: 'Pixel Bunny', src: PIXEL_IMAGES.bunny },
-  { label: 'Lop Bunny', src: PIXEL_IMAGES.lopBunny },
-  { label: 'Sleepy Duck', src: PIXEL_IMAGES.duck },
+const MINIMAL_AVATAR_OPTIONS = [
+  { label: 'Sparkles', id: 'sparkles', bg: '#DCD6F7' },
+  { label: 'Sun', id: 'sun', bg: '#F8EDC9' },
+  { label: 'Moon', id: 'moon', bg: '#D9EAF7' },
+  { label: 'Leaf', id: 'leaf', bg: '#D9EFE3' },
+  { label: 'Star', id: 'star', bg: '#F8EDC9' },
+  { label: 'Heart', id: 'heart', bg: '#F6DCE8' },
 ];
+
+function MinimalAvatarBadge({ id, size = 'lg' }: { id: string; size?: 'sm' | 'lg' }) {
+  const opt = MINIMAL_AVATAR_OPTIONS.find((o) => o.id === id) ?? MINIMAL_AVATAR_OPTIONS[0];
+  const iconCls = size === 'lg' ? 'w-9 h-9 text-[#514D60]' : 'w-5 h-5 text-[#514D60]';
+  return (
+    <div
+      className={`${
+        size === 'lg' ? 'w-20 h-20 rounded-3xl' : 'w-10 h-10 rounded-xl'
+      } flex items-center justify-center border border-white shadow-xs`}
+      style={{ backgroundColor: opt.bg }}
+    >
+      {id === 'sun' ? (
+        <Sun className={iconCls} />
+      ) : id === 'moon' ? (
+        <Moon className={iconCls} />
+      ) : id === 'leaf' ? (
+        <Leaf className={iconCls} />
+      ) : id === 'star' ? (
+        <Star className={iconCls} />
+      ) : id === 'heart' ? (
+        <Heart className={iconCls} />
+      ) : (
+        <Sparkles className={iconCls} />
+      )}
+    </div>
+  );
+}
 
 const AVATAR_OPTIONS = [
   { label: 'Flute Notes', src: KANHA_IMAGES.fluteNotes },
@@ -137,16 +153,14 @@ export function SettingsPage() {
         {/* Live Profile Card */}
         <div className="rounded-3xl bg-gradient-to-r from-[#F6DCE8]/65 via-[#DCD6F7]/55 to-[#D9EAF7]/65 border border-[#E5DFF7] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-4">
-            {avatar.includes('images/') ? (
+            {kanhaMode && avatar.includes('images/') ? (
               <img
                 src={avatar}
                 alt="Profile avatar"
                 className="w-20 h-20 object-contain rounded-3xl bg-white/85 p-1 border border-white shadow-xs"
               />
             ) : (
-              <div className="w-20 h-20 rounded-3xl bg-white/85 p-2 border border-white shadow-xs flex items-center justify-center">
-                <PixelAvatarIcon id={avatar} className="w-14 h-14" />
-              </div>
+              <MinimalAvatarBadge id={avatar} size="lg" />
             )}
             <div>
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/85 text-[10px] font-bold text-[#7E6BC4]">
@@ -159,7 +173,7 @@ export function SettingsPage() {
           <div className="flex gap-2.5 shrink-0">
             <div className="rounded-2xl bg-white/85 px-3.5 py-2 text-center">
               <div className="flex items-center justify-center gap-1 text-xs font-bold text-[#514D60]">
-                {kanhaMode ? <PixelPeacockFeather className="w-4 h-4" /> : <PixelStar className="w-4 h-4" />} Lvl {gamification.level}
+                {kanhaMode ? <PixelPeacockFeather className="w-4 h-4" /> : <Star className="w-4 h-4 text-[#E5B84B]" />} Lvl {gamification.level}
               </div>
               <div className="text-[10px] text-[#7E7991]">{getLevelNickname(gamification.level, kanhaMode)}</div>
             </div>
@@ -281,23 +295,21 @@ export function SettingsPage() {
                 ))}
               </div>
             ) : (
-              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                {PIXEL_AVATAR_OPTIONS.map((opt) => (
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                {MINIMAL_AVATAR_OPTIONS.map((opt) => (
                   <button
                     type="button"
-                    key={opt.src}
-                    onClick={() => setAvatar(opt.src)}
+                    key={opt.id}
+                    onClick={() => setAvatar(opt.id)}
                     title={opt.label}
-                    className={`p-1.5 rounded-2xl border-2 transition-all bg-[#FFFDF8] flex flex-col items-center gap-1 ${
-                      avatar === opt.src
+                    className={`p-2 rounded-2xl border-2 transition-all bg-[#FFFDF8] flex flex-col items-center gap-1 ${
+                      avatar === opt.id
                         ? 'border-[#9B8FE2] bg-[#DCD6F7]/35 scale-105'
                         : 'border-[#F1EEF9] hover:border-[#DCD6F7]'
                     }`}
                   >
-                    <img src={opt.src} alt={opt.label} className="w-11 h-11 object-contain rounded-xl" />
-                    <span className="text-[9px] font-bold text-[#6B667C] truncate max-w-full">
-                      {opt.label}
-                    </span>
+                    <MinimalAvatarBadge id={opt.id} size="sm" />
+                    <span className="text-[10px] font-bold text-[#6B667C]">{opt.label}</span>
                   </button>
                 ))}
               </div>

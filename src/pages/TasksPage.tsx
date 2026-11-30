@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { Calendar, Edit2, Plus, Trash2 } from 'lucide-react';
+import { Calendar, CheckSquare, Edit2, Plus, Trash2 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ExtraTask } from '../types';
-import { CATEGORY_KANHA_MAP, KANHA_IMAGES, PIXEL_IMAGES, PIXEL_TASK_FILTER_MAP, TASK_FILTER_KANHA_MAP } from '../data/kanhaAssets';
+import { KANHA_IMAGES, TASK_FILTER_KANHA_MAP } from '../data/kanhaAssets';
 import { formatShortDate, getTodayKey } from '../utils/dateUtils';
 import { TaskItemRow } from '../components/TaskItemRow';
 import { ConfirmDialog } from '../components/ConfirmDialog';
@@ -47,15 +47,17 @@ export function TasksPage({
     <div className="space-y-6">
       <div className="rounded-3xl bg-gradient-to-r from-[#D9EAF7]/75 to-[#F8EDC9]/60 border border-[#D4E4F2] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <img
-            src={
-              kanhaMode
-                ? TASK_FILTER_KANHA_MAP[filter] || KANHA_IMAGES.oneDay
-                : PIXEL_TASK_FILTER_MAP[filter] || PIXEL_IMAGES.naruto
-            }
-            alt="Tasks Mascot"
-            className="w-24 h-24 object-contain rounded-2xl shrink-0"
-          />
+          {kanhaMode ? (
+            <img
+              src={TASK_FILTER_KANHA_MAP[filter] || KANHA_IMAGES.oneDay}
+              alt="Tasks Mascot"
+              className="w-24 h-24 object-contain rounded-2xl shrink-0"
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-2xl bg-white/85 flex items-center justify-center shrink-0">
+              <CheckSquare className="w-8 h-8 text-[#5A8FBC]" />
+            </div>
+          )}
           <div>
             <h1 className="font-pixel text-lg sm:text-xl text-[#514D60]">Extra &amp; One-Time Tasks</h1>
             <p className="text-xs sm:text-sm text-[#6B667C] mt-0.5">
@@ -91,15 +93,13 @@ export function TasksPage({
                 : 'bg-white border-[#ECE8F6] text-[#7E7991] hover:bg-[#F3F8FD]'
             }`}
           >
-            <img
-              src={
-                kanhaMode
-                  ? TASK_FILTER_KANHA_MAP[tab.id] || KANHA_IMAGES.oneDay
-                  : PIXEL_TASK_FILTER_MAP[tab.id] || PIXEL_IMAGES.naruto
-              }
-              alt=""
-              className="w-5 h-5 object-contain rounded-md"
-            />
+            {kanhaMode && (
+              <img
+                src={TASK_FILTER_KANHA_MAP[tab.id] || KANHA_IMAGES.oneDay}
+                alt=""
+                className="w-5 h-5 object-contain rounded-md"
+              />
+            )}
             {tab.label}
           </button>
         ))}
@@ -114,7 +114,7 @@ export function TasksPage({
               className="w-20 h-20 object-contain mx-auto mb-3"
             />
           ) : (
-            <PixelGem className="w-14 h-14 mx-auto mb-3" />
+            <CheckSquare className="w-12 h-12 text-[#88BBE6] mx-auto mb-3" />
           )}
           <h3 className="font-pixel text-sm text-[#514D60]">No tasks in this view</h3>
           <p className="text-xs text-[#7E7991] mt-1">

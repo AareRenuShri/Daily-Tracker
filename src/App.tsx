@@ -3,9 +3,12 @@ import {
   BarChart3,
   CalendarDays,
   CheckSquare,
+  Compass,
   Home,
   Repeat,
   Settings,
+  Sparkles,
+  Star,
   Trophy,
 } from 'lucide-react';
 import { AppProvider, useApp } from './context/AppContext';
@@ -101,28 +104,22 @@ function AppShell() {
               className="w-11 h-11 rounded-2xl bg-[#DCD6F7]/50 p-1 flex items-center justify-center shrink-0 cursor-default focus:outline-none"
               aria-label="App Emblem"
             >
-              {(data.profile.avatar || '').includes('images/') ? (
+              {kanhaMode && (data.profile.avatar || '').includes('images/') ? (
                 <img
-                  src={
-                    kanhaMode
-                      ? data.profile.avatar || KANHA_IMAGES.crawlingHappy
-                      : (data.profile.avatar || '').includes('kanha')
-                      ? 'images/pixel/pixel-shark-cat.png'
-                      : data.profile.avatar
-                  }
-                  alt="Quest Emblem"
+                  src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
+                  alt="Kanha Quest"
                   className="w-9 h-9 object-contain rounded-xl"
                 />
               ) : (
-                <PixelAvatarIcon id={data.profile.avatar} className="w-9 h-9" />
+                <Sparkles className="w-5 h-5 text-[#7E6BC4]" />
               )}
             </button>
             <div>
               <div className="font-pixel text-base text-[#514D60] leading-tight">
-                {kanhaMode ? 'Kanha Quest' : 'Cozy Quest'}
+                {kanhaMode ? 'Kanha Quest' : 'Daily Flow'}
               </div>
               <div className="text-[11px] font-semibold text-[#7E7991] flex items-center gap-1">
-                <PixelCloud className="w-4 h-2.5" /> {data.profile.title || 'Cozy Planner'}
+                <Compass className="w-3 h-3" /> {data.profile.title || 'Personal Planner'}
               </div>
             </div>
           </div>
@@ -134,7 +131,7 @@ function AppShell() {
                 {kanhaMode ? (
                   <PixelPeacockFeather className="w-4 h-4" />
                 ) : (
-                  <PixelStar className="w-3.5 h-3.5" />
+                  <Star className="w-3.5 h-3.5 text-[#E5B84B]" />
                 )}
                 <span>Lvl {gamification.level}</span>
                 <span className="text-[#2A9D8F] truncate max-w-[96px]">
@@ -192,14 +189,9 @@ function AppShell() {
               />
             </div>
           ) : (
-            <div className="rounded-2xl bg-white/80 border border-[#E7E2F7] p-3 text-center">
-              <img
-                src="images/pixel/pixel-ghost-cat.png"
-                alt="Cozy Quest Mascot"
-                className="w-20 h-20 object-contain mx-auto mb-1"
-              />
+            <div className="rounded-2xl bg-white/75 border border-[#E7E2F7] p-3.5 text-center">
               <p className="text-[11px] font-bold text-[#6B667C]">
-                Level up your daily quests!
+                Small steps every day.
               </p>
             </div>
           )}
@@ -215,31 +207,25 @@ function AppShell() {
             className="w-8 h-8 rounded-xl bg-[#DCD6F7]/50 p-0.5 flex items-center justify-center cursor-default focus:outline-none"
             aria-label="App Emblem"
           >
-            {(data.profile.avatar || '').includes('images/') ? (
+            {kanhaMode && (data.profile.avatar || '').includes('images/') ? (
               <img
-                src={
-                  kanhaMode
-                    ? data.profile.avatar || KANHA_IMAGES.crawlingHappy
-                    : (data.profile.avatar || '').includes('kanha')
-                    ? 'images/pixel/pixel-shark-cat.png'
-                    : data.profile.avatar
-                }
-                alt="Quest Emblem"
+                src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
+                alt="Kanha Quest"
                 className="w-7 h-7 object-contain rounded-lg"
               />
             ) : (
-              <PixelAvatarIcon id={data.profile.avatar} className="w-7 h-7" />
+              <Sparkles className="w-4 h-4 text-[#7E6BC4]" />
             )}
           </button>
           <span className="font-pixel text-sm text-[#514D60]">
-            {kanhaMode ? 'Kanha Quest' : 'Cozy Quest'}
+            {kanhaMode ? 'Kanha Quest' : 'Daily Flow'}
           </span>
         </div>
         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#D9EFE3] text-[11px] font-bold text-[#2B5D4A]">
           {kanhaMode ? (
             <PixelPeacockFeather className="w-4 h-4" />
           ) : (
-            <PixelStar className="w-3.5 h-3.5" />
+            <Star className="w-3.5 h-3.5 text-[#E5B84B]" />
           )}{' '}
           Lvl {gamification.level} · {gamification.totalXP} XP
         </span>

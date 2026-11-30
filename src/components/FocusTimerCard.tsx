@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Maximize2, Minimize2, Music, Pause, Play, RotateCcw, Timer, Upload, Volume2, VolumeX } from 'lucide-react';
-import { FOCUS_BG_IMAGES, KANHA_IMAGES, PIXEL_IMAGES } from '../data/kanhaAssets';
+import { FOCUS_BG_IMAGES, KANHA_IMAGES } from '../data/kanhaAssets';
 import {
   FluteTrackId,
   playFluteMelody,
@@ -350,17 +350,9 @@ export function FocusTimerCard({
                 className="w-20 h-20 object-contain shrink-0"
               />
             ) : (
-              <img
-                src={
-                  running
-                    ? PIXEL_IMAGES.harry
-                    : secondsLeft === 0
-                    ? PIXEL_IMAGES.spiderman
-                    : PIXEL_IMAGES.ghostCat
-                }
-                alt="Focus Mascot"
-                className="w-16 h-16 object-contain rounded-2xl shrink-0"
-              />
+              <div className="w-16 h-16 rounded-2xl bg-[#FAF8FF] border border-[#ECE8F6] flex items-center justify-center shrink-0">
+                <Timer className="w-7 h-7 text-[#7E6BC4]" />
+              </div>
             )}
             <div>
               <div className="text-2xl font-extrabold text-[#514D60] tracking-wider tabular-nums">
@@ -511,20 +503,14 @@ export function FocusTimerCard({
               <div
                 className="absolute inset-0 flex flex-col items-center justify-center"
                 style={{
-                  background: 'linear-gradient(160deg, #1E1B2E 0%, #2D2649 55%, #1A2B3C 100%)',
+                  background: 'linear-gradient(145deg, #1E293B 0%, #312E81 55%, #0F172A 100%)',
                 }}
               >
-                <div className="flex items-center gap-6 opacity-80 mb-4">
-                  <PixelStar className="w-8 h-8 animate-float-slow" />
-                  <PixelCloud className="w-16 h-10" />
-                  <PixelStar className="w-6 h-6 animate-float-slow" />
+                <div className="w-24 h-24 rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-4">
+                  <Timer className="w-11 h-11 text-[#DCD6F7]" />
                 </div>
-                <img
-                  src={PIXEL_IMAGES.gojo}
-                  alt="Focus Sanctuary"
-                  className="w-44 h-44 object-contain rounded-3xl animate-float-slow drop-shadow-2xl"
-                />
-                <p className="font-pixel text-2xl text-[#DCD6F7] mt-4">Focus Sanctuary</p>
+                <p className="font-pixel text-2xl text-white">Focus Mode</p>
+                <p className="text-xs text-white/60 mt-1">Stay present. You&apos;ve got this.</p>
               </div>
             )}
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/50 via-transparent to-black/25 pointer-events-none" />
@@ -554,7 +540,7 @@ export function FocusTimerCard({
                   className="w-14 h-14 object-contain shrink-0"
                 />
               ) : (
-                <PixelStar className="w-10 h-10 shrink-0" />
+                <Timer className="w-8 h-8 text-[#DCD6F7] shrink-0" />
               )}
               <div>
                 <div className="font-pixel text-base text-[#F8EDC9]">

@@ -6,11 +6,13 @@ import {
   Plus,
   RefreshCw,
   Sparkles,
+  Sun,
+  Target,
   Trophy,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { MoodType } from '../types';
-import { DAILY_CHALLENGES, getDailySakhiQuote, KANHA_IMAGES, PIXEL_IMAGES } from '../data/kanhaAssets';
+import { DAILY_CHALLENGES, getDailySakhiQuote, KANHA_IMAGES } from '../data/kanhaAssets';
 import {
   formatReadableDate,
   formatShortDate,
@@ -109,19 +111,9 @@ export function HomePage({
                 className="w-28 h-28 sm:w-32 sm:h-32 object-contain shrink-0 drop-shadow-xs animate-float-slow"
               />
             ) : (
-              <img
-                src={
-                  allDone
-                    ? PIXEL_IMAGES.luffy
-                    : greeting.period === 'night'
-                    ? PIXEL_IMAGES.ghostCat
-                    : greeting.period === 'morning'
-                    ? PIXEL_IMAGES.tanjiro
-                    : PIXEL_IMAGES.gojo
-                }
-                alt="Hero Mascot"
-                className="w-24 h-24 sm:w-28 sm:h-28 object-contain rounded-3xl shrink-0 drop-shadow-xs animate-float-slow"
-              />
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/85 border border-white flex items-center justify-center shrink-0 shadow-xs">
+                <Sun className="w-10 h-10 text-[#E5B84B]" />
+              </div>
             )}
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#7E7991]">
@@ -194,11 +186,9 @@ export function HomePage({
                 className="w-16 h-16 object-contain shrink-0"
               />
             ) : (
-              <img
-                src={PIXEL_IMAGES.naruto}
-                alt="Daily Quote"
-                className="w-14 h-14 object-contain rounded-2xl shrink-0"
-              />
+              <div className="w-11 h-11 rounded-2xl bg-[#F8EDC9]/75 flex items-center justify-center shrink-0">
+                <Sparkles className="w-5 h-5 text-[#B48A2C]" />
+              </div>
             )}
             <div className="min-w-0">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E6BC4] block">
@@ -252,11 +242,9 @@ export function HomePage({
                     className="w-20 h-20 object-contain mx-auto mb-2"
                   />
                 ) : (
-                  <img
-                    src={PIXEL_IMAGES.lopBunny}
-                    alt="Empty habits"
-                    className="w-20 h-20 object-contain rounded-2xl mx-auto mb-2"
-                  />
+                  <div className="w-14 h-14 rounded-2xl bg-[#DCD6F7]/40 flex items-center justify-center mx-auto mb-2">
+                    <Target className="w-7 h-7 text-[#7E6BC4]" />
+                  </div>
                 )}
                 <p className="font-pixel text-xs text-[#514D60]">No habits scheduled for today</p>
                 <p className="text-xs text-[#7E7991] mt-1 max-w-sm mx-auto">
@@ -348,11 +336,9 @@ export function HomePage({
                     className="w-16 h-16 object-contain shrink-0"
                   />
                 ) : (
-                  <img
-                    src={PIXEL_IMAGES.duck}
-                    alt="No extra tasks"
-                    className="w-16 h-16 object-contain rounded-2xl shrink-0"
-                  />
+                  <div className="w-12 h-12 rounded-2xl bg-[#D9EAF7]/70 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-6 h-6 text-[#5A8FBC]" />
+                  </div>
                 )}
                 <div>
                   <p className="text-sm font-bold text-[#514D60]">No extra tasks for today</p>
@@ -502,11 +488,9 @@ export function HomePage({
                   className="w-16 h-16 object-contain shrink-0"
                 />
               ) : (
-                <img
-                  src={reflection.challengeCompleted ? PIXEL_IMAGES.deadpool : PIXEL_IMAGES.asta}
-                  alt="Side quest"
-                  className="w-16 h-16 object-contain rounded-2xl shrink-0"
-                />
+                <div className="w-12 h-12 rounded-2xl bg-white/85 flex items-center justify-center shrink-0">
+                  <Trophy className="w-6 h-6 text-[#D9A738]" />
+                </div>
               )}
               {editingChallenge ? (
                 <form

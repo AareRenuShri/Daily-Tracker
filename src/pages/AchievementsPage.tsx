@@ -1,21 +1,8 @@
 import React from 'react';
-import { Flame, Lock, Sparkles } from 'lucide-react';
+import { Award, Flame, Lock, Sparkles, Trophy } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { KANHA_IMAGES, PIXEL_IMAGES } from '../data/kanhaAssets';
+import { KANHA_IMAGES } from '../data/kanhaAssets';
 import { PixelStar, PixelTrophy } from '../components/PixelDecorations';
-
-const PIXEL_BADGE_IMG: Record<string, string> = {
-  'first-step': PIXEL_IMAGES.sharkCat,
-  'streak-3': PIXEL_IMAGES.tanjiro,
-  'streak-7': PIXEL_IMAGES.luffy,
-  'streak-30': PIXEL_IMAGES.gojo,
-  'tasks-25': PIXEL_IMAGES.spiderman,
-  'tasks-100': PIXEL_IMAGES.naruto,
-  'perfect-day': PIXEL_IMAGES.deadpool,
-  'perfect-week': PIXEL_IMAGES.asta,
-  journaler: PIXEL_IMAGES.harry,
-  challenger: PIXEL_IMAGES.sukuna,
-};
 
 const BADGES = [
   {
@@ -100,11 +87,17 @@ export function AchievementsPage() {
       <div className="rounded-3xl bg-gradient-to-r from-[#DCD6F7]/75 via-[#F8EDC9]/65 to-[#F6DCE8]/70 border border-[#E5DFF7] p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <img
-              src={kanhaMode ? KANHA_IMAGES.starJar : PIXEL_IMAGES.naruto}
-              alt="Level Mascot"
-              className="w-24 h-24 object-contain rounded-2xl animate-float-slow"
-            />
+            {kanhaMode ? (
+              <img
+                src={KANHA_IMAGES.starJar}
+                alt="Level Mascot"
+                className="w-24 h-24 object-contain rounded-2xl animate-float-slow"
+              />
+            ) : (
+              <div className="w-20 h-20 rounded-3xl bg-white/85 flex items-center justify-center shrink-0">
+                <Trophy className="w-10 h-10 text-[#D9A738]" />
+              </div>
+            )}
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 text-xs font-bold text-[#6E5B24]">
                 <PixelStar className="w-3.5 h-3.5" /> Level {gamification.level}
@@ -170,11 +163,15 @@ export function AchievementsPage() {
                     unlocked ? 'bg-[#F8EDC9]/55' : 'bg-[#ECE8F6]'
                   }`}
                 >
-                  <img
-                    src={kanhaMode ? b.img : PIXEL_BADGE_IMG[b.id] || PIXEL_IMAGES.gojo}
-                    alt={b.title}
-                    className={`w-16 h-16 object-contain rounded-xl ${unlocked ? '' : 'grayscale opacity-50'}`}
-                  />
+                  {kanhaMode ? (
+                    <img
+                      src={b.img}
+                      alt={b.title}
+                      className={`w-16 h-16 object-contain rounded-xl ${unlocked ? '' : 'grayscale opacity-50'}`}
+                    />
+                  ) : (
+                    <Award className={`w-8 h-8 ${unlocked ? 'text-[#D9A738]' : 'text-[#A8A3BA]'}`} />
+                  )}
                   {!unlocked && (
                     <Lock className="w-4 h-4 text-[#7E7991] absolute bottom-1 right-1" />
                   )}

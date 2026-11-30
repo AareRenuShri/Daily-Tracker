@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { KANHA_IMAGES, PIXEL_IMAGES } from '../data/kanhaAssets';
+import { Heart, Sparkles, Star } from 'lucide-react';
+import { KANHA_IMAGES } from '../data/kanhaAssets';
 import { playKanhaGiggle, unlockFluteAudio } from '../utils/fluteSound';
-import { PixelDragon, PixelFox, PixelHeart, PixelPeacockFeather, PixelSlime, PixelStar } from './PixelDecorations';
+import { PixelHeart, PixelPeacockFeather, PixelStar } from './PixelDecorations';
 
 interface KanhaCompanionProps {
   companionName: string;
@@ -29,7 +30,7 @@ export function KanhaCompanion({
 }: KanhaCompanionProps) {
   const [pats, setPats] = useState(0);
   const [justPatted, setJustPatted] = useState(false);
-  const displayName = kanhaMode ? companionName : companionName === 'Kanha' ? 'Pip' : companionName;
+  const displayName = kanhaMode ? companionName : 'Daily Momentum';
 
   const state = useMemo(() => {
     if (totalCount === 0) {
@@ -120,17 +121,9 @@ export function KanhaCompanion({
               className="w-32 h-32 object-contain animate-float-slow drop-shadow-xs transition-transform group-hover:scale-105"
             />
           ) : (
-            <img
-              src={
-                completionPercent === 100
-                  ? PIXEL_IMAGES.luffy
-                  : completionPercent >= 50
-                  ? PIXEL_IMAGES.sharkCat
-                  : PIXEL_IMAGES.bunny
-              }
-              alt={displayName}
-              className="w-28 h-28 object-contain rounded-2xl animate-float-slow transition-transform group-hover:scale-105"
-            />
+            <div className="w-20 h-20 rounded-3xl bg-white/80 border border-white flex items-center justify-center shadow-xs">
+              <Sparkles className="w-9 h-9 text-[#8C7AD9]" />
+            </div>
           )}
           {justPatted && (
             <>
@@ -174,14 +167,14 @@ export function KanhaCompanion({
 
           <div className="flex items-center justify-between gap-2 pt-0.5">
             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6B667C]">
-              <PixelStar className="w-3.5 h-3.5" /> {completedCount} stars today
+              {kanhaMode ? <PixelStar className="w-3.5 h-3.5" /> : <Star className="w-3.5 h-3.5 text-[#E5B84B]" />} {completedCount} stars today
             </span>
             <button
               type="button"
               onClick={handleCheer}
               className="px-3 py-1 rounded-full bg-white/85 hover:bg-white text-[11px] font-bold text-[#7E6BC4] shadow-2xs transition-colors"
             >
-              Cheer {displayName} ♡
+              {kanhaMode ? `Cheer ${displayName} ♡` : 'Boost Mood ✨'}
             </button>
           </div>
         </div>
