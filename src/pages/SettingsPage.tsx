@@ -207,7 +207,7 @@ export function SettingsPage() {
           <h2 className="font-pixel text-lg text-[#514D60] mb-1">Appearance &amp; Vibe</h2>
           <p className="text-xs text-[#7E7991] mb-4">
             {kanhaMode
-              ? 'Choose between Soft Pastel Cream and Oceanic Peacock Dark mode.'
+              ? 'Choose between Soft Pastel Cream and Galaxy Milky Way mode.'
               : 'Choose between Day Mode and Night Mode.'}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -255,10 +255,10 @@ export function SettingsPage() {
               </div>
               <div>
                 <div className="text-xs font-extrabold text-[#514D60]">
-                  {kanhaMode ? 'Oceanic Dark' : 'Night Mode'}
+                  {kanhaMode ? 'Galaxy Milky Way' : 'Night Mode'}
                 </div>
                 <div className="text-[10px] text-[#7E7991]">
-                  {kanhaMode ? 'Deep blue glow' : 'Velvet noir & rose'}
+                  {kanhaMode ? 'Peacock nebula & stars' : 'Velvet noir & rose'}
                 </div>
               </div>
             </button>
