@@ -1,6 +1,6 @@
 # Qwest — Daily Productivity & Habit Tracker
 
-> **Live App:** [https://aarerenushri.github.io/Daily-Tracker/](https://aarerenushri.github.io/Daily-Tracker/)
+> **Live App:** [https://aarerenushri.github.io/qwest/](https://aarerenushri.github.io/qwest/)
 
 A cozy, gamified personal productivity & habit-tracking web application featuring 60+ adorable baby Kanha illustrations, divine cursive typography, interactive analytics, a full-screen focus sanctuary with Bansuri flute audio, and three custom visual themes.
 

@@ -3,13 +3,15 @@
 <plist version="1.0">
 <dict>
   <key>CFBundleExecutable</key>
-  <string>KanhaQuest</string>
+  <string>Qwest</string>
   <key>CFBundleIdentifier</key>
-  <string>com.kanhaquest.menubar</string>
+  <string>com.qwest.menubar</string>
   <key>CFBundleName</key>
-  <string>Kanha Quest</string>
+  <string>Qwest</string>
   <key>CFBundleDisplayName</key>
-  <string>Kanha Quest</string>
+  <string>Qwest</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
   <key>CFBundleVersion</key>
   <string>1.0</string>
   <key>CFBundleShortVersionString</key>

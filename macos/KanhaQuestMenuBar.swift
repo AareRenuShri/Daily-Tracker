@@ -1,7 +1,7 @@
 import Cocoa
 import WebKit
 
-let LIVE_URL = "https://aarerenushri.github.io/Daily-Tracker/"
+let LIVE_URL = "https://aarerenushri.github.io/qwest/"
 
 class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
     var statusItem: NSStatusItem!
@@ -12,15 +12,15 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
         // 1. Setup Menu Bar Icon
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = statusItem.button {
-            if let iconPath = Bundle.main.path(forResource: "peacock-feather", ofType: "png"),
+            if let iconPath = Bundle.main.path(forResource: "qwest-icon", ofType: "png"),
                let img = NSImage(contentsOfFile: iconPath) {
-                img.size = NSSize(width: 22, height: 22)
-                img.isTemplate = true
+                img.size = NSSize(width: 20, height: 20)
+                img.isTemplate = false
                 button.image = img
             } else {
-                button.title = "🦚"
+                button.title = "Q"
             }
-            button.toolTip = "Kanha Quest — Habit Tracker"
+            button.toolTip = "Qwest — Habit Tracker"
             button.target = self
             button.action = #selector(statusBarClicked(_:))
             button.sendAction(on: [.leftMouseUp, .rightMouseUp])
@@ -54,7 +54,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
             backing: .buffered,
             defer: false
         )
-        window.title = "Kanha Quest — Daily Habit Tracker"
+        window.title = "Qwest — Daily Habit Tracker"
         window.isReleasedWhenClosed = false
         window.collectionBehavior = [.fullScreenPrimary, .canJoinAllSpaces]
         window.contentView = webView
@@ -68,11 +68,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
         }
         if event.type == .rightMouseUp {
             let menu = NSMenu()
-            menu.addItem(NSMenuItem(title: "Open Kanha Quest", action: #selector(showWindow), keyEquivalent: "o"))
+            menu.addItem(NSMenuItem(title: "Open Qwest", action: #selector(showWindow), keyEquivalent: "o"))
             menu.addItem(NSMenuItem(title: "Reload Page", action: #selector(reloadPage), keyEquivalent: "r"))
             menu.addItem(NSMenuItem(title: "Open in Default Browser", action: #selector(openInBrowser), keyEquivalent: "b"))
             menu.addItem(NSMenuItem.separator())
-            menu.addItem(NSMenuItem(title: "Quit Kanha Quest", action: #selector(quitApp), keyEquivalent: "q"))
+            menu.addItem(NSMenuItem(title: "Quit Qwest", action: #selector(quitApp), keyEquivalent: "q"))
             statusItem.menu = menu
             statusItem.button?.performClick(nil)
             statusItem.menu = nil

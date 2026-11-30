@@ -301,11 +301,18 @@ export const TASK_FILTER_KANHA_MAP: Record<string, string> = {
 };
 
 export const DAILY_CHALLENGES = [
-  { id: 'c1', title: 'Complete your highest-priority task before 2 PM', xp: 40 },
-  { id: 'c2', title: 'Finish at least 2 habits without skipping', xp: 40 },
-  { id: 'c3', title: 'Run a 25-minute Pomodoro focus session', xp: 40 },
-  { id: 'c4', title: 'Write a 1-sentence reflection in your daily journal', xp: 40 },
-  { id: 'c5', title: 'Drink water & take a mindful stretch break', xp: 40 },
-  { id: 'c6', title: 'Clear one pending extra task from your list', xp: 40 },
-  { id: 'c7', title: 'Review your weekly progress in Analytics', xp: 40 },
+  { id: 'c1', title: 'Read a book or article for 15 minutes', xp: 40 },
+  { id: 'c2', title: 'Do 20 squats or 15 jumping jacks to recharge', xp: 40 },
+  { id: 'c3', title: 'Go for a 15-minute walk without checking your phone', xp: 40 },
+  { id: 'c4', title: 'Run a 25-minute Pomodoro focus session', xp: 40 },
+  { id: 'c5', title: 'Stretch your neck, shoulders, and back for 5 minutes', xp: 40 },
+  { id: 'c6', title: 'Tidy up your desk or workspace in 5 minutes', xp: 40 },
+  { id: 'c7', title: 'Complete your highest-priority task before 2 PM', xp: 40 },
+  { id: 'c8', title: 'Read 10 pages of something you enjoy', xp: 40 },
+  { id: 'c9', title: 'Hold a 45-second plank or do 10 push-ups', xp: 40 },
+  { id: 'c10', title: 'Drink 2 full glasses of water & take 10 deep breaths', xp: 40 },
+  { id: 'c11', title: 'Write a 1-sentence reflection or 3 gratitudes in your journal', xp: 40 },
+  { id: 'c12', title: 'Finish at least 2 habits without skipping', xp: 40 },
+  { id: 'c13', title: 'Spend 10 minutes learning or practicing a skill', xp: 40 },
+  { id: 'c14', title: 'Clear one pending extra task from your list', xp: 40 },
 ];
