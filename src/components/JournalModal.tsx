@@ -340,7 +340,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                         >
                           {dateParts.weekday} · {dateParts.year}
                         </div>
-                        <h2 className="font-script text-4xl sm:text-[42px] font-bold mt-0.5 leading-tight">
+                        <h2 className="font-journal-cursive text-4xl sm:text-[44px] font-normal mt-0.5 leading-tight">
                           {dateParts.monthDay}
                         </h2>
                         <div
@@ -414,7 +414,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                             {promptValue ? 'Next prompt' : 'Inspire me'}
                           </button>
                         </div>
-                        <p className="font-script text-[19px] leading-snug opacity-90">
+                        <p className="font-journal-cursive text-[21px] font-normal leading-snug opacity-90">
                           {promptValue ||
                             'Tap “Inspire me” for a gentle reflection prompt, or write freely on the opposite page.'}
                         </p>
@@ -433,7 +433,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                             triggerSavedPulse();
                           }}
                           placeholder="A warm cup of tea, a kind message, a quiet sunset..."
-                          className="journal-paper-textarea font-script w-full resize-none text-[18px] leading-[1.7] focus:outline-none placeholder:opacity-45"
+                          className="journal-paper-textarea font-journal-cursive w-full resize-none text-[19px] font-normal leading-[1.7] focus:outline-none placeholder:opacity-45"
                         />
                       </div>
                     </div>
@@ -513,7 +513,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                           triggerSavedPulse();
                         }}
                         placeholder="Give today a title..."
-                        className="journal-paper-input font-script text-3xl sm:text-[34px] font-bold w-full focus:outline-none placeholder:opacity-35 mb-3 shrink-0"
+                        className="journal-paper-input font-journal-cursive text-3xl sm:text-[34px] font-normal w-full focus:outline-none placeholder:opacity-35 mb-3 shrink-0"
                       />
 
                       {/* Pure Unlined Editorial Writing Canvas */}
@@ -527,7 +527,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                           triggerSavedPulse();
                         }}
                         placeholder="Write freely... your thoughts, stories, and quiet moments belong here."
-                        className="journal-paper-textarea font-script flex-1 min-h-[260px] w-full resize-none text-[20px] leading-[1.85] focus:outline-none placeholder:opacity-40"
+                        className="journal-paper-textarea font-journal-cursive flex-1 min-h-[260px] w-full resize-none text-[21px] font-normal leading-[1.85] focus:outline-none placeholder:opacity-40"
                       />
                     </div>
 
@@ -542,7 +542,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                       >
                         <ChevronLeft className="w-4 h-4" /> Earlier
                       </button>
-                      <span className="hidden md:inline font-script text-base opacity-55">
+                      <span className="hidden md:inline font-journal-cursive text-lg font-normal opacity-55">
                         Qwest Keepsake
                       </span>
                       <button

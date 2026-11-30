@@ -623,6 +623,11 @@ html.dark ::-webkit-scrollbar-thumb {
   font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
+.font-journal-cursive {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 400;
+}
+
 .journal-perspective {
   perspective: 1200px;
 }
