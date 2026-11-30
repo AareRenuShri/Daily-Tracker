@@ -73,6 +73,10 @@ export interface DailyReflection {
   date: string; // YYYY-MM-DD
   mood?: MoodType;
   note: string;
+  journalTitle?: string;
+  journalGratitude?: string;
+  journalPrompt?: string;
+  journalBody?: string;
   challengeId?: string;
   customChallengeTitle?: string;
   challengeCompleted?: boolean;

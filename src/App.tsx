@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   BarChart3,
+  BookOpen,
   CalendarDays,
   CheckSquare,
   Compass,
@@ -24,6 +25,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { HabitFormModal } from './components/HabitFormModal';
 import { ExtraTaskFormModal } from './components/ExtraTaskFormModal';
 import { MissedReasonModal } from './components/MissedReasonModal';
+import { JournalModal } from './components/JournalModal';
 import { PixelAvatarIcon, PixelCloud, PixelPeacockFeather, PixelSprout, PixelStar } from './components/PixelDecorations';
 
 const NAV_ITEMS: Array<{
@@ -85,6 +87,7 @@ function AppShell() {
   };
 
   const [page, setPage] = useState<PageId>('home');
+  const [journalOpen, setJournalOpen] = useState(false);
   const [habitModalOpen, setHabitModalOpen] = useState(false);
   const [editingHabit, setEditingHabit] = useState<Habit | null>(null);
 
@@ -367,6 +370,23 @@ function AppShell() {
         }}
         onClose={() => setMissedTarget(null)}
       />
+
+      {/* Floating Bottom-Right Journal Book Button */}
+      <button
+        type="button"
+        onClick={() => setJournalOpen(true)}
+        title="Open Journal"
+        aria-label="Open Journal"
+        className={`fixed bottom-20 lg:bottom-6 right-5 z-40 w-12 h-12 rounded-2xl border shadow-lg flex items-center justify-center transition-all hover:scale-105 active:scale-95 ${
+          isDark
+            ? 'bg-[#12192B] border-[#C9A962]/50 text-[#E5C16C] shadow-black/50 hover:bg-[#1A243D]'
+            : 'bg-[#F8F3FF] border-[#D5C9F2] text-[#6F5BBF] shadow-[#6F5BBF]/15 hover:bg-[#EFE6FD]'
+        }`}
+      >
+        <BookOpen className="w-5 h-5" />
+      </button>
+
+      <JournalModal open={journalOpen} onClose={() => setJournalOpen(false)} />
     </div>
   );
 }

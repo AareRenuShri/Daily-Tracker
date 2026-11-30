@@ -45,7 +45,15 @@ interface AppContextValue {
     updates: Partial<
       Pick<
         DailyReflection,
-        'mood' | 'note' | 'challengeCompleted' | 'challengeId' | 'customChallengeTitle'
+        | 'mood'
+        | 'note'
+        | 'journalTitle'
+        | 'journalGratitude'
+        | 'journalPrompt'
+        | 'journalBody'
+        | 'challengeCompleted'
+        | 'challengeId'
+        | 'customChallengeTitle'
       >
     >
   ) => void;
@@ -186,7 +194,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     updates: Partial<
       Pick<
         DailyReflection,
-        'mood' | 'note' | 'challengeCompleted' | 'challengeId' | 'customChallengeTitle'
+        | 'mood'
+        | 'note'
+        | 'journalTitle'
+        | 'journalGratitude'
+        | 'journalPrompt'
+        | 'journalBody'
+        | 'challengeCompleted'
+        | 'challengeId'
+        | 'customChallengeTitle'
       >
     >
   ) => {
