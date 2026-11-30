@@ -128,7 +128,7 @@ function AppShell() {
             <div className="flex items-center justify-between text-[11px] font-bold">
               <span className="inline-flex items-center gap-1">
                 {kanhaMode ? (
-                  <PixelPeacockFeather className="w-4 h-4" />
+                  <PixelPeacockFeather className="w-6 h-6" />
                 ) : (
                   <Star className="w-3.5 h-3.5 text-[#E5B84B]" />
                 )}
@@ -212,7 +212,7 @@ function AppShell() {
         </div>
         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#D9EFE3] text-[11px] font-bold text-[#2B5D4A]">
           {kanhaMode ? (
-            <PixelPeacockFeather className="w-4 h-4" />
+            <PixelPeacockFeather className="w-5 h-5" />
           ) : (
             <Star className="w-3.5 h-3.5 text-[#E5B84B]" />
           )}{' '}
