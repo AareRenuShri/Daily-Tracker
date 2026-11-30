@@ -12,13 +12,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
         // 1. Setup Menu Bar Icon
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         if let button = statusItem.button {
-            if let iconPath = Bundle.main.path(forResource: "qwest-icon", ofType: "png"),
+            if let iconPath = Bundle.main.path(forResource: "peacock-feather", ofType: "png"),
                let img = NSImage(contentsOfFile: iconPath) {
-                img.size = NSSize(width: 20, height: 20)
-                img.isTemplate = false
+                img.size = NSSize(width: 22, height: 22)
+                img.isTemplate = true
                 button.image = img
             } else {
-                button.title = "Q"
+                button.title = "🦚"
             }
             button.toolTip = "Qwest — Habit Tracker"
             button.target = self
