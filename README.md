@@ -1,6 +1,6 @@
 # Qwest
 
-> **Live App:** [https://aarerenushri.github.io/qwest/](https://aarerenushri.github.io/qwest/)
+> **Live App:** [https://aarerenushri.github.io/qwest/](https://aarerenushri.github.io/Qwest/)
 
 A clean, minimal daily habit and productivity tracker designed to keep your routines calm, focused, and consistent.
 
