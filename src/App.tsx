@@ -192,7 +192,7 @@ function AppShell() {
               <img
                 src="images/near_profile.jpg"
                 alt="Divine Krishna"
-                className="w-full max-h-[26vh] object-cover object-top block"
+                className="w-full h-auto max-h-[38vh] object-cover object-top block"
               />
             </div>
           </div>
