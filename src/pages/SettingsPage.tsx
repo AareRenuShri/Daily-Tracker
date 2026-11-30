@@ -146,23 +146,23 @@ export function SettingsPage() {
   };
 
   return (
-    <div className={kanhaMode ? 'grid grid-cols-1 md:grid-cols-12 gap-6 items-start' : 'max-w-3xl space-y-6'}>
+    <div className={kanhaMode ? 'grid grid-cols-1 xl:grid-cols-12 gap-6 items-start' : 'max-w-3xl space-y-6'}>
       {/* Left Columns: Profile, Theme & Backups */}
-      <div className={kanhaMode ? 'md:col-span-6 space-y-6' : 'space-y-6'}>
+      <div className={kanhaMode ? 'xl:col-span-7 space-y-6' : 'space-y-6'}>
         {/* Live Profile Card */}
         <div
-          className={`rounded-3xl border border-[#E5DFF7] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs ${
+          className={`rounded-3xl border border-[#E5DFF7] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-xs ${
             kanhaMode
               ? 'bg-gradient-to-r from-[#F6DCE8]/65 via-[#DCD6F7]/55 to-[#D9EAF7]/65'
               : 'bg-[#F9EDF3]'
           }`}
         >
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 min-w-0">
             {kanhaMode && avatar.includes('images/') ? (
               <img
-                src={avatar}
+                src={avatar.startsWith('/images/') ? avatar.slice(1) : avatar}
                 alt="Profile avatar"
-                className="w-20 h-20 object-contain rounded-3xl bg-white/85 p-1 border border-white shadow-xs"
+                className="w-20 h-20 object-contain rounded-3xl bg-white/85 p-1 border border-white shadow-xs shrink-0"
               />
             ) : (
               <MinimalAvatarBadge id={avatar} size="lg" />
@@ -270,20 +270,20 @@ export function SettingsPage() {
           <div>
             <label className="block text-xs font-bold text-[#6B667C] mb-2">Choose Your Avatar</label>
             {kanhaMode ? (
-              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+              <div className="grid grid-cols-4 sm:grid-cols-6 gap-2.5">
                 {AVATAR_OPTIONS.map((opt) => (
                   <button
                     type="button"
                     key={opt.src}
                     onClick={() => setAvatar(opt.src)}
                     title={opt.label}
-                    className={`p-1.5 rounded-2xl border-2 transition-all bg-[#FFFDF8] ${
-                      avatar === opt.src
+                    className={`p-1.5 rounded-2xl border-2 transition-all bg-[#FFFDF8] flex items-center justify-center ${
+                      (avatar.startsWith('/images/') ? avatar.slice(1) : avatar) === opt.src
                         ? 'border-[#9B8FE2] bg-[#DCD6F7]/35 scale-105'
                         : 'border-[#F1EEF9] hover:border-[#DCD6F7]'
                     }`}
                   >
-                    <img src={opt.src} alt={opt.label} className="w-10 h-10 object-contain mx-auto" />
+                    <img src={opt.src} alt={opt.label} className="w-11 h-11 object-contain mx-auto" />
                   </button>
                 ))}
               </div>
@@ -497,9 +497,9 @@ export function SettingsPage() {
         </div>
       </div>
 
-      {/* Right 6 Columns: Serene Sanctuary (Kanha Mode Only) */}
+      {/* Right 5 Columns: Serene Sanctuary (Kanha Mode Only) */}
       {kanhaMode && (
-        <div className="md:col-span-6 md:sticky md:top-6">
+        <div className="xl:col-span-5 xl:sticky xl:top-6">
         <div
           className={`rounded-3xl p-3 sm:p-4 border shadow-lg relative overflow-hidden ${
             isDark

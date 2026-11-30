@@ -153,12 +153,12 @@ export function CalendarPage({
                 <button
                   key={dk}
                   onClick={() => setSelectedDate(dk)}
-                  className={`h-14 sm:h-16 rounded-2xl border p-1.5 flex flex-col justify-between text-left transition-all ${getCellColor(
+                  className={`h-13 sm:h-16 rounded-2xl border p-1 sm:p-1.5 flex flex-col items-center justify-center sm:items-stretch sm:justify-between text-center sm:text-left transition-all ${getCellColor(
                     s.completionPercent,
                     s.totalCount
                   )} ${isSelected ? 'ring-2 ring-[#8E7CE0] scale-[1.02]' : 'border-transparent hover:border-[#DCD6F7]'}`}
                 >
-                  <div className="flex items-center justify-between w-full">
+                  <div className="flex flex-col sm:flex-row items-center sm:justify-between w-full gap-0.5">
                     <span
                       className={`text-xs font-extrabold ${
                         isToday
@@ -169,13 +169,13 @@ export function CalendarPage({
                       {Number(dk.slice(8))}
                     </span>
                     {s.totalCount > 0 && (
-                      <span className="text-[10px] font-bold text-[#514D60]/80">
+                      <span className="text-[9px] sm:text-[10px] font-bold text-[#514D60]/80 leading-none">
                         {s.completionPercent}%
                       </span>
                     )}
                   </div>
                   {s.totalCount > 0 && (
-                    <div className="text-[9px] font-semibold text-[#6B667C] truncate">
+                    <div className="hidden sm:block text-[9px] font-semibold text-[#6B667C] truncate">
                       {s.completedCount}/{s.totalCount} done
                     </div>
                   )}

@@ -110,7 +110,7 @@ export function HomePage({
             : 'bg-[#EFEBF9]'
         }`}
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
             {kanhaMode ? (
               <img
@@ -217,8 +217,8 @@ export function HomePage({
           </div>
 
           {/* Quick Progress & Add Buttons */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-4">
-            <div className="bg-white/85 rounded-3xl p-3 px-4 flex items-center gap-4 border border-white">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-4 shrink-0">
+            <div className="bg-white/85 rounded-3xl p-3 px-4 flex items-center gap-4 border border-white shrink-0">
               <CircularProgress percent={summary.completionPercent} size={88} stroke={9} label="Today" />
               <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
                 <div>

@@ -26,15 +26,25 @@ import { ExtraTaskFormModal } from './components/ExtraTaskFormModal';
 import { MissedReasonModal } from './components/MissedReasonModal';
 import { PixelAvatarIcon, PixelCloud, PixelPeacockFeather, PixelSprout, PixelStar } from './components/PixelDecorations';
 
-const NAV_ITEMS: Array<{ id: PageId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
+const NAV_ITEMS: Array<{
+  id: PageId;
+  label: string;
+  mobileLabel?: string;
+  icon: React.ComponentType<{ className?: string }>;
+}> = [
   { id: 'home', label: 'Home', icon: Home },
-  { id: 'habits', label: 'My Habits', icon: Repeat },
+  { id: 'habits', label: 'My Habits', mobileLabel: 'Habits', icon: Repeat },
   { id: 'tasks', label: 'Tasks', icon: CheckSquare },
   { id: 'calendar', label: 'Calendar', icon: CalendarDays },
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-  { id: 'achievements', label: 'Achievements', icon: Trophy },
+  { id: 'achievements', label: 'Achievements', mobileLabel: 'Badges', icon: Trophy },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
+
+function normalizeImgPath(path?: string): string {
+  if (!path) return '';
+  return path.startsWith('/images/') ? path.slice(1) : path;
+}
 
 function AppShell() {
   const {
@@ -94,8 +104,8 @@ function AppShell() {
   return (
     <div className="min-h-screen bg-[#FFFDF8] text-[#514D60] flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-[#EFEBF9] bg-[#FAF8FF] p-4 justify-between gap-3 sticky top-0 h-screen">
-        <div className="flex-1 flex flex-col min-h-0">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-[#EFEBF9] bg-[#FAF8FF] p-4 justify-between gap-3 sticky top-0 h-screen overflow-y-auto">
+        <div className="flex flex-col shrink-0">
           <div className="flex items-center gap-3 px-2 mb-3">
             <button
               type="button"
@@ -105,7 +115,7 @@ function AppShell() {
             >
               {kanhaMode && (data.profile.avatar || '').includes('images/') ? (
                 <img
-                  src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
+                  src={normalizeImgPath(data.profile.avatar) || KANHA_IMAGES.crawlingHappy}
                   alt="Kanha Quest"
                   className="w-9 h-9 object-contain rounded-xl"
                 />
@@ -149,7 +159,7 @@ function AppShell() {
             </div>
           </div>
 
-          <nav className={kanhaMode ? 'flex-1 flex flex-col justify-evenly py-1' : 'space-y-1.5 pt-2'}>
+          <nav className="space-y-1 pt-1 shrink-0">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = page === item.id;
@@ -173,7 +183,7 @@ function AppShell() {
 
         {/* Sidebar Bottom Card: Portrait in Kanha Mode only */}
         {kanhaMode && (
-          <div className="mt-2 pb-1">
+          <div className="mt-2 pb-1 shrink-0">
             <div
               className={`rounded-2xl overflow-hidden border-2 shadow-xs ${
                 isDark ? 'border-[#2A9D8F]/50' : 'border-[#E9C46A]/65'
@@ -182,7 +192,7 @@ function AppShell() {
               <img
                 src="images/near_profile.jpg"
                 alt="Divine Krishna"
-                className="w-full h-auto object-contain block"
+                className="w-full max-h-[26vh] object-cover object-top block"
               />
             </div>
           </div>
@@ -200,7 +210,7 @@ function AppShell() {
           >
             {kanhaMode && (data.profile.avatar || '').includes('images/') ? (
               <img
-                src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
+                src={normalizeImgPath(data.profile.avatar) || KANHA_IMAGES.crawlingHappy}
                 alt="Kanha Quest"
                 className="w-7 h-7 object-contain rounded-lg"
               />
@@ -301,7 +311,7 @@ function AppShell() {
               }`}
             >
               <Icon className="w-4 h-4" />
-              <span className="truncate max-w-[52px]">{item.label.replace('My ', '')}</span>
+              <span>{item.mobileLabel ?? item.label}</span>
             </button>
           );
         })}
