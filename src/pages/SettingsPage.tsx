@@ -23,7 +23,7 @@ function MinimalAvatarBadge({ id, size = 'sm' }: { id: string; size?: 'sm' | 'lg
       className={`${
         size === 'lg' ? 'w-20 h-20 rounded-3xl' : 'w-10 h-10 rounded-xl'
       } flex items-center justify-center border border-white shadow-xs`}
-      style={{ backgroundColor: opt.bg }}
+      style={{ backgroundColor: opt.bg, color: '#2B2430' }}
     >
       {id === 'sun' ? (
         <Sun className={iconCls} />
