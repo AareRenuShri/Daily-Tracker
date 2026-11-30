@@ -3,10 +3,13 @@ import {
   CheckCircle2,
   Edit3,
   Flame,
+  Moon,
   Plus,
   RefreshCw,
   Sparkles,
   Sun,
+  Sunrise,
+  Sunset,
   Target,
   Trophy,
 } from 'lucide-react';
@@ -126,7 +129,15 @@ export function HomePage({
               />
             ) : (
               <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/85 border border-white flex items-center justify-center shrink-0 shadow-xs">
-                <Sun className="w-10 h-10 text-[#E5B84B]" />
+                {greeting.period === 'morning' ? (
+                  <Sunrise className="w-10 h-10 text-[#F59E0B]" />
+                ) : greeting.period === 'afternoon' ? (
+                  <Sun className="w-10 h-10 text-[#E5B84B]" />
+                ) : greeting.period === 'evening' ? (
+                  <Sunset className="w-10 h-10 text-[#E07A5F]" />
+                ) : (
+                  <Moon className="w-10 h-10 text-[#7E6BC4]" />
+                )}
               </div>
             )}
             <div>
