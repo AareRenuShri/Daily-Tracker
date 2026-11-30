@@ -145,7 +145,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
     window.setTimeout(() => {
       setFlipDirection(null);
       setTurningSnapshot(null);
-    }, 680);
+    }, 800);
   };
 
   const jumpToDate = (target: string) => {
@@ -167,7 +167,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
     window.setTimeout(() => {
       setFlipDirection(null);
       setTurningSnapshot(null);
-    }, 680);
+    }, 800);
   };
 
   const cyclePrompt = () => {
@@ -611,6 +611,23 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
             />
           </div>
 
+          {/* 3 STAGGERED FANNING PAPER SHEETS (visible during cover open/close!) */}
+          <div
+            className={`hidden md:block pointer-events-none journal-fan-sheet journal-fan-sheet-1 journal-backface-hidden absolute inset-y-2.5 left-1/2 right-2.5 z-10 rounded-r-[14px] border ${
+              isDark ? 'journal-paper-night border-[#2A344E]' : 'journal-paper-day border-[#E5DAC5]'
+            } ${isOpen ? 'is-open opacity-0' : 'opacity-100'}`}
+          />
+          <div
+            className={`hidden md:block pointer-events-none journal-fan-sheet journal-fan-sheet-2 journal-backface-hidden absolute inset-y-2.5 left-1/2 right-2.5 z-10 rounded-r-[14px] border ${
+              isDark ? 'journal-paper-night border-[#2A344E]' : 'journal-paper-day border-[#E5DAC5]'
+            } ${isOpen ? 'is-open opacity-0' : 'opacity-100'}`}
+          />
+          <div
+            className={`hidden md:block pointer-events-none journal-fan-sheet journal-fan-sheet-3 journal-backface-hidden absolute inset-y-2.5 left-1/2 right-2.5 z-10 rounded-r-[14px] border ${
+              isDark ? 'journal-paper-night border-[#2A344E]' : 'journal-paper-day border-[#E5DAC5]'
+            } ${isOpen ? 'is-open opacity-0' : 'opacity-100'}`}
+          />
+
           {/* SWINGING FRONT COVER LEAF (Front = Cover Art, Back = Left Journal Page!) */}
           <div
             className={`journal-cover-leaf journal-preserve-3d absolute inset-y-0 left-0 right-0 md:left-1/2 z-20 ${
@@ -675,6 +692,16 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
               <div
                 className={`pointer-events-none absolute inset-y-2.5 w-[calc(100%-20px)] md:w-[calc(50%-10px)] rounded-xl animate-journal-under-shadow ${
                   flipDirection === 'next' ? 'right-2.5 bg-black/25' : 'left-2.5 bg-black/25'
+                }`}
+              />
+              {/* Trailing Second Paper Sheet (65ms behind for soft multi-page curl) */}
+              <div
+                className={`pointer-events-none absolute inset-y-3 w-[calc(100%-20px)] md:w-[calc(50%-10px)] rounded-r-[14px] border opacity-80 ${
+                  isDark ? 'journal-paper-night border-[#2A344E]' : 'journal-paper-day border-[#E5DAC5]'
+                } ${
+                  flipDirection === 'next'
+                    ? 'right-2.5 animate-journal-flip-next-trail'
+                    : 'left-2.5 animate-journal-flip-prev-trail'
                 }`}
               />
               <div
