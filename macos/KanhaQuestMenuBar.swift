@@ -62,6 +62,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
         window.collectionBehavior = [.fullScreenPrimary, .canJoinAllSpaces]
         window.contentView = webView
         window.center()
+        showWindow()
+    }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showWindow()
+        return true
     }
 
     @objc func statusBarClicked(_ sender: NSStatusBarButton) {
@@ -85,7 +91,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
     }
 
     @objc func toggleWindow() {
-        if window.isVisible {
+        if window.isVisible && !window.isMiniaturized && NSApp.isActive {
             window.orderOut(nil)
         } else {
             showWindow()
@@ -93,8 +99,12 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
     }
 
     @objc func showWindow() {
+        if window.isMiniaturized {
+            window.deminiaturize(nil)
+        }
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
+        window.orderFrontRegardless()
     }
 
     @objc func reloadPage() {
