@@ -82,11 +82,106 @@ html.kanha-mode .font-pixel {
   background: #C5BCEE;
 }
 
-/* Simple Mode Night Vibes (clean slate-midnight) vs Kanha Mode Oceanic Peacock Dark */
+/* Simple Mode Night Mode (Dark Academia Velvet Burgundy + Charcoal Noir) */
 html.dark:not(.kanha-mode) body {
-  background-color: #0B1120;
-  background-image: none;
-  color: #F1F5F9;
+  background-color: #0B080A;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(110, 24, 48, 0.34) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(82, 18, 36, 0.30) 0%, transparent 48%);
+  background-attachment: fixed;
+  color: #F4ECE6;
+}
+
+html.dark:not(.kanha-mode) .bg-\[\#FFFDF8\],
+html.dark:not(.kanha-mode) .bg-\[\#FFFDF8\]\/95 {
+  background-color: rgba(16, 11, 14, 0.92) !important;
+}
+
+html.dark:not(.kanha-mode) .bg-\[\#FAF8FF\],
+html.dark:not(.kanha-mode) .bg-\[\#FAF8FD\],
+html.dark:not(.kanha-mode) .bg-\[\#FAF8FC\],
+html.dark:not(.kanha-mode) .bg-\[\#F8F6FC\],
+html.dark:not(.kanha-mode) .bg-\[\#F7F5FC\],
+html.dark:not(.kanha-mode) .bg-\[\#F7F5FA\],
+html.dark:not(.kanha-mode) .bg-\[\#F7FBFF\],
+html.dark:not(.kanha-mode) .bg-\[\#F3F8FD\],
+html.dark:not(.kanha-mode) .bg-\[\#F5F2FC\],
+html.dark:not(.kanha-mode) .bg-\[\#EFEBF9\],
+html.dark:not(.kanha-mode) .bg-\[\#E6F4EC\],
+html.dark:not(.kanha-mode) .bg-\[\#EBF3FB\],
+html.dark:not(.kanha-mode) .bg-\[\#F9EDF3\] {
+  background-color: rgba(26, 17, 22, 0.88) !important;
+  backdrop-filter: blur(12px);
+}
+
+html.dark:not(.kanha-mode) .bg-white,
+html.dark:not(.kanha-mode) .bg-white\/85,
+html.dark:not(.kanha-mode) .bg-white\/80 {
+  background-color: rgba(22, 15, 19, 0.86) !important;
+  backdrop-filter: blur(14px);
+}
+
+html.dark:not(.kanha-mode) .border-\[\#E7E2F7\],
+html.dark:not(.kanha-mode) .border-\[\#EFEBF9\],
+html.dark:not(.kanha-mode) .border-\[\#ECE8F6\],
+html.dark:not(.kanha-mode) .border-\[\#E5DFF7\],
+html.dark:not(.kanha-mode) .border-\[\#E5E0F5\],
+html.dark:not(.kanha-mode) .border-\[\#DCE8F3\],
+html.dark:not(.kanha-mode) .border-\[\#D4E4F2\],
+html.dark:not(.kanha-mode) .border-\[\#D4E9DF\],
+html.dark:not(.kanha-mode) .border-\[\#F6DCE8\] {
+  border-color: rgba(168, 74, 102, 0.28) !important;
+}
+
+html.dark:not(.kanha-mode) .text-\[\#514D60\],
+html.dark:not(.kanha-mode) .text-\[\#514D60\]\/80,
+html.dark:not(.kanha-mode) .text-\[\#356A4E\],
+html.dark:not(.kanha-mode) .text-\[\#6E5B24\],
+html.dark:not(.kanha-mode) .text-\[\#7A6121\],
+html.dark:not(.kanha-mode) .text-\[\#2B5D4A\],
+html.dark:not(.kanha-mode) .text-\[\#2F6347\],
+html.dark:not(.kanha-mode) .text-\[\#28563D\] {
+  color: #F4ECE6 !important;
+}
+
+html.dark:not(.kanha-mode) .text-\[\#7E7991\],
+html.dark:not(.kanha-mode) .text-\[\#6B667C\],
+html.dark:not(.kanha-mode) .text-\[\#8B869E\],
+html.dark:not(.kanha-mode) .text-\[\#8D88A0\] {
+  color: #C7B3B8 !important;
+}
+
+html.dark:not(.kanha-mode) .text-\[\#6E5EC2\],
+html.dark:not(.kanha-mode) .text-\[\#7E6BC4\] {
+  color: #E295AA !important;
+}
+
+html.dark:not(.kanha-mode) .bg-\[\#DCD6F7\],
+html.dark:not(.kanha-mode) .bg-\[\#DCD6F7\]\/80,
+html.dark:not(.kanha-mode) .bg-\[\#DCD6F7\]\/70,
+html.dark:not(.kanha-mode) .bg-\[\#DCD6F7\]\/50,
+html.dark:not(.kanha-mode) .bg-\[\#DCD6F7\]\/45,
+html.dark:not(.kanha-mode) .bg-\[\#DCD6F7\]\/40,
+html.dark:not(.kanha-mode) .bg-\[\#DCD6F7\]\/35,
+html.dark:not(.kanha-mode) .bg-\[\#F3F0FA\],
+html.dark:not(.kanha-mode) .bg-\[\#F2EFF9\],
+html.dark:not(.kanha-mode) .bg-\[\#F1EEF9\],
+html.dark:not(.kanha-mode) .bg-\[\#ECE8F6\] {
+  background-color: rgba(88, 24, 45, 0.72) !important;
+}
+
+html.dark:not(.kanha-mode) .bg-\[\#B4A7EE\],
+html.dark:not(.kanha-mode) button.bg-\[\#B4A7EE\] {
+  background-color: #7D223D !important;
+  color: #F9F1EC !important;
+}
+
+html.dark:not(.kanha-mode) input,
+html.dark:not(.kanha-mode) select,
+html.dark:not(.kanha-mode) textarea {
+  background-color: rgba(18, 12, 15, 0.9) !important;
+  color: #F4ECE6 !important;
+  border-color: rgba(168, 74, 102, 0.35) !important;
 }
 
 html.dark.kanha-mode body {

@@ -225,8 +225,12 @@ export function SettingsPage() {
                 <Sun className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-extrabold text-[#514D60]">Soft Pastel</div>
-                <div className="text-[10px] text-[#7E7991]">Warm &amp; airy</div>
+                <div className="text-xs font-extrabold text-[#514D60]">
+                  {kanhaMode ? 'Soft Pastel' : 'Day Mode'}
+                </div>
+                <div className="text-[10px] text-[#7E7991]">
+                  {kanhaMode ? 'Warm & airy' : 'Clean solid pastel'}
+                </div>
               </div>
             </button>
 
@@ -235,18 +239,28 @@ export function SettingsPage() {
               onClick={() => updateProfile({ theme: 'dark' })}
               className={`p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5 ${
                 isDark
-                  ? 'border-[#2A9D8F] bg-[#0B2239]/80'
+                  ? kanhaMode
+                    ? 'border-[#2A9D8F] bg-[#0B2239]/80'
+                    : 'border-[#8C2B46] bg-[#241219]'
                   : 'border-[#ECE8F6] hover:border-[#88BBE6]'
               }`}
             >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0F4C81] to-[#2A9D8F] flex items-center justify-center text-[#E9C46A] shrink-0">
+              <div
+                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${
+                  kanhaMode
+                    ? 'bg-gradient-to-br from-[#0F4C81] to-[#2A9D8F] text-[#E9C46A]'
+                    : 'bg-gradient-to-br from-[#2B0E17] to-[#7A203A] text-[#F4ECE6]'
+                }`}
+              >
                 <Moon className="w-4 h-4" />
               </div>
               <div>
                 <div className="text-xs font-extrabold text-[#514D60]">
-                  {kanhaMode ? 'Oceanic Dark' : 'Midnight Cozy'}
+                  {kanhaMode ? 'Oceanic Dark' : 'Night Mode'}
                 </div>
-                <div className="text-[10px] text-[#7E7991]">Deep blue glow</div>
+                <div className="text-[10px] text-[#7E7991]">
+                  {kanhaMode ? 'Deep blue glow' : 'Velvet noir & rose'}
+                </div>
               </div>
             </button>
 
