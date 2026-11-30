@@ -1,8 +1,8 @@
 import React from 'react';
-import { Award, Flame, Lock, Sparkles, Trophy } from 'lucide-react';
+import { Award, Flame, Lock, Sparkles, Star, Trophy } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { KANHA_IMAGES } from '../data/kanhaAssets';
-import { PixelStar, PixelTrophy } from '../components/PixelDecorations';
+import { PixelStar } from '../components/PixelDecorations';
 
 const BADGES = [
   {
@@ -106,7 +106,7 @@ export function AchievementsPage() {
             )}
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 text-xs font-bold text-[#6E5B24]">
-                <PixelStar className="w-3.5 h-3.5" /> Level {gamification.level}
+                {kanhaMode ? <PixelStar className="w-3.5 h-3.5" /> : <Star className="w-3.5 h-3.5 text-[#E5B84B]" />} Level {gamification.level}
               </span>
               <h1 className="font-pixel text-xl text-[#514D60] mt-2">
                 {gamification.totalXP} Total XP
@@ -130,7 +130,7 @@ export function AchievementsPage() {
               <div className="text-[10px] font-bold text-[#7E7991]">Longest Streak</div>
             </div>
             <div className="rounded-2xl bg-white/85 px-4 py-3 text-center">
-              <PixelTrophy className="w-5 h-5 mx-auto mb-1" />
+              <Trophy className="w-5 h-5 text-[#D9A738] mx-auto mb-1" />
               <div className="font-pixel text-lg text-[#514D60]">
                 {gamification.unlockedAchievements.length}/{BADGES.length}
               </div>

@@ -15,9 +15,9 @@ const MINIMAL_AVATAR_OPTIONS = [
   { label: 'Heart', id: 'heart', bg: '#F6DCE8' },
 ];
 
-function MinimalAvatarBadge({ id, size = 'lg' }: { id: string; size?: 'sm' | 'lg' }) {
+function MinimalAvatarBadge({ id, size = 'sm' }: { id: string; size?: 'sm' | 'lg' }) {
   const opt = MINIMAL_AVATAR_OPTIONS.find((o) => o.id === id) ?? MINIMAL_AVATAR_OPTIONS[0];
-  const iconCls = size === 'lg' ? 'w-9 h-9 text-[#514D60]' : 'w-5 h-5 text-[#514D60]';
+  const iconCls = size === 'lg' ? 'w-9 h-9 text-[#3B3648]' : 'w-5 h-5 text-[#3B3648]';
   return (
     <div
       className={`${

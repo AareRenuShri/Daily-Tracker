@@ -167,7 +167,39 @@ html.dark:not(.kanha-mode) .bg-\[\#F3F0FA\],
 html.dark:not(.kanha-mode) .bg-\[\#F2EFF9\],
 html.dark:not(.kanha-mode) .bg-\[\#F1EEF9\],
 html.dark:not(.kanha-mode) .bg-\[\#ECE8F6\] {
-  background-color: rgba(88, 24, 45, 0.72) !important;
+  background-color: rgba(88, 24, 45, 0.78) !important;
+}
+
+html.dark:not(.kanha-mode) .bg-\[\#D9EAF7\],
+html.dark:not(.kanha-mode) .bg-\[\#D9EAF7\]\/70,
+html.dark:not(.kanha-mode) .bg-\[\#D9EAF7\]\/55 {
+  background-color: rgba(48, 26, 38, 0.85) !important;
+}
+
+html.dark:not(.kanha-mode) .bg-\[\#D9EFE3\],
+html.dark:not(.kanha-mode) .bg-\[\#D9EFE3\]\/85,
+html.dark:not(.kanha-mode) .bg-\[\#D9EFE3\]\/45,
+html.dark:not(.kanha-mode) .bg-\[\#D9EFE3\]\/35 {
+  background-color: rgba(34, 52, 44, 0.82) !important;
+}
+
+html.dark:not(.kanha-mode) .bg-\[\#F8EDC9\],
+html.dark:not(.kanha-mode) .bg-\[\#F8EDC9\]\/90,
+html.dark:not(.kanha-mode) .bg-\[\#F8EDC9\]\/70,
+html.dark:not(.kanha-mode) .bg-\[\#F8EDC9\]\/55,
+html.dark:not(.kanha-mode) .bg-\[\#F8EDC9\]\/35,
+html.dark:not(.kanha-mode) .bg-\[\#FFF9E6\] {
+  background-color: rgba(68, 44, 24, 0.84) !important;
+}
+
+html.dark:not(.kanha-mode) .bg-\[\#F6DCE8\],
+html.dark:not(.kanha-mode) .bg-\[\#F6DCE8\]\/65,
+html.dark:not(.kanha-mode) .bg-\[\#F6DCE8\]\/60,
+html.dark:not(.kanha-mode) .bg-\[\#F6DCE8\]\/45,
+html.dark:not(.kanha-mode) .bg-\[\#F6DCE8\]\/30,
+html.dark:not(.kanha-mode) .bg-\[\#FFF6FA\],
+html.dark:not(.kanha-mode) .bg-\[\#FFF3F7\] {
+  background-color: rgba(78, 22, 42, 0.82) !important;
 }
 
 html.dark:not(.kanha-mode) .bg-\[\#B4A7EE\],
@@ -178,8 +210,9 @@ html.dark:not(.kanha-mode) button.bg-\[\#B4A7EE\] {
 
 html.dark:not(.kanha-mode) input,
 html.dark:not(.kanha-mode) select,
+html.dark:not(.kanha-mode) select option,
 html.dark:not(.kanha-mode) textarea {
-  background-color: rgba(18, 12, 15, 0.9) !important;
+  background-color: #160E12 !important;
   color: #F4ECE6 !important;
   border-color: rgba(168, 74, 102, 0.35) !important;
 }
