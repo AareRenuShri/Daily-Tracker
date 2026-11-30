@@ -666,84 +666,54 @@ html.dark ::-webkit-scrollbar-thumb {
   }
 }
 
-@keyframes journalCoverSwingOpen {
-  0% {
-    transform: rotateY(0deg) scale(1);
-    opacity: 1;
-  }
-  55% {
-    transform: rotateY(-100deg) scale(1.02);
-    opacity: 0.92;
-  }
-  100% {
-    transform: rotateY(-175deg) scale(1.04);
-    opacity: 0;
+.journal-book-transition {
+  transition: transform 850ms cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.journal-book-closed {
+  transform: translateX(-25%);
+}
+
+.journal-book-open {
+  transform: translateX(0%);
+}
+
+@media (max-width: 767px) {
+  .journal-book-closed,
+  .journal-book-open {
+    transform: translateX(0%);
   }
 }
 
-@keyframes journalCoverSwingClose {
-  0% {
-    transform: rotateY(-175deg) scale(1.04);
-    opacity: 0;
-  }
-  45% {
-    transform: rotateY(-90deg) scale(1.02);
-    opacity: 0.92;
-  }
-  100% {
-    transform: rotateY(0deg) scale(1);
-    opacity: 1;
-  }
+.journal-cover-leaf {
+  transform-origin: left center;
+  transition: transform 850ms cubic-bezier(0.645, 0.045, 0.355, 1);
+  transform: rotateY(0deg);
 }
 
-@keyframes journalSpreadReveal {
-  0% {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+.journal-cover-leaf.is-open {
+  transform: rotateY(-180deg);
 }
 
-@keyframes journalSpreadHide {
-  0% {
-    opacity: 1;
-    transform: scale(1);
+@media (max-width: 767px) {
+  .journal-cover-leaf {
+    transition: transform 700ms cubic-bezier(0.645, 0.045, 0.355, 1), opacity 500ms ease;
   }
-  100% {
+  .journal-cover-leaf.is-open {
+    transform: rotateY(-120deg);
     opacity: 0;
-    transform: scale(0.96);
+    pointer-events: none;
   }
 }
 
 .animate-journal-flip-next {
   transform-origin: left center;
-  animation: journalFlipNext 580ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
+  animation: journalFlipNext 620ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
 .animate-journal-flip-prev {
   transform-origin: right center;
-  animation: journalFlipPrev 580ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
-}
-
-.animate-journal-cover-open {
-  transform-origin: left center;
-  animation: journalCoverSwingOpen 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.animate-journal-cover-close {
-  transform-origin: left center;
-  animation: journalCoverSwingClose 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.animate-journal-spread-reveal {
-  animation: journalSpreadReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.animate-journal-spread-hide {
-  animation: journalSpreadHide 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: journalFlipPrev 620ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
 }
 
 .journal-scroll::-webkit-scrollbar {
