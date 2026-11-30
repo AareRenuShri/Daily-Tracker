@@ -14,7 +14,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
         if let button = statusItem.button {
             if let iconPath = Bundle.main.path(forResource: "peacock-feather", ofType: "png"),
                let img = NSImage(contentsOfFile: iconPath) {
-                img.size = NSSize(width: 20, height: 20)
+                img.size = NSSize(width: 22, height: 22)
+                img.isTemplate = true
                 button.image = img
             } else {
                 button.title = "🦚"

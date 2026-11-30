@@ -419,10 +419,13 @@ html.dark button.bg-\[\#B4A7EE\] {
   color: #FFFFFF !important;
 }
 
-/* Soft luminous glow behind Kanha illustrations in Oceanic Peacock Dark Mode */
-html.dark img[src*="images/kanha/"],
-html.dark img[src*="peacock-feather"] {
+/* Soft luminous glow behind Kanha illustrations in Galaxy Milky Way Dark Mode */
+html.dark img[src*="images/kanha/"] {
   filter: drop-shadow(0 0 12px rgba(255, 253, 248, 0.36));
+}
+
+html.dark img[src*="peacock-feather"] {
+  filter: invert(1) drop-shadow(0 0 6px rgba(186, 230, 253, 0.55));
 }
 
 /* =========================================================
