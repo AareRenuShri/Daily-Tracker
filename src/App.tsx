@@ -120,11 +120,7 @@ function AppShell() {
                   className="w-9 h-9 object-contain rounded-xl"
                 />
               ) : (
-                <img
-                  src="images/qwest-icon.png"
-                  alt="Qwest"
-                  className="w-10 h-10 object-cover rounded-xl"
-                />
+                <Sparkles className="w-5 h-5 text-[#6F5BBF]" />
               )}
             </button>
             <div>
@@ -219,11 +215,7 @@ function AppShell() {
                 className="w-7 h-7 object-contain rounded-lg"
               />
             ) : (
-              <img
-                src="images/qwest-icon.png"
-                alt="Qwest"
-                className="w-7 h-7 object-cover rounded-lg"
-              />
+              <Sparkles className="w-4 h-4 text-[#6F5BBF]" />
             )}
           </button>
           <span className="font-pixel text-sm text-[#514D60]">
