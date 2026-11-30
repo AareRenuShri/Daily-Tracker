@@ -1,10 +1,11 @@
 import React, { useMemo, useState } from 'react';
 import { KANHA_IMAGES } from '../data/kanhaAssets';
 import { playKanhaGiggle, unlockFluteAudio } from '../utils/fluteSound';
-import { PixelHeart, PixelPeacockFeather, PixelStar } from './PixelDecorations';
+import { PixelCat, PixelChick, PixelHeart, PixelPeacockFeather, PixelStar } from './PixelDecorations';
 
 interface KanhaCompanionProps {
   companionName: string;
+  kanhaMode?: boolean;
   completionPercent: number;
   totalCount: number;
   completedCount: number;
@@ -20,6 +21,7 @@ const INTERACTION_LINES = [
 
 export function KanhaCompanion({
   companionName,
+  kanhaMode = false,
   completionPercent,
   totalCount,
   completedCount,
@@ -27,6 +29,7 @@ export function KanhaCompanion({
 }: KanhaCompanionProps) {
   const [pats, setPats] = useState(0);
   const [justPatted, setJustPatted] = useState(false);
+  const displayName = kanhaMode ? companionName : companionName === 'Kanha' ? 'Pip' : companionName;
 
   const state = useMemo(() => {
     if (totalCount === 0) {
@@ -89,7 +92,7 @@ export function KanhaCompanion({
       <div className="flex items-center justify-between mb-2">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 text-[11px] font-bold text-[#6B667C]">
           <PixelHeart className="w-3.5 h-3.5" />
-          {companionName} · {state.mood}
+          {displayName} · {state.mood}
         </span>
         {streak > 0 && (
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F8EDC9] text-[11px] font-bold text-[#6B5A2B]">
@@ -110,18 +113,24 @@ export function KanhaCompanion({
               'radial-gradient(circle, rgba(255,253,248,0.92) 0%, rgba(255,253,248,0.58) 58%, transparent 78%)',
           }}
         >
-          <img
-            src={state.img}
-            alt={companionName}
-            className="w-32 h-32 object-contain animate-float-slow drop-shadow-xs transition-transform group-hover:scale-105"
-          />
+          {kanhaMode ? (
+            <img
+              src={state.img}
+              alt={displayName}
+              className="w-32 h-32 object-contain animate-float-slow drop-shadow-xs transition-transform group-hover:scale-105"
+            />
+          ) : completionPercent === 100 ? (
+            <PixelChick className="w-28 h-28 animate-float-slow" />
+          ) : (
+            <PixelCat className="w-28 h-28 animate-float-slow" />
+          )}
           {justPatted && (
             <>
               <span className="pointer-events-none absolute -top-2 right-1 animate-sparkle">
                 <PixelHeart className="w-5 h-5" />
               </span>
               <span className="pointer-events-none absolute -top-3 left-2 animate-sparkle">
-                <PixelPeacockFeather className="w-6 h-6" />
+                {kanhaMode ? <PixelPeacockFeather className="w-6 h-6" /> : <PixelStar className="w-5 h-5" />}
               </span>
               <span className="pointer-events-none absolute top-4 -right-2 animate-sparkle">
                 <PixelHeart className="w-4 h-4" />
@@ -133,8 +142,12 @@ export function KanhaCompanion({
         <div className="min-w-0 flex-1 space-y-2.5">
           <p className="text-sm font-bold text-[#514D60] leading-snug">
             {justPatted
-              ? INTERACTION_LINES[pats % INTERACTION_LINES.length]
-              : state.line}
+              ? kanhaMode
+                ? INTERACTION_LINES[pats % INTERACTION_LINES.length]
+                : `${displayName} purrs happily! You've got this!`
+              : kanhaMode
+              ? state.line
+              : `${displayName} is cheering for your cozy goals today!`}
           </p>
 
           {/* Happiness Bar */}
@@ -160,7 +173,7 @@ export function KanhaCompanion({
               onClick={handleCheer}
               className="px-3 py-1 rounded-full bg-white/85 hover:bg-white text-[11px] font-bold text-[#7E6BC4] shadow-2xs transition-colors"
             >
-              Cheer {companionName} ♡
+              Cheer {displayName} ♡
             </button>
           </div>
         </div>

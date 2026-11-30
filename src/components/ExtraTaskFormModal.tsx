@@ -3,6 +3,8 @@ import { X } from 'lucide-react';
 import { Category, ExtraTask, Priority } from '../types';
 import { CATEGORIES, KANHA_IMAGES } from '../data/kanhaAssets';
 import { getTodayKey } from '../utils/dateUtils';
+import { useApp } from '../context/AppContext';
+import { PixelStar } from './PixelDecorations';
 
 interface ExtraTaskFormModalProps {
   open: boolean;
@@ -19,6 +21,7 @@ export function ExtraTaskFormModal({
   onSave,
   onClose,
 }: ExtraTaskFormModalProps) {
+  const { data } = useApp();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [date, setDate] = useState(defaultDate || getTodayKey());
@@ -76,11 +79,17 @@ export function ExtraTaskFormModal({
       <div className="w-full max-w-md rounded-3xl bg-[#FFFDF8] border-2 border-[#D9EAF7] shadow-xl p-6 animate-pop max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <img
-              src={KANHA_IMAGES.oneDay}
-              alt="Kanha backpack"
-              className="w-12 h-12 object-contain rounded-2xl bg-[#D9EAF7]/55 p-1"
-            />
+            {data.profile.kanhaMode ? (
+              <img
+                src={KANHA_IMAGES.oneDay}
+                alt="Kanha backpack"
+                className="w-12 h-12 object-contain rounded-2xl bg-[#D9EAF7]/55 p-1"
+              />
+            ) : (
+              <div className="w-12 h-12 rounded-2xl bg-[#D9EAF7]/55 flex items-center justify-center">
+                <PixelStar className="w-7 h-7" />
+              </div>
+            )}
             <div>
               <h3 className="font-pixel text-base text-[#514D60]">
                 {editingTask ? 'Edit Extra Task' : 'New Extra Task'}

@@ -5,6 +5,7 @@ import { Habit } from '../types';
 import { CATEGORIES, CATEGORY_KANHA_MAP, KANHA_IMAGES } from '../data/kanhaAssets';
 import { WEEKDAY_LABELS } from '../utils/dateUtils';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { PixelFlower, PixelSprout } from '../components/PixelDecorations';
 
 interface HabitsPageProps {
   onOpenNewHabit: () => void;
@@ -13,6 +14,7 @@ interface HabitsPageProps {
 
 export function HabitsPage({ onOpenNewHabit, onEditHabit }: HabitsPageProps) {
   const { data, archiveHabit, loadStarterPack } = useApp();
+  const kanhaMode = Boolean(data.profile.kanhaMode);
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
   const [confirmTarget, setConfirmTarget] = useState<Habit | null>(null);
 
@@ -29,11 +31,17 @@ export function HabitsPage({ onOpenNewHabit, onEditHabit }: HabitsPageProps) {
       {/* Header */}
       <div className="rounded-3xl bg-gradient-to-r from-[#D9EFE3]/70 to-[#DCD6F7]/60 border border-[#D4E9DF] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <img
-            src={CATEGORY_KANHA_MAP[categoryFilter] || KANHA_IMAGES.flowers}
-            alt={`Kanha ${categoryFilter}`}
-            className="w-24 h-24 object-contain shrink-0"
-          />
+          {kanhaMode ? (
+            <img
+              src={CATEGORY_KANHA_MAP[categoryFilter] || KANHA_IMAGES.flowers}
+              alt={`Kanha ${categoryFilter}`}
+              className="w-24 h-24 object-contain shrink-0"
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-3xl bg-white/80 flex items-center justify-center shrink-0">
+              <PixelFlower className="w-10 h-10" />
+            </div>
+          )}
           <div>
             <h1 className="font-pixel text-xl sm:text-2xl text-[#514D60]">My Recurring Habits &amp; Rituals</h1>
             <p className="text-xs sm:text-sm text-[#6B667C] mt-0.5">
@@ -62,11 +70,13 @@ export function HabitsPage({ onOpenNewHabit, onEditHabit }: HabitsPageProps) {
                 : 'bg-white border-[#ECE8F6] text-[#7E7991] hover:bg-[#F5F2FC]'
             }`}
           >
-            <img
-              src={CATEGORY_KANHA_MAP[cat] || KANHA_IMAGES.flowers}
-              alt=""
-              className="w-5 h-5 object-contain"
-            />
+            {kanhaMode && (
+              <img
+                src={CATEGORY_KANHA_MAP[cat] || KANHA_IMAGES.flowers}
+                alt=""
+                className="w-5 h-5 object-contain"
+              />
+            )}
             {cat}
           </button>
         ))}
@@ -75,11 +85,15 @@ export function HabitsPage({ onOpenNewHabit, onEditHabit }: HabitsPageProps) {
       {/* Habits Grid */}
       {activeHabits.length === 0 ? (
         <div className="rounded-3xl bg-white border border-[#E7E2F7] p-10 text-center">
-          <img
-            src={KANHA_IMAGES.beanie}
-            alt="Cozy Kanha"
-            className="w-24 h-24 object-contain mx-auto mb-3"
-          />
+          {kanhaMode ? (
+            <img
+              src={KANHA_IMAGES.beanie}
+              alt="Cozy Kanha"
+              className="w-24 h-24 object-contain mx-auto mb-3"
+            />
+          ) : (
+            <PixelSprout className="w-16 h-16 mx-auto mb-3" />
+          )}
           <h3 className="font-pixel text-sm text-[#514D60]">No habits here yet</h3>
           <p className="text-xs text-[#7E7991] mt-1 max-w-md mx-auto">
             Build your daily routine with custom habits, or load our starter pack to begin right away.

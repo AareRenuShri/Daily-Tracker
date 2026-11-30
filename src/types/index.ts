@@ -87,6 +87,7 @@ export interface UserProfile {
   wakeTime?: string;
   sleepTime?: string;
   theme?: 'light' | 'dark' | 'peacock';
+  kanhaMode?: boolean;
   dailyGoalPercent: number;
   pomodoroMinutes: number;
   companionName: string;

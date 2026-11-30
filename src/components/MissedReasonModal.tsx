@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { KANHA_IMAGES, MISSED_REASON_TAGS } from '../data/kanhaAssets';
+import { useApp } from '../context/AppContext';
+import { PixelCloud } from './PixelDecorations';
 
 interface MissedReasonModalProps {
   open: boolean;
@@ -19,6 +21,7 @@ export function MissedReasonModal({
   onSave,
   onClose,
 }: MissedReasonModalProps) {
+  const { data } = useApp();
   const [selectedTag, setSelectedTag] = useState(initialTag || '');
   const [reasonText, setReasonText] = useState(initialText || '');
   const [error, setError] = useState('');
@@ -47,11 +50,17 @@ export function MissedReasonModal({
       <div className="w-full max-w-md rounded-3xl bg-[#FFFDF8] border-2 border-[#DCD6F7] shadow-xl p-6 animate-pop max-h-[92vh] overflow-y-auto">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <img
-              src={KANHA_IMAGES.blanketCozy}
-              alt="Cozy Kanha"
-              className="w-14 h-14 object-contain rounded-2xl bg-[#F6DCE8]/40 p-1"
-            />
+            {data.profile.kanhaMode ? (
+              <img
+                src={KANHA_IMAGES.blanketCozy}
+                alt="Cozy Kanha"
+                className="w-14 h-14 object-contain rounded-2xl bg-[#F6DCE8]/40 p-1"
+              />
+            ) : (
+              <div className="w-14 h-14 rounded-2xl bg-[#F6DCE8]/40 flex items-center justify-center">
+                <PixelCloud className="w-9 h-6" />
+              </div>
+            )}
             <div>
               <h3 className="font-pixel text-sm text-[#514D60]">Why was it missed?</h3>
               <p className="text-xs text-[#7E7991] mt-0.5 line-clamp-1">{taskTitle}</p>

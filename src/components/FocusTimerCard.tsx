@@ -12,6 +12,7 @@ import {
   stopFocusAmbientLoop,
   unlockFluteAudio,
 } from '../utils/fluteSound';
+import { PixelCat, PixelCloud, PixelStar } from './PixelDecorations';
 
 const TIMER_STORAGE_KEY = 'kanha_focus_timer_v1';
 const BG_INDEX_KEY = 'kanha_focus_bg_idx_v1';
@@ -56,7 +57,13 @@ function getNextFocusBgIndex(): number {
   }
 }
 
-export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: number }) {
+export function FocusTimerCard({
+  defaultMinutes = 25,
+  kanhaMode = false,
+}: {
+  defaultMinutes?: number;
+  kanhaMode?: boolean;
+}) {
   const [initial] = useState(() => loadTimer(defaultMinutes));
   const [minutesSetting, setMinutesSetting] = useState(initial.minutesSetting);
   const [customInput, setCustomInput] = useState(String(initial.minutesSetting));
@@ -328,19 +335,25 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
 
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <img
-              src={
-                isFluteRinging
-                  ? KANHA_IMAGES.fluteNotes
-                  : running
-                  ? KANHA_IMAGES.telescope
-                  : secondsLeft === 0
-                  ? KANHA_IMAGES.dancingNotes
-                  : KANHA_IMAGES.bookSit
-              }
-              alt="Focus Kanha"
-              className="w-20 h-20 object-contain shrink-0"
-            />
+            {kanhaMode ? (
+              <img
+                src={
+                  isFluteRinging
+                    ? KANHA_IMAGES.fluteNotes
+                    : running
+                    ? KANHA_IMAGES.telescope
+                    : secondsLeft === 0
+                    ? KANHA_IMAGES.dancingNotes
+                    : KANHA_IMAGES.bookSit
+                }
+                alt="Focus Kanha"
+                className="w-20 h-20 object-contain shrink-0"
+              />
+            ) : (
+              <div className="w-16 h-16 rounded-2xl bg-[#FAF8FF] border border-[#ECE8F6] flex items-center justify-center shrink-0">
+                <PixelCat className="w-14 h-14" />
+              </div>
+            )}
             <div>
               <div className="text-2xl font-extrabold text-[#514D60] tracking-wider tabular-nums">
                 {mins}:{secs}
@@ -470,19 +483,38 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
         typeof document !== 'undefined' &&
         createPortal(
           <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center overflow-hidden">
-            {/* Layer 1: Blurred color-matched backdrop from the same photo */}
-            <img
-              src={FOCUS_BG_IMAGES[bgIndex]}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl brightness-50"
-            />
-            {/* Layer 2: Full crisp photo blended seamlessly over the backdrop */}
-            <img
-              src={FOCUS_BG_IMAGES[bgIndex]}
-              alt="Kanha Focus Sanctuary"
-              className="relative z-10 max-w-full max-h-full w-full h-full object-contain drop-shadow-2xl"
-            />
+            {kanhaMode ? (
+              <>
+                {/* Layer 1: Blurred color-matched backdrop from the same photo */}
+                <img
+                  src={FOCUS_BG_IMAGES[bgIndex]}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover scale-110 blur-2xl brightness-50"
+                />
+                {/* Layer 2: Full crisp photo blended seamlessly over the backdrop */}
+                <img
+                  src={FOCUS_BG_IMAGES[bgIndex]}
+                  alt="Kanha Focus Sanctuary"
+                  className="relative z-10 max-w-full max-h-full w-full h-full object-contain drop-shadow-2xl"
+                />
+              </>
+            ) : (
+              <div
+                className="absolute inset-0 flex flex-col items-center justify-center"
+                style={{
+                  background: 'linear-gradient(160deg, #1E1B2E 0%, #2D2649 55%, #1A2B3C 100%)',
+                }}
+              >
+                <div className="flex items-center gap-6 opacity-80 mb-4">
+                  <PixelStar className="w-8 h-8 animate-float-slow" />
+                  <PixelCloud className="w-16 h-10" />
+                  <PixelStar className="w-6 h-6 animate-float-slow" />
+                </div>
+                <PixelCat className="w-36 h-36 animate-float-slow" />
+                <p className="font-pixel text-lg text-[#DCD6F7] mt-4">Cozy Focus Sanctuary</p>
+              </div>
+            )}
             <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/50 via-transparent to-black/25 pointer-events-none" />
 
             {/* Top-left subtle exit button */}
@@ -503,11 +535,15 @@ export function FocusTimerCard({ defaultMinutes = 25 }: { defaultMinutes?: numbe
 
             {/* Compact Corner Timer Widget */}
             <div className="absolute bottom-6 right-6 z-20 rounded-3xl bg-black/60 backdrop-blur-md border border-white/25 px-5 py-4 text-white shadow-2xl flex items-center gap-4">
-              <img
-                src={isFluteRinging ? KANHA_IMAGES.fluteNotes : KANHA_IMAGES.starJar}
-                alt="Kanha"
-                className="w-14 h-14 object-contain shrink-0"
-              />
+              {kanhaMode ? (
+                <img
+                  src={isFluteRinging ? KANHA_IMAGES.fluteNotes : KANHA_IMAGES.starJar}
+                  alt="Kanha"
+                  className="w-14 h-14 object-contain shrink-0"
+                />
+              ) : (
+                <PixelStar className="w-10 h-10 shrink-0" />
+              )}
               <div>
                 <div className="font-pixel text-base text-[#F8EDC9]">
                   {isFluteRinging ? 'Focus Complete!' : 'Focus Sanctuary'}

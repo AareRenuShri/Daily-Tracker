@@ -108,11 +108,27 @@ export const MOTIVATIONAL_MESSAGES = [
   'Keep going with a soft smile; magic lives in daily consistency, sakhi.',
 ];
 
-export function getDailySakhiQuote(dateKey: string): string {
+export const PIXEL_MOTIVATIONAL_MESSAGES = [
+  "You've got this! One tiny step at a time.",
+  'Soft progress counts — even 10 minutes of focus is a win today.',
+  'Missed a habit? Be kind to yourself, reflect, and keep going.',
+  'Every completed task adds another little star to your jar.',
+  'Consistency is built in cozy daily moments, not perfection.',
+  'Rest when you need to, then return with a calm and steady mind.',
+  'Your quiet daily effort is blooming into something wonderful.',
+  'Small habits practiced with care become your greatest strength.',
+  'Start where you are, use what you have, and shine softly today.',
+  'Be proud of how far you have already come on this journey.',
+  'Grace over guilt, progress over perfection — always remember that.',
+  'Celebrate the small wins — they are the building blocks of big dreams.',
+];
+
+export function getDailySakhiQuote(dateKey: string, kanhaMode = false): string {
+  const list = kanhaMode ? MOTIVATIONAL_MESSAGES : PIXEL_MOTIVATIONAL_MESSAGES;
   const [y, m, d] = dateKey.split('-').map(Number);
   const utcDay = Math.floor(Date.UTC(y, m - 1, d) / 86400000);
-  const idx = ((utcDay % MOTIVATIONAL_MESSAGES.length) + MOTIVATIONAL_MESSAGES.length) % MOTIVATIONAL_MESSAGES.length;
-  return MOTIVATIONAL_MESSAGES[idx];
+  const idx = ((utcDay % list.length) + list.length) % list.length;
+  return list[idx];
 }
 
 export const MISSED_REASON_TAGS = [
@@ -196,7 +212,28 @@ export const LEVEL_NICKNAMES = [
   'Eternal Vrindavan Star',
 ] as const;
 
-export function getLevelNickname(level: number): string {
+export const PIXEL_LEVEL_NICKNAMES = [
+  'Tiny Sprout',
+  'Cozy Pebble',
+  'Starlight Seeker',
+  'Sunny Dewdrop',
+  'Pixel Dreamer',
+  'Clover Explorer',
+  'Moonbeam Reader',
+  'Honeybee Scholar',
+  'Cloud Hopper',
+  'Golden Firefly',
+  'Meadow Keeper',
+  'Velvet Twilight',
+] as const;
+
+export function getLevelNickname(level: number, kanhaMode = false): string {
+  if (!kanhaMode) {
+    if (level <= PIXEL_LEVEL_NICKNAMES.length) {
+      return PIXEL_LEVEL_NICKNAMES[Math.max(0, level - 1)];
+    }
+    return `Pixel Legend · Tier ${level}`;
+  }
   if (level <= LEVEL_NICKNAMES.length) {
     return LEVEL_NICKNAMES[Math.max(0, level - 1)];
   }

@@ -14,6 +14,7 @@ import {
   PastelTrendChart,
 } from '../components/Charts';
 import { HabitGrid } from '../components/HabitGrid';
+import { PixelStar } from '../components/PixelDecorations';
 
 export function AnalyticsPage() {
   const { data } = useApp();
@@ -63,11 +64,17 @@ export function AnalyticsPage() {
       {/* Header + Period Switcher */}
       <div className="rounded-3xl bg-gradient-to-r from-[#DCD6F7]/70 via-[#D9EAF7]/60 to-[#D9EFE3]/70 border border-[#E5DFF7] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <img
-            src={KANHA_IMAGES.butterfly}
-            alt="Kanha analytics"
-            className="w-24 h-24 object-contain shrink-0"
-          />
+          {data.profile.kanhaMode ? (
+            <img
+              src={KANHA_IMAGES.butterfly}
+              alt="Kanha analytics"
+              className="w-24 h-24 object-contain shrink-0"
+            />
+          ) : (
+            <div className="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center shrink-0">
+              <PixelStar className="w-8 h-8" />
+            </div>
+          )}
           <div>
             <h1 className="font-pixel text-lg sm:text-xl text-[#514D60]">
               Productivity Analytics

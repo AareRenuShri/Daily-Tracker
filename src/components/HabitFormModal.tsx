@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { Category, Habit, Priority, RecurrenceFrequency } from '../types';
 import { CATEGORIES, KANHA_IMAGES, PASTEL_COLORS } from '../data/kanhaAssets';
+import { useApp } from '../context/AppContext';
+import { PixelFlower } from './PixelDecorations';
 import { WEEKDAY_LABELS } from '../utils/dateUtils';
 
 interface HabitFormModalProps {
@@ -17,6 +19,7 @@ export function HabitFormModal({
   onSave,
   onClose,
 }: HabitFormModalProps) {
+  const { data } = useApp();
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState<Category>('Study');
@@ -110,11 +113,17 @@ export function HabitFormModal({
       <div className="w-full max-w-lg rounded-3xl bg-[#FFFDF8] border-2 border-[#DCD6F7] shadow-xl p-6 animate-pop max-h-[92vh] overflow-y-auto">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <img
-              src={KANHA_IMAGES.flowers}
-              alt="Kanha with flowers"
-              className="w-12 h-12 object-contain rounded-2xl bg-[#D9EFE3]/50 p-1"
-            />
+            {data.profile.kanhaMode ? (
+              <img
+                src={KANHA_IMAGES.flowers}
+                alt="Kanha with flowers"
+                className="w-12 h-12 object-contain rounded-2xl bg-[#D9EFE3]/50 p-1"
+              />
+            ) : (
+              <div className="w-12 h-12 rounded-2xl bg-[#D9EFE3]/50 flex items-center justify-center">
+                <PixelFlower className="w-7 h-7" />
+              </div>
+            )}
             <div>
               <h3 className="font-pixel text-xl text-[#514D60]">
                 {editingHabit ? 'Edit Recurring Task' : 'New Recurring Task'}

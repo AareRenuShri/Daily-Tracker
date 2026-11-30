@@ -4,7 +4,16 @@ import { useApp } from '../context/AppContext';
 import { getLevelNickname, KANHA_IMAGES } from '../data/kanhaAssets';
 import { exportAsCSV, exportAsJSON, validateBackupJSON } from '../utils/storage';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { PixelPeacockFeather } from '../components/PixelDecorations';
+import { PixelAvatarIcon, PixelPeacockFeather, PixelStar } from '../components/PixelDecorations';
+
+const PIXEL_AVATAR_OPTIONS = [
+  { label: 'Pixel Cat', id: 'pixel-cat' },
+  { label: 'Pixel Bunny', id: 'pixel-bunny' },
+  { label: 'Pixel Chick', id: 'pixel-chick' },
+  { label: 'Pixel Sprout', id: 'pixel-sprout' },
+  { label: 'Pixel Flower', id: 'pixel-flower' },
+  { label: 'Pixel Star', id: 'pixel-star' },
+];
 
 const AVATAR_OPTIONS = [
   { label: 'Flute Notes', src: KANHA_IMAGES.fluteNotes },
@@ -40,6 +49,23 @@ export function SettingsPage() {
   const theme = data.profile.theme ?? 'light';
   const isDark = theme === 'dark';
   const isPeacock = theme === 'peacock';
+  const kanhaMode = Boolean(data.profile.kanhaMode);
+  const [secretClicks, setSecretClicks] = useState(0);
+
+  const handleSecretTap = () => {
+    const next = secretClicks + 1;
+    if (next >= 3) {
+      const nextMode = !kanhaMode;
+      updateProfile({
+        kanhaMode: nextMode,
+        theme: nextMode ? theme : theme === 'peacock' ? 'light' : theme,
+      });
+      setSecretClicks(0);
+      setStatusMsg(nextMode ? 'Kanha Mode unlocked ♡' : 'Switched back to Pixel Mode');
+    } else {
+      setSecretClicks(next);
+    }
+  };
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,17 +120,23 @@ export function SettingsPage() {
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-      {/* Left 6 Columns: Profile, Theme & Backups */}
-      <div className="md:col-span-6 space-y-6">
+    <div className={kanhaMode ? 'grid grid-cols-1 md:grid-cols-12 gap-6 items-start' : 'max-w-3xl space-y-6'}>
+      {/* Left Columns: Profile, Theme & Backups */}
+      <div className={kanhaMode ? 'md:col-span-6 space-y-6' : 'space-y-6'}>
         {/* Live Profile Card */}
         <div className="rounded-3xl bg-gradient-to-r from-[#F6DCE8]/65 via-[#DCD6F7]/55 to-[#D9EAF7]/65 border border-[#E5DFF7] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-center gap-4">
-            <img
-              src={avatar}
-              alt="Profile avatar"
-              className="w-20 h-20 object-contain rounded-3xl bg-white/85 p-1.5 border border-white shadow-xs"
-            />
+            {kanhaMode && avatar.includes('images/') ? (
+              <img
+                src={avatar}
+                alt="Profile avatar"
+                className="w-20 h-20 object-contain rounded-3xl bg-white/85 p-1.5 border border-white shadow-xs"
+              />
+            ) : (
+              <div className="w-20 h-20 rounded-3xl bg-white/85 p-2 border border-white shadow-xs flex items-center justify-center">
+                <PixelAvatarIcon id={avatar} className="w-14 h-14" />
+              </div>
+            )}
             <div>
               <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/85 text-[10px] font-bold text-[#7E6BC4]">
                 {title || 'Cozy Explorer'}
@@ -116,9 +148,9 @@ export function SettingsPage() {
           <div className="flex gap-2.5 shrink-0">
             <div className="rounded-2xl bg-white/85 px-3.5 py-2 text-center">
               <div className="flex items-center justify-center gap-1 text-xs font-bold text-[#514D60]">
-                <PixelPeacockFeather className="w-4 h-4" /> Lvl {gamification.level}
+                {kanhaMode ? <PixelPeacockFeather className="w-4 h-4" /> : <PixelStar className="w-4 h-4" />} Lvl {gamification.level}
               </div>
-              <div className="text-[10px] text-[#7E7991]">{getLevelNickname(gamification.level)}</div>
+              <div className="text-[10px] text-[#7E7991]">{getLevelNickname(gamification.level, kanhaMode)}</div>
             </div>
             <div className="rounded-2xl bg-white/85 px-3.5 py-2 text-center">
               <div className="flex items-center justify-center gap-1 text-xs font-bold text-[#514D60]">
@@ -144,9 +176,11 @@ export function SettingsPage() {
         <div className="rounded-3xl bg-white border border-[#E7E2F7] p-6 shadow-xs">
           <h2 className="font-pixel text-lg text-[#514D60] mb-1">Appearance &amp; Vibe</h2>
           <p className="text-xs text-[#7E7991] mb-4">
-            Choose Soft Pastel Cream, Oceanic Peacock Dark, or Thick Jewel Peacock Feather mode.
+            {kanhaMode
+              ? 'Choose Soft Pastel Cream, Oceanic Peacock Dark, or Thick Jewel Peacock Feather mode.'
+              : 'Choose between Soft Pastel Cream and Oceanic Night mode.'}
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className={`grid grid-cols-1 ${kanhaMode ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3`}>
             <button
               type="button"
               onClick={() => updateProfile({ theme: 'light' })}
@@ -178,28 +212,32 @@ export function SettingsPage() {
                 <Moon className="w-4 h-4" />
               </div>
               <div>
-                <div className="text-xs font-extrabold text-[#514D60]">Oceanic Dark</div>
-                <div className="text-[10px] text-[#7E7991]">Blue blur glow</div>
+                <div className="text-xs font-extrabold text-[#514D60]">
+                  {kanhaMode ? 'Oceanic Dark' : 'Midnight Cozy'}
+                </div>
+                <div className="text-[10px] text-[#7E7991]">Deep blue glow</div>
               </div>
             </button>
 
-            <button
-              type="button"
-              onClick={() => updateProfile({ theme: 'peacock' })}
-              className={`p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5 ${
-                isPeacock
-                  ? 'border-[#F59E0B] bg-[#065F46]'
-                  : 'border-[#ECE8F6] hover:border-[#14B8A6]'
-              }`}
-            >
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#047857] via-[#1D4ED8] to-[#6D28D9] flex items-center justify-center shrink-0">
-                <PixelPeacockFeather className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-xs font-extrabold text-[#514D60]">Peacock Rich</div>
-                <div className="text-[10px] text-[#7E7991]">Thick jewel tones</div>
-              </div>
-            </button>
+            {kanhaMode && (
+              <button
+                type="button"
+                onClick={() => updateProfile({ theme: 'peacock' })}
+                className={`p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-2.5 ${
+                  isPeacock
+                    ? 'border-[#F59E0B] bg-[#065F46]'
+                    : 'border-[#ECE8F6] hover:border-[#14B8A6]'
+                }`}
+              >
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#047857] via-[#1D4ED8] to-[#6D28D9] flex items-center justify-center shrink-0">
+                  <PixelPeacockFeather className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-extrabold text-[#514D60]">Peacock Rich</div>
+                  <div className="text-[10px] text-[#7E7991]">Thick jewel tones</div>
+                </div>
+              </button>
+            )}
           </div>
         </div>
 
@@ -213,23 +251,43 @@ export function SettingsPage() {
           {/* Avatar Picker */}
           <div>
             <label className="block text-xs font-bold text-[#6B667C] mb-2">Choose Your Avatar</label>
-            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-              {AVATAR_OPTIONS.map((opt) => (
-                <button
-                  type="button"
-                  key={opt.src}
-                  onClick={() => setAvatar(opt.src)}
-                  title={opt.label}
-                  className={`p-1.5 rounded-2xl border-2 transition-all bg-[#FFFDF8] ${
-                    avatar === opt.src
-                      ? 'border-[#9B8FE2] bg-[#DCD6F7]/35 scale-105'
-                      : 'border-[#F1EEF9] hover:border-[#DCD6F7]'
-                  }`}
-                >
-                  <img src={opt.src} alt={opt.label} className="w-10 h-10 object-contain mx-auto" />
-                </button>
-              ))}
-            </div>
+            {kanhaMode ? (
+              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                {AVATAR_OPTIONS.map((opt) => (
+                  <button
+                    type="button"
+                    key={opt.src}
+                    onClick={() => setAvatar(opt.src)}
+                    title={opt.label}
+                    className={`p-1.5 rounded-2xl border-2 transition-all bg-[#FFFDF8] ${
+                      avatar === opt.src
+                        ? 'border-[#9B8FE2] bg-[#DCD6F7]/35 scale-105'
+                        : 'border-[#F1EEF9] hover:border-[#DCD6F7]'
+                    }`}
+                  >
+                    <img src={opt.src} alt={opt.label} className="w-10 h-10 object-contain mx-auto" />
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                {PIXEL_AVATAR_OPTIONS.map((opt) => (
+                  <button
+                    type="button"
+                    key={opt.id}
+                    onClick={() => setAvatar(opt.id)}
+                    title={opt.label}
+                    className={`p-2 rounded-2xl border-2 transition-all bg-[#FFFDF8] flex items-center justify-center ${
+                      avatar === opt.id
+                        ? 'border-[#9B8FE2] bg-[#DCD6F7]/35 scale-105'
+                        : 'border-[#F1EEF9] hover:border-[#DCD6F7]'
+                    }`}
+                  >
+                    <PixelAvatarIcon id={opt.id} className="w-10 h-10" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -404,10 +462,23 @@ export function SettingsPage() {
             </button>
           </div>
         </div>
+        {/* Discreet Version Footer with hidden 3-tap secret toggle */}
+        <div className="text-center text-[11px] text-[#9A95AC] pt-1 select-none">
+          {kanhaMode ? 'Kanha Quest' : 'Cozy Quest'} v1.0 · Made with{' '}
+          <button
+            type="button"
+            onClick={handleSecretTap}
+            className="cursor-default hover:text-[#7E6BC4] focus:outline-none"
+            aria-label="Version dot"
+          >
+            ♡
+          </button>
+        </div>
       </div>
 
-      {/* Right 6 Columns: Breathtaking near_profile Krishna Art Showcase */}
-      <div className="md:col-span-6 md:sticky md:top-6">
+      {/* Right 6 Columns: Serene Sanctuary (Kanha Mode Only) */}
+      {kanhaMode && (
+        <div className="md:col-span-6 md:sticky md:top-6">
         <div
           className={`rounded-3xl p-3 sm:p-4 border shadow-lg relative overflow-hidden ${
             isPeacock
@@ -448,7 +519,8 @@ export function SettingsPage() {
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      )}
 
       <ConfirmDialog
         open={confirmReset}

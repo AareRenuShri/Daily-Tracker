@@ -15,6 +15,7 @@ import {
 import { getDaySummary, getPeriodStats } from '../utils/analytics';
 import { TaskItemRow } from '../components/TaskItemRow';
 import { CircularProgress } from '../components/Charts';
+import { PixelCloud, PixelFlower } from '../components/PixelDecorations';
 
 interface CalendarPageProps {
   onOpenNewExtraTaskForDate: (dateKey: string) => void;
@@ -35,6 +36,7 @@ export function CalendarPage({
   onOpenMissedModal,
 }: CalendarPageProps) {
   const { data, setHabitStatus, setExtraTaskStatus } = useApp();
+  const kanhaMode = Boolean(data.profile.kanhaMode);
   const today = getTodayKey();
   const [selectedDate, setSelectedDate] = useState(today);
   const [viewYear, setViewYear] = useState(() => new Date().getFullYear());
@@ -234,11 +236,15 @@ export function CalendarPage({
 
           {selectedSummary.totalCount === 0 ? (
             <div className="text-center py-6">
-              <img
-                src={KANHA_IMAGES.lilyPad}
-                alt="Peaceful Kanha"
-                className="w-24 h-24 object-contain mx-auto mb-2"
-              />
+              {kanhaMode ? (
+                <img
+                  src={KANHA_IMAGES.lilyPad}
+                  alt="Peaceful Kanha"
+                  className="w-24 h-24 object-contain mx-auto mb-2"
+                />
+              ) : (
+                <PixelCloud className="w-14 h-9 mx-auto mb-2" />
+              )}
               <p className="text-xs text-[#7E7991]">No tasks scheduled for this date.</p>
             </div>
           ) : (
@@ -331,11 +337,17 @@ export function CalendarPage({
       <div className="rounded-3xl bg-white border border-[#E7E2F7] p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
-            <img
-              src={KANHA_IMAGES.garland}
-              alt="Kanha rituals"
-              className="w-20 h-20 object-contain shrink-0"
-            />
+            {kanhaMode ? (
+              <img
+                src={KANHA_IMAGES.garland}
+                alt="Kanha rituals"
+                className="w-20 h-20 object-contain shrink-0"
+              />
+            ) : (
+              <div className="w-12 h-12 rounded-2xl bg-[#D9EFE3]/60 flex items-center justify-center shrink-0">
+                <PixelFlower className="w-7 h-7" />
+              </div>
+            )}
             <div>
               <h2 className="font-pixel text-lg text-[#514D60]">Weekly &amp; Monthly Rituals</h2>
               <p className="text-xs text-[#7E7991]">

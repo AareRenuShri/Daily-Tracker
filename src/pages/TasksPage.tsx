@@ -6,6 +6,7 @@ import { CATEGORY_KANHA_MAP, KANHA_IMAGES, TASK_FILTER_KANHA_MAP } from '../data
 import { formatShortDate, getTodayKey } from '../utils/dateUtils';
 import { TaskItemRow } from '../components/TaskItemRow';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { PixelStar } from '../components/PixelDecorations';
 
 interface TasksPageProps {
   onOpenNewExtraTask: () => void;
@@ -26,6 +27,7 @@ export function TasksPage({
   onOpenMissedModal,
 }: TasksPageProps) {
   const { data, setExtraTaskStatus, deleteExtraTask } = useApp();
+  const kanhaMode = Boolean(data.profile.kanhaMode);
   const [filter, setFilter] = useState<'all' | 'upcoming' | 'overdue' | 'completed' | 'missed'>('all');
   const [confirmTask, setConfirmTask] = useState<ExtraTask | null>(null);
   const today = getTodayKey();
@@ -45,11 +47,17 @@ export function TasksPage({
     <div className="space-y-6">
       <div className="rounded-3xl bg-gradient-to-r from-[#D9EAF7]/75 to-[#F8EDC9]/60 border border-[#D4E4F2] p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <img
-            src={TASK_FILTER_KANHA_MAP[filter] || KANHA_IMAGES.oneDay}
-            alt="Kanha tasks"
-            className="w-24 h-24 object-contain shrink-0"
-          />
+          {kanhaMode ? (
+            <img
+              src={TASK_FILTER_KANHA_MAP[filter] || KANHA_IMAGES.oneDay}
+              alt="Kanha tasks"
+              className="w-24 h-24 object-contain shrink-0"
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-3xl bg-white/80 flex items-center justify-center shrink-0">
+              <PixelStar className="w-10 h-10" />
+            </div>
+          )}
           <div>
             <h1 className="font-pixel text-lg sm:text-xl text-[#514D60]">Extra &amp; One-Time Tasks</h1>
             <p className="text-xs sm:text-sm text-[#6B667C] mt-0.5">
@@ -85,11 +93,13 @@ export function TasksPage({
                 : 'bg-white border-[#ECE8F6] text-[#7E7991] hover:bg-[#F3F8FD]'
             }`}
           >
-            <img
-              src={TASK_FILTER_KANHA_MAP[tab.id] || KANHA_IMAGES.oneDay}
-              alt=""
-              className="w-5 h-5 object-contain"
-            />
+            {kanhaMode && (
+              <img
+                src={TASK_FILTER_KANHA_MAP[tab.id] || KANHA_IMAGES.oneDay}
+                alt=""
+                className="w-5 h-5 object-contain"
+              />
+            )}
             {tab.label}
           </button>
         ))}
@@ -97,11 +107,15 @@ export function TasksPage({
 
       {filteredTasks.length === 0 ? (
         <div className="rounded-3xl bg-white border border-[#DCE8F3] p-10 text-center">
-          <img
-            src={KANHA_IMAGES.daisy}
-            alt="Kanha daisy"
-            className="w-20 h-20 object-contain mx-auto mb-3"
-          />
+          {kanhaMode ? (
+            <img
+              src={KANHA_IMAGES.daisy}
+              alt="Kanha daisy"
+              className="w-20 h-20 object-contain mx-auto mb-3"
+            />
+          ) : (
+            <PixelStar className="w-14 h-14 mx-auto mb-3" />
+          )}
           <h3 className="font-pixel text-sm text-[#514D60]">No tasks in this view</h3>
           <p className="text-xs text-[#7E7991] mt-1">
             Add a one-time task for any date to keep track of deadlines and special goals.

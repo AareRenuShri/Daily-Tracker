@@ -21,7 +21,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { HabitFormModal } from './components/HabitFormModal';
 import { ExtraTaskFormModal } from './components/ExtraTaskFormModal';
 import { MissedReasonModal } from './components/MissedReasonModal';
-import { PixelCloud, PixelPeacockFeather } from './components/PixelDecorations';
+import { PixelAvatarIcon, PixelCloud, PixelPeacockFeather, PixelSprout, PixelStar } from './components/PixelDecorations';
 
 const NAV_ITEMS: Array<{ id: PageId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'home', label: 'Home', icon: Home },
@@ -43,16 +43,34 @@ function AppShell() {
     updateExtraTask,
     setHabitStatus,
     setExtraTaskStatus,
+    updateProfile,
   } = useApp();
 
+  const kanhaMode = Boolean(data.profile.kanhaMode);
   const theme = data.profile.theme ?? 'light';
   const isDark = theme === 'dark';
-  const isPeacock = theme === 'peacock';
+  const isPeacock = kanhaMode && theme === 'peacock';
+  const [logoTaps, setLogoTaps] = useState(0);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.classList.toggle('peacock', isPeacock);
-  }, [isDark, isPeacock]);
+    document.documentElement.classList.toggle('kanha-mode', kanhaMode);
+  }, [isDark, isPeacock, kanhaMode]);
+
+  const handleSecretLogoTap = () => {
+    const next = logoTaps + 1;
+    if (next >= 5) {
+      const nextMode = !kanhaMode;
+      updateProfile({
+        kanhaMode: nextMode,
+        theme: nextMode ? theme : theme === 'peacock' ? 'light' : theme,
+      });
+      setLogoTaps(0);
+    } else {
+      setLogoTaps(next);
+    }
+  };
 
   const [page, setPage] = useState<PageId>('home');
   const [habitModalOpen, setHabitModalOpen] = useState(false);
@@ -77,27 +95,44 @@ function AppShell() {
       <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-[#EFEBF9] bg-[#FAF8FF] p-5 justify-between sticky top-0 h-screen">
         <div>
           <div className="flex items-center gap-3 px-2 mb-3">
-            <img
-              src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
-              alt="Kanha Quest"
-              className="w-11 h-11 object-contain rounded-2xl bg-[#DCD6F7]/50 p-1"
-            />
+            <button
+              type="button"
+              onClick={handleSecretLogoTap}
+              className="w-11 h-11 rounded-2xl bg-[#DCD6F7]/50 p-1 flex items-center justify-center shrink-0 cursor-default focus:outline-none"
+              aria-label="App Emblem"
+            >
+              {kanhaMode && (data.profile.avatar || '').includes('images/') ? (
+                <img
+                  src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
+                  alt="Kanha Quest"
+                  className="w-9 h-9 object-contain"
+                />
+              ) : (
+                <PixelAvatarIcon id={data.profile.avatar} className="w-9 h-9" />
+              )}
+            </button>
             <div>
-              <div className="font-pixel text-lg text-[#514D60] leading-tight">Kanha Quest</div>
+              <div className="font-pixel text-base text-[#514D60] leading-tight">
+                {kanhaMode ? 'Kanha Quest' : 'Cozy Quest'}
+              </div>
               <div className="text-[11px] font-semibold text-[#7E7991] flex items-center gap-1">
                 <PixelCloud className="w-4 h-2.5" /> {data.profile.title || 'Cozy Planner'}
               </div>
             </div>
           </div>
 
-          {/* Tiny Level & Nickname badge under Kanha Quest */}
+          {/* Tiny Level & Nickname badge under Title */}
           <div className="mb-4 px-3 py-2 rounded-2xl bg-white/85 border border-[#E7E2F7]">
             <div className="flex items-center justify-between text-[11px] font-bold">
               <span className="inline-flex items-center gap-1">
-                <PixelPeacockFeather className="w-4 h-4" />
+                {kanhaMode ? (
+                  <PixelPeacockFeather className="w-4 h-4" />
+                ) : (
+                  <PixelStar className="w-3.5 h-3.5" />
+                )}
                 <span>Lvl {gamification.level}</span>
                 <span className="text-[#2A9D8F] truncate max-w-[96px]">
-                  · {getLevelNickname(gamification.level)}
+                  · {getLevelNickname(gamification.level, kanhaMode)}
                 </span>
               </span>
               <span className="text-[#7E7991]">{gamification.totalXP} XP</span>
@@ -132,38 +167,69 @@ function AppShell() {
           </nav>
         </div>
 
-        {/* Sidebar Krishna Portrait */}
+        {/* Sidebar Bottom Card: Portrait in Kanha Mode, Pixel Garden in Pixel Mode */}
         <div className="mt-4">
-          <div
-            className={`rounded-2xl overflow-hidden border-2 shadow-xs ${
-              isPeacock
-                ? 'border-[#2DD4BF]/80'
-                : isDark
-                ? 'border-[#2A9D8F]/50'
-                : 'border-[#E9C46A]/65'
-            }`}
-          >
-            <img
-              src="images/near_profile.jpg"
-              alt="Divine Krishna"
-              className="w-full h-auto object-contain block"
-            />
-          </div>
+          {kanhaMode ? (
+            <div
+              className={`rounded-2xl overflow-hidden border-2 shadow-xs ${
+                isPeacock
+                  ? 'border-[#2DD4BF]/80'
+                  : isDark
+                  ? 'border-[#2A9D8F]/50'
+                  : 'border-[#E9C46A]/65'
+              }`}
+            >
+              <img
+                src="images/near_profile.jpg"
+                alt="Divine Krishna"
+                className="w-full h-auto object-contain block"
+              />
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-white/80 border border-[#E7E2F7] p-3.5 text-center">
+              <div className="flex items-center justify-center gap-2 mb-1">
+                <PixelSprout className="w-5 h-5" />
+                <PixelStar className="w-4 h-4" />
+                <PixelSprout className="w-5 h-5" />
+              </div>
+              <p className="text-[11px] font-bold text-[#6B667C]">
+                Grow your daily pixel garden!
+              </p>
+            </div>
+          )}
         </div>
       </aside>
 
       {/* Mobile Top Bar */}
       <header className="lg:hidden sticky top-0 z-30 bg-[#FFFDF8]/95 backdrop-blur-xs border-b border-[#EFEBF9] px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <img
-            src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
-            alt="Kanha Quest"
-            className="w-8 h-8 object-contain rounded-xl bg-[#DCD6F7]/50 p-0.5"
-          />
-          <span className="font-pixel text-base text-[#514D60]">Kanha Quest</span>
+          <button
+            type="button"
+            onClick={handleSecretLogoTap}
+            className="w-8 h-8 rounded-xl bg-[#DCD6F7]/50 p-0.5 flex items-center justify-center cursor-default focus:outline-none"
+            aria-label="App Emblem"
+          >
+            {kanhaMode && (data.profile.avatar || '').includes('images/') ? (
+              <img
+                src={data.profile.avatar || KANHA_IMAGES.crawlingHappy}
+                alt="Kanha Quest"
+                className="w-7 h-7 object-contain"
+              />
+            ) : (
+              <PixelAvatarIcon id={data.profile.avatar} className="w-7 h-7" />
+            )}
+          </button>
+          <span className="font-pixel text-sm text-[#514D60]">
+            {kanhaMode ? 'Kanha Quest' : 'Cozy Quest'}
+          </span>
         </div>
         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#D9EFE3] text-[11px] font-bold text-[#2B5D4A]">
-          <PixelPeacockFeather className="w-4 h-4" /> Lvl {gamification.level} · {gamification.totalXP} XP
+          {kanhaMode ? (
+            <PixelPeacockFeather className="w-4 h-4" />
+          ) : (
+            <PixelStar className="w-3.5 h-3.5" />
+          )}{' '}
+          Lvl {gamification.level} · {gamification.totalXP} XP
         </span>
       </header>
 

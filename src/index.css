@@ -25,6 +25,11 @@
 }
 
 .font-pixel {
+  font-family: 'Silkscreen', monospace;
+  letter-spacing: 0.01em;
+}
+
+html.kanha-mode .font-pixel {
   font-family: 'Dancing Script', cursive;
   letter-spacing: 0.015em;
   font-size: 1.15em;

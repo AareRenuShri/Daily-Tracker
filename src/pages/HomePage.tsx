@@ -25,7 +25,7 @@ import { CircularProgress } from '../components/Charts';
 import { KanhaCompanion } from '../components/KanhaCompanion';
 import { FocusTimerCard } from '../components/FocusTimerCard';
 import { TaskItemRow } from '../components/TaskItemRow';
-import { PixelFlower, PixelStar } from '../components/PixelDecorations';
+import { PixelBunny, PixelCat, PixelChick, PixelFlower, PixelHeart, PixelSprout, PixelStar } from '../components/PixelDecorations';
 
 interface HomePageProps {
   onOpenNewHabit: () => void;
@@ -85,6 +85,7 @@ export function HomePage({
   const [editingChallenge, setEditingChallenge] = useState(false);
   const [challengeDraft, setChallengeDraft] = useState(challengeText);
 
+  const kanhaMode = Boolean(data.profile.kanhaMode);
   const allDone = summary.totalCount > 0 && summary.completionPercent === 100;
 
   return (
@@ -93,19 +94,31 @@ export function HomePage({
       <div className="rounded-3xl bg-gradient-to-r from-[#DCD6F7]/70 via-[#F6DCE8]/55 to-[#D9EAF7]/70 border border-[#E5DFF7] p-5 sm:p-6 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <img
-              src={
-                allDone
-                  ? KANHA_IMAGES.starJar
-                  : greeting.period === 'morning'
-                  ? KANHA_IMAGES.sunrise
-                  : greeting.period === 'night'
-                  ? KANHA_IMAGES.moonSleep
-                  : KANHA_IMAGES.crawlingHappy
-              }
-              alt="Kanha greeting"
-              className="w-28 h-28 sm:w-32 sm:h-32 object-contain shrink-0 drop-shadow-xs animate-float-slow"
-            />
+            {kanhaMode ? (
+              <img
+                src={
+                  allDone
+                    ? KANHA_IMAGES.starJar
+                    : greeting.period === 'morning'
+                    ? KANHA_IMAGES.sunrise
+                    : greeting.period === 'night'
+                    ? KANHA_IMAGES.moonSleep
+                    : KANHA_IMAGES.crawlingHappy
+                }
+                alt="Kanha greeting"
+                className="w-28 h-28 sm:w-32 sm:h-32 object-contain shrink-0 drop-shadow-xs animate-float-slow"
+              />
+            ) : (
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white/75 border border-white flex items-center justify-center shrink-0 animate-float-slow">
+                {allDone ? (
+                  <PixelChick className="w-20 h-20" />
+                ) : greeting.period === 'night' ? (
+                  <PixelBunny className="w-20 h-20" />
+                ) : (
+                  <PixelCat className="w-20 h-20" />
+                )}
+              </div>
+            )}
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#7E7991]">
                 {formatReadableDate(today)}
@@ -167,20 +180,26 @@ export function HomePage({
           </div>
         </div>
 
-        {/* Daily Sakhi Quotation */}
+        {/* Daily Quotation */}
         {data.profile.showMotivationalQuotes && (
           <div className="mt-4 rounded-2xl bg-white/80 border border-[#E7E2F7] px-4 py-3 flex items-center gap-3">
-            <img
-              src={KANHA_IMAGES.youveGotThis}
-              alt="Daily Sakhi Quote"
-              className="w-16 h-16 object-contain shrink-0"
-            />
+            {kanhaMode ? (
+              <img
+                src={KANHA_IMAGES.youveGotThis}
+                alt="Daily Sakhi Quote"
+                className="w-16 h-16 object-contain shrink-0"
+              />
+            ) : (
+              <div className="w-12 h-12 rounded-2xl bg-[#F8EDC9]/70 flex items-center justify-center shrink-0">
+                <PixelStar className="w-7 h-7" />
+              </div>
+            )}
             <div className="min-w-0">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#7E6BC4] block">
-                Today&apos;s Sakhi Quote
+                {kanhaMode ? "Today's Sakhi Quote" : "Today's Cozy Quote"}
               </span>
               <p className="font-pixel text-lg text-[#514D60] leading-snug">
-                “{getDailySakhiQuote(today)}”
+                “{getDailySakhiQuote(today, kanhaMode)}”
               </p>
             </div>
           </div>
@@ -220,11 +239,15 @@ export function HomePage({
 
             {summary.habits.length === 0 ? (
               <div className="rounded-2xl bg-[#FAF8FF] border border-dashed border-[#DCD6F7] p-6 text-center">
-                <img
-                  src={KANHA_IMAGES.basket}
-                  alt="Empty habits"
-                  className="w-20 h-20 object-contain mx-auto mb-2"
-                />
+                {kanhaMode ? (
+                  <img
+                    src={KANHA_IMAGES.basket}
+                    alt="Empty habits"
+                    className="w-20 h-20 object-contain mx-auto mb-2"
+                  />
+                ) : (
+                  <PixelSprout className="w-12 h-12 mx-auto mb-2" />
+                )}
                 <p className="font-pixel text-xs text-[#514D60]">No habits scheduled for today</p>
                 <p className="text-xs text-[#7E7991] mt-1 max-w-sm mx-auto">
                   Add your own daily habits (like studying, coding, or drinking water), or try our cozy starter pack.
@@ -308,11 +331,15 @@ export function HomePage({
 
             {summary.extraTasks.length === 0 && overdueTasks.length === 0 ? (
               <div className="rounded-2xl bg-[#F7FBFF] border border-dashed border-[#D9EAF7] p-5 flex items-center gap-4">
-                <img
-                  src={KANHA_IMAGES.daisy}
-                  alt="Kanha daisy"
-                  className="w-16 h-16 object-contain shrink-0"
-                />
+                {kanhaMode ? (
+                  <img
+                    src={KANHA_IMAGES.daisy}
+                    alt="Kanha daisy"
+                    className="w-16 h-16 object-contain shrink-0"
+                  />
+                ) : (
+                  <PixelFlower className="w-12 h-12 shrink-0" />
+                )}
                 <div>
                   <p className="text-sm font-bold text-[#514D60]">No extra tasks for today</p>
                   <p className="text-xs text-[#7E7991] mt-0.5">
@@ -394,6 +421,7 @@ export function HomePage({
         <div className="space-y-5">
           <KanhaCompanion
             companionName={data.profile.companionName}
+            kanhaMode={kanhaMode}
             completionPercent={summary.completionPercent}
             totalCount={summary.totalCount}
             completedCount={summary.completedCount}
@@ -449,15 +477,21 @@ export function HomePage({
             </div>
 
             <div className="flex items-center gap-3.5">
-              <img
-                src={
-                  reflection.challengeCompleted
-                    ? KANHA_IMAGES.eatingMakhan
-                    : KANHA_IMAGES.potReach
-                }
-                alt="Kanha side quest"
-                className="w-16 h-16 object-contain shrink-0"
-              />
+              {kanhaMode ? (
+                <img
+                  src={
+                    reflection.challengeCompleted
+                      ? KANHA_IMAGES.eatingMakhan
+                      : KANHA_IMAGES.potReach
+                  }
+                  alt="Kanha side quest"
+                  className="w-16 h-16 object-contain shrink-0"
+                />
+              ) : (
+                <div className="w-12 h-12 rounded-2xl bg-white/80 flex items-center justify-center shrink-0">
+                  <PixelStar className="w-7 h-7" />
+                </div>
+              )}
               {editingChallenge ? (
                 <form
                   onSubmit={(e) => {
@@ -506,16 +540,22 @@ export function HomePage({
             </button>
           </div>
 
-          <FocusTimerCard defaultMinutes={data.profile.pomodoroMinutes} />
+          <FocusTimerCard defaultMinutes={data.profile.pomodoroMinutes} kanhaMode={kanhaMode} />
 
           {/* Mood & Daily Journal */}
           <div className="rounded-3xl bg-white border border-[#F6DCE8] p-5 shadow-xs">
             <div className="flex items-center gap-2.5 mb-3">
-              <img
-                src={KANHA_IMAGES.stillHere}
-                alt="Kanha reflection"
-                className="w-14 h-14 object-contain"
-              />
+              {kanhaMode ? (
+                <img
+                  src={KANHA_IMAGES.stillHere}
+                  alt="Kanha reflection"
+                  className="w-14 h-14 object-contain"
+                />
+              ) : (
+                <div className="w-11 h-11 rounded-2xl bg-[#F6DCE8]/60 flex items-center justify-center shrink-0">
+                  <PixelHeart className="w-6 h-6" />
+                </div>
+              )}
               <div>
                 <h3 className="font-pixel text-xs text-[#514D60]">Mood &amp; Daily Notes</h3>
                 <p className="text-[11px] text-[#7E7991]">How are you feeling today?</p>

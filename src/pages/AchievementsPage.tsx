@@ -78,7 +78,8 @@ const BADGES = [
 ];
 
 export function AchievementsPage() {
-  const { gamification } = useApp();
+  const { data, gamification } = useApp();
+  const kanhaMode = Boolean(data.profile.kanhaMode);
 
   return (
     <div className="space-y-6">
@@ -86,11 +87,17 @@ export function AchievementsPage() {
       <div className="rounded-3xl bg-gradient-to-r from-[#DCD6F7]/75 via-[#F8EDC9]/65 to-[#F6DCE8]/70 border border-[#E5DFF7] p-6 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="flex items-center gap-4">
-            <img
-              src={KANHA_IMAGES.starJar}
-              alt="Kanha star jar"
-              className="w-24 h-24 object-contain animate-float-slow"
-            />
+            {kanhaMode ? (
+              <img
+                src={KANHA_IMAGES.starJar}
+                alt="Kanha star jar"
+                className="w-24 h-24 object-contain animate-float-slow"
+              />
+            ) : (
+              <div className="w-20 h-20 rounded-3xl bg-white/80 flex items-center justify-center shrink-0 animate-float-slow">
+                <PixelTrophy className="w-12 h-12" />
+              </div>
+            )}
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 text-xs font-bold text-[#6E5B24]">
                 <PixelStar className="w-3.5 h-3.5" /> Level {gamification.level}
@@ -156,11 +163,15 @@ export function AchievementsPage() {
                     unlocked ? 'bg-[#F8EDC9]/55' : 'bg-[#ECE8F6]'
                   }`}
                 >
-                  <img
-                    src={b.img}
-                    alt={b.title}
-                    className={`w-18 h-18 object-contain ${unlocked ? '' : 'grayscale opacity-50'}`}
-                  />
+                  {kanhaMode ? (
+                    <img
+                      src={b.img}
+                      alt={b.title}
+                      className={`w-18 h-18 object-contain ${unlocked ? '' : 'grayscale opacity-50'}`}
+                    />
+                  ) : (
+                    <PixelTrophy className="w-10 h-10" unlocked={unlocked} />
+                  )}
                   {!unlocked && (
                     <Lock className="w-4 h-4 text-[#7E7991] absolute bottom-1 right-1" />
                   )}

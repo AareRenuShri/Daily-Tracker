@@ -3,6 +3,7 @@ import { AppData, Habit, TaskStatus } from '../types';
 import { isHabitScheduledOnDate } from '../utils/analytics';
 import { formatShortDate, getLastNDays, getTodayKey, getWeekDates } from '../utils/dateUtils';
 import { KANHA_IMAGES } from '../data/kanhaAssets';
+import { PixelFlower } from './PixelDecorations';
 
 interface CellDetail {
   habit: Habit;
@@ -40,11 +41,15 @@ export function HabitGrid({ data }: { data: AppData }) {
   if (activeHabits.length === 0) {
     return (
       <div className="rounded-3xl bg-white border border-[#E7E2F7] p-8 text-center">
-        <img
-          src={KANHA_IMAGES.flowers}
-          alt="Kanha flowers"
-          className="w-20 h-20 object-contain mx-auto mb-3"
-        />
+        {data.profile.kanhaMode ? (
+          <img
+            src={KANHA_IMAGES.flowers}
+            alt="Kanha flowers"
+            className="w-20 h-20 object-contain mx-auto mb-3"
+          />
+        ) : (
+          <PixelFlower className="w-14 h-14 mx-auto mb-3" />
+        )}
         <p className="font-pixel text-sm text-[#514D60]">No habits to plot yet</p>
         <p className="text-xs text-[#7E7991] mt-1">
           Create recurring habits in “My Habits” to light up your cozy contribution grid!
