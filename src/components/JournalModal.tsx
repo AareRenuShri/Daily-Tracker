@@ -414,7 +414,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                             {promptValue ? 'Next prompt' : 'Inspire me'}
                           </button>
                         </div>
-                        <p className="font-journal-serif italic text-base leading-snug opacity-85">
+                        <p className="font-script text-[19px] leading-snug opacity-90">
                           {promptValue ||
                             'Tap “Inspire me” for a gentle reflection prompt, or write freely on the opposite page.'}
                         </p>
@@ -433,7 +433,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                             triggerSavedPulse();
                           }}
                           placeholder="A warm cup of tea, a kind message, a quiet sunset..."
-                          className="journal-paper-textarea w-full resize-none text-sm leading-relaxed focus:outline-none placeholder:opacity-45"
+                          className="journal-paper-textarea font-script w-full resize-none text-[18px] leading-[1.7] focus:outline-none placeholder:opacity-45"
                         />
                       </div>
                     </div>
@@ -527,7 +527,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                           triggerSavedPulse();
                         }}
                         placeholder="Write freely... your thoughts, stories, and quiet moments belong here."
-                        className="journal-paper-textarea flex-1 min-h-[260px] w-full resize-none text-[15px] leading-[1.8] focus:outline-none placeholder:opacity-40"
+                        className="journal-paper-textarea font-script flex-1 min-h-[260px] w-full resize-none text-[20px] leading-[1.85] focus:outline-none placeholder:opacity-40"
                       />
                     </div>
 
