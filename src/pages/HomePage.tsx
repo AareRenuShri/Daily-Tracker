@@ -1,15 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import {
   CheckCircle2,
+  CheckSquare,
   Edit3,
   Flame,
-  Moon,
   Plus,
   RefreshCw,
+  Repeat,
   Sparkles,
-  Sun,
-  Sunrise,
-  Sunset,
+  Star,
   Target,
   Trophy,
 } from 'lucide-react';
@@ -128,15 +127,43 @@ export function HomePage({
                 className="w-28 h-28 sm:w-32 sm:h-32 object-contain shrink-0 drop-shadow-xs animate-float-slow"
               />
             ) : (
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-white/85 border border-white flex items-center justify-center shrink-0 shadow-xs">
+              <div
+                className={`w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border border-white flex items-center justify-center shrink-0 shadow-xs ${
+                  greeting.period === 'morning'
+                    ? 'bg-gradient-to-b from-[#FEF3C7] to-[#FDE68A]'
+                    : greeting.period === 'afternoon'
+                    ? 'bg-gradient-to-b from-[#FEF9C3] to-[#FDE047]/65'
+                    : greeting.period === 'evening'
+                    ? 'bg-gradient-to-b from-[#FFE4E6] via-[#FDBA74]/60 to-[#F9A8D4]/55'
+                    : 'bg-gradient-to-b from-[#1E1B4B] to-[#312E81]'
+                }`}
+              >
                 {greeting.period === 'morning' ? (
-                  <Sunrise className="w-10 h-10 text-[#F59E0B]" />
+                  <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
+                    <circle cx="24" cy="28" r="10" fill="#F59E0B" />
+                    <circle cx="24" cy="28" r="14" fill="#FBBF24" fillOpacity="0.28" />
+                    <rect x="6" y="30" width="36" height="8" rx="4" fill="#FDBA74" />
+                  </svg>
                 ) : greeting.period === 'afternoon' ? (
-                  <Sun className="w-10 h-10 text-[#E5B84B]" />
+                  <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
+                    <circle cx="24" cy="24" r="16" fill="#FDE047" fillOpacity="0.35" />
+                    <circle cx="24" cy="24" r="11" fill="#F59E0B" />
+                  </svg>
                 ) : greeting.period === 'evening' ? (
-                  <Sunset className="w-10 h-10 text-[#E07A5F]" />
+                  <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
+                    <circle cx="24" cy="28" r="10" fill="#FB7185" />
+                    <circle cx="24" cy="28" r="14" fill="#F97316" fillOpacity="0.3" />
+                    <rect x="6" y="30" width="36" height="8" rx="4" fill="#C084FC" fillOpacity="0.65" />
+                  </svg>
                 ) : (
-                  <Moon className="w-10 h-10 text-[#7E6BC4]" />
+                  <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
+                    <path
+                      d="M28 12a12 12 0 1 0 10 18.6A10 10 0 0 1 28 12z"
+                      fill="#FDE68A"
+                    />
+                    <circle cx="34" cy="14" r="1.8" fill="#E9D5FF" />
+                    <circle cx="38" cy="21" r="1.3" fill="#E9D5FF" />
+                  </svg>
                 )}
               </div>
             )}
@@ -149,7 +176,11 @@ export function HomePage({
               </h1>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/80 text-xs font-bold text-[#514D60]">
-                  <PixelStar className="w-3.5 h-3.5" />
+                  {kanhaMode ? (
+                    <PixelStar className="w-3.5 h-3.5" />
+                  ) : (
+                    <Star className="w-3.5 h-3.5 text-[#E5B84B]" />
+                  )}
                   Lvl {gamification.level} · {gamification.totalXP} XP
                 </span>
                 <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#F8EDC9]/90 text-xs font-bold text-[#6E5B24]">
@@ -245,7 +276,11 @@ export function HomePage({
           <section className="rounded-3xl bg-white border border-[#E7E2F7] p-5 shadow-xs">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <PixelFlower className="w-5 h-5" />
+                {kanhaMode ? (
+                  <PixelFlower className="w-5 h-5" />
+                ) : (
+                  <Repeat className="w-4 h-4 text-[#7E6BC4]" />
+                )}
                 <h2 className="font-pixel text-sm text-[#514D60]">
                   Today&apos;s Recurring Habits ({summary.habits.length})
                 </h2>
@@ -339,7 +374,11 @@ export function HomePage({
           <section className="rounded-3xl bg-white border border-[#DCE8F3] p-5 shadow-xs">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <PixelStar className="w-4 h-4" />
+                {kanhaMode ? (
+                  <PixelStar className="w-4 h-4" />
+                ) : (
+                  <CheckSquare className="w-4 h-4 text-[#5A8FBC]" />
+                )}
                 <h2 className="font-pixel text-sm text-[#514D60]">
                   Today&apos;s Extra Tasks ({summary.extraTasks.length + overdueTasks.length})
                 </h2>
