@@ -38,7 +38,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
         webView.allowsBackForwardNavigationGestures = true
 
         if let url = URL(string: LIVE_URL) {
-            webView.load(URLRequest(url: url))
+            webView.load(URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30))
         }
 
         // 3. Create sleek floating window
@@ -95,7 +95,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDe
     }
 
     @objc func reloadPage() {
-        webView.reload()
+        webView.reloadFromOrigin()
         showWindow()
     }
 
