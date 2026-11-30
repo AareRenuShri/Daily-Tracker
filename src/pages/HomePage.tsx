@@ -130,39 +130,64 @@ export function HomePage({
               <div
                 className={`w-20 h-20 sm:w-24 sm:h-24 rounded-3xl border border-white flex items-center justify-center shrink-0 shadow-xs ${
                   greeting.period === 'morning'
-                    ? 'bg-gradient-to-b from-[#FEF3C7] to-[#FDE68A]'
+                    ? 'bg-[#FFF9E6]'
                     : greeting.period === 'afternoon'
-                    ? 'bg-gradient-to-b from-[#FEF9C3] to-[#FDE047]/65'
+                    ? 'bg-[#FEFCE8]'
                     : greeting.period === 'evening'
-                    ? 'bg-gradient-to-b from-[#FFE4E6] via-[#FDBA74]/60 to-[#F9A8D4]/55'
-                    : 'bg-gradient-to-b from-[#1E1B4B] to-[#312E81]'
+                    ? 'bg-[#FFF1EB]'
+                    : 'bg-[#EEF2FF]'
                 }`}
               >
                 {greeting.period === 'morning' ? (
-                  <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
-                    <circle cx="24" cy="28" r="10" fill="#F59E0B" />
-                    <circle cx="24" cy="28" r="14" fill="#FBBF24" fillOpacity="0.28" />
-                    <rect x="6" y="30" width="36" height="8" rx="4" fill="#FDBA74" />
+                  <svg viewBox="0 0 48 48" className="w-14 h-14" fill="none" aria-hidden="true">
+                    {/* Golden Sunrise Half-Sun + Horizon + Rounded Rays */}
+                    <path d="M13 32a11 11 0 0 1 22 0H13z" fill="#FBBF24" />
+                    <line x1="6" y1="33" x2="42" y2="33" stroke="#F59E0B" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="24" y1="10" x2="24" y2="15" stroke="#FBBF24" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="14" y1="14" x2="17.5" y2="17.5" stroke="#FBBF24" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="34" y1="14" x2="30.5" y2="17.5" stroke="#FBBF24" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="8" y1="23" x2="12.5" y2="25" stroke="#F59E0B" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="40" y1="23" x2="35.5" y2="25" stroke="#F59E0B" strokeWidth="2.8" strokeLinecap="round" />
                   </svg>
                 ) : greeting.period === 'afternoon' ? (
-                  <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
-                    <circle cx="24" cy="24" r="16" fill="#FDE047" fillOpacity="0.35" />
-                    <circle cx="24" cy="24" r="11" fill="#F59E0B" />
+                  <svg viewBox="0 0 48 48" className="w-14 h-14" fill="none" aria-hidden="true">
+                    {/* Bright Golden Sun + 8 Rounded Rays */}
+                    <circle cx="24" cy="24" r="9.5" fill="#FACC15" />
+                    <line x1="24" y1="6" x2="24" y2="11" stroke="#F59E0B" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="24" y1="37" x2="24" y2="42" stroke="#F59E0B" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="6" y1="24" x2="11" y2="24" stroke="#F59E0B" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="37" y1="24" x2="42" y2="24" stroke="#F59E0B" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="11.3" y1="11.3" x2="14.8" y2="14.8" stroke="#FBBF24" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="33.2" y1="33.2" x2="36.7" y2="36.7" stroke="#FBBF24" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="36.7" y1="11.3" x2="33.2" y2="14.8" stroke="#FBBF24" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="14.8" y1="33.2" x2="11.3" y2="36.7" stroke="#FBBF24" strokeWidth="2.8" strokeLinecap="round" />
                   </svg>
                 ) : greeting.period === 'evening' ? (
-                  <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
-                    <circle cx="24" cy="28" r="10" fill="#FB7185" />
-                    <circle cx="24" cy="28" r="14" fill="#F97316" fillOpacity="0.3" />
-                    <rect x="6" y="30" width="36" height="8" rx="4" fill="#C084FC" fillOpacity="0.65" />
+                  <svg viewBox="0 0 48 48" className="w-14 h-14" fill="none" aria-hidden="true">
+                    {/* Warm Tangerine-Coral Sunset Half-Sun + Horizon + Rays */}
+                    <path d="M13 32a11 11 0 0 1 22 0H13z" fill="#FB923C" />
+                    <line x1="6" y1="33" x2="42" y2="33" stroke="#EA580C" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="24" y1="10" x2="24" y2="15" stroke="#FB923C" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="14" y1="14" x2="17.5" y2="17.5" stroke="#F97316" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="34" y1="14" x2="30.5" y2="17.5" stroke="#F97316" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="8" y1="23" x2="12.5" y2="25" stroke="#EA580C" strokeWidth="2.8" strokeLinecap="round" />
+                    <line x1="40" y1="23" x2="35.5" y2="25" stroke="#EA580C" strokeWidth="2.8" strokeLinecap="round" />
                   </svg>
                 ) : (
-                  <svg viewBox="0 0 48 48" className="w-12 h-12" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" className="w-14 h-14" fill="none" aria-hidden="true">
+                    {/* Crescent Moon + Two 4-Point Sparkles */}
                     <path
-                      d="M28 12a12 12 0 1 0 10 18.6A10 10 0 0 1 28 12z"
-                      fill="#FDE68A"
+                      d="M27.5 11.5a12.5 12.5 0 1 0 10.5 19.3A10.2 10.2 0 0 1 27.5 11.5z"
+                      fill="#312E81"
                     />
-                    <circle cx="34" cy="14" r="1.8" fill="#E9D5FF" />
-                    <circle cx="38" cy="21" r="1.3" fill="#E9D5FF" />
+                    <path
+                      d="M34 11l1.2 2.8L38 15l-2.8 1.2L34 19l-1.2-2.8L30 15l2.8-1.2L34 11z"
+                      fill="#F59E0B"
+                    />
+                    <path
+                      d="M39 20l.9 2.1L42 23l-2.1.9L39 26l-.9-2.1L36 23l2.1-.9L39 20z"
+                      fill="#6366F1"
+                    />
                   </svg>
                 )}
               </div>
