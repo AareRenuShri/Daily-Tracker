@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Calendar as CalendarIcon,
@@ -52,12 +52,15 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
   const isDark = data.profile.theme === 'dark';
   const today = getTodayKey();
 
-  const [stage, setStage] = useState<'cover' | 'opening' | 'open'>('cover');
+  const [stage, setStage] = useState<'cover' | 'opening' | 'open' | 'closing-spread' | 'closing-cover'>('cover');
   const [dateKey, setDateKey] = useState<string>(today);
   const [flipDirection, setFlipDirection] = useState<'next' | 'prev' | null>(null);
   const [showIndex, setShowIndex] = useState(false);
   const [mobileSide, setMobileSide] = useState<'left' | 'right'>('right');
   const [savedPulse, setSavedPulse] = useState(false);
+
+  const bodyRef = useRef<HTMLTextAreaElement | null>(null);
+  const gratitudeRef = useRef<HTMLTextAreaElement | null>(null);
 
   // Reset to closed cover whenever the modal opens fresh
   useEffect(() => {
@@ -99,6 +102,21 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
       .sort((a, b) => b.date.localeCompare(a.date));
   }, [data.reflections]);
 
+  // Auto-grow textareas so long entries scroll smoothly within the page
+  useEffect(() => {
+    if (bodyRef.current) {
+      bodyRef.current.style.height = 'auto';
+      bodyRef.current.style.height = `${Math.max(260, bodyRef.current.scrollHeight)}px`;
+    }
+  }, [bodyValue, dateKey, stage, mobileSide]);
+
+  useEffect(() => {
+    if (gratitudeRef.current) {
+      gratitudeRef.current.style.height = 'auto';
+      gratitudeRef.current.style.height = `${Math.max(64, gratitudeRef.current.scrollHeight)}px`;
+    }
+  }, [gratitudeValue, dateKey, stage, mobileSide]);
+
   const triggerSavedPulse = () => {
     setSavedPulse(true);
     window.setTimeout(() => setSavedPulse(false), 1200);
@@ -109,7 +127,18 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
     setStage('opening');
     window.setTimeout(() => {
       setStage('open');
-    }, 540);
+    }, 500);
+  };
+
+  const handleCloseCover = () => {
+    if (stage !== 'open') return;
+    setStage('closing-spread');
+    window.setTimeout(() => {
+      setStage('closing-cover');
+      window.setTimeout(() => {
+        setStage('cover');
+      }, 500);
+    }, 260);
   };
 
   const turnPage = (dir: 'prev' | 'next') => {
@@ -172,16 +201,23 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
         <X className="w-5 h-5" />
       </button>
 
-      {/* STAGE 1 & 2: CLOSED / OPENING HARDCOVER */}
-      {stage !== 'open' && (
+      {/* STAGE 1 & 2: CLOSED / OPENING / CLOSING HARDCOVER */}
+      {(stage === 'cover' || stage === 'opening' || stage === 'closing-cover') && (
         <div className="journal-perspective flex flex-col items-center">
-          <button
-            type="button"
-            onClick={handleOpenCover}
-            className={`group relative w-[270px] sm:w-[330px] aspect-[682/1024] journal-preserve-3d focus:outline-none cursor-pointer ${
-              stage === 'opening' ? 'animate-journal-cover-open' : 'hover:-translate-y-1.5 transition-transform duration-300'
-            }`}
-          >
+          <div className="relative w-[270px] sm:w-[330px] aspect-[682/1024] journal-preserve-3d">
+            {/* Inner paper page underneath the cover (visible as cover swings open/closed!) */}
+            <div
+              className={`absolute inset-0 rounded-r-2xl rounded-l-md border shadow-xl flex flex-col justify-center items-center p-6 text-center ${
+                isDark
+                  ? 'journal-paper-night border-[#313D5B] text-[#EDE6D6]'
+                  : 'journal-paper-day border-[#DFD3BC] text-[#453D52]'
+              }`}
+            >
+              <Feather className={`w-6 h-6 mb-2 ${isDark ? 'text-[#C9A962]' : 'text-[#8B7AC9]'}`} />
+              <p className="font-journal-serif italic text-xl">{dateParts.monthDay}</p>
+              <p className="text-xs opacity-50 mt-1">{dateParts.weekday}</p>
+            </div>
+
             {/* Stacked paper thickness peeking on the right & bottom */}
             <div
               className={`absolute top-2 bottom-2 -right-2.5 w-3 rounded-r-lg border-y border-r ${
@@ -198,22 +234,43 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
               }`}
             />
 
-            {/* Main Hardcover */}
-            <div
-              className={`relative w-full h-full rounded-r-2xl rounded-l-md overflow-hidden shadow-2xl border ${
-                isDark ? 'border-[#3B4A6B]' : 'border-[#D5CBE8]'
+            {/* Swinging Front Hardcover */}
+            <button
+              type="button"
+              onClick={handleOpenCover}
+              className={`group relative w-full h-full journal-preserve-3d focus:outline-none cursor-pointer ${
+                stage === 'opening'
+                  ? 'animate-journal-cover-open'
+                  : stage === 'closing-cover'
+                  ? 'animate-journal-cover-close'
+                  : 'hover:-translate-y-1.5 transition-transform duration-300'
               }`}
             >
-              <img
-                src={coverSrc}
-                alt={isDark ? 'Night Journal Cover' : 'Day Journal Cover'}
-                className="w-full h-full object-cover block"
+              {/* Front Cover Face */}
+              <div
+                className={`absolute inset-0 journal-backface-hidden rounded-r-2xl rounded-l-md overflow-hidden shadow-2xl border ${
+                  isDark ? 'border-[#3B4A6B]' : 'border-[#D5CBE8]'
+                }`}
+              >
+                <img
+                  src={coverSrc}
+                  alt={isDark ? 'Night Journal Cover' : 'Day Journal Cover'}
+                  className="w-full h-full object-cover block"
+                />
+                {/* Spine crease highlight */}
+                <div className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
+                <div className="pointer-events-none absolute inset-y-0 left-4 w-px bg-white/20" />
+              </div>
+
+              {/* Inner Cover Back-Face (seen mid-swing!) */}
+              <div
+                className={`absolute inset-0 journal-backface-hidden rounded-l-2xl rounded-r-md border ${
+                  isDark ? 'bg-[#121829] border-[#2C3957]' : 'bg-[#EFE6D8] border-[#D8CCB8]'
+                }`}
+                style={{ transform: 'rotateY(180deg)' }}
               />
-              {/* Spine crease highlight */}
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 left-4 w-px bg-white/20" />
-            </div>
-          </button>
+            </button>
+          </div>
 
           <div className="mt-5 flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 dark:bg-[#1B2234]/90 border border-[#E7E2F7] dark:border-[#32405E] shadow-lg text-xs font-semibold text-[#514D60] dark:text-[#EDE6D6]">
             {isDark ? (
@@ -230,9 +287,13 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
         </div>
       )}
 
-      {/* STAGE 3: OPEN 3D TWO-PAGE BOOK SPREAD */}
-      {stage === 'open' && (
-        <div className="journal-perspective w-full max-w-5xl animate-journal-spread-reveal">
+      {/* STAGE 3: OPEN / CLOSING 3D TWO-PAGE BOOK SPREAD */}
+      {(stage === 'open' || stage === 'closing-spread') && (
+        <div
+          className={`journal-perspective w-full max-w-5xl ${
+            stage === 'closing-spread' ? 'animate-journal-spread-hide' : 'animate-journal-spread-reveal'
+          }`}
+        >
           {/* Outer Hardcover Frame */}
           <div
             className={`relative rounded-[24px] sm:rounded-[28px] p-2 sm:p-3.5 shadow-2xl border transition-colors ${
@@ -265,7 +326,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
 
               {/* Inner Open Pages Container */}
               <div
-                className={`relative rounded-[14px] sm:rounded-[16px] overflow-hidden border min-h-[540px] sm:min-h-[600px] max-h-[84vh] flex flex-col md:grid md:grid-cols-2 ${
+                className={`relative rounded-[14px] sm:rounded-[16px] overflow-hidden border h-[78vh] max-h-[640px] min-h-[480px] flex flex-col md:grid md:grid-cols-2 ${
                   isDark
                     ? 'journal-paper-night border-[#2A344E] text-[#EDE6D6]'
                     : 'journal-paper-day border-[#E5DAC5] text-[#453D52]'
@@ -293,7 +354,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                 >
                   <button
                     type="button"
-                    onClick={() => setStage('cover')}
+                    onClick={handleCloseCover}
                     className="inline-flex items-center gap-1 opacity-75 hover:opacity-100"
                   >
                     <BookOpen className="w-3.5 h-3.5" /> Cover
@@ -339,14 +400,14 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                 <div
                   className={`${
                     mobileSide === 'left' ? 'flex' : 'hidden md:flex'
-                  } flex-col justify-between p-5 sm:p-7 md:pr-9 overflow-y-auto`}
+                  } flex-1 min-h-0 flex-col justify-between p-5 sm:p-7 md:pr-9 overflow-y-auto journal-scroll`}
                 >
                   <div className="space-y-5">
                     {/* Top Page Controls */}
                     <div className="hidden md:flex items-center justify-between text-xs">
                       <button
                         type="button"
-                        onClick={() => setStage('cover')}
+                        onClick={handleCloseCover}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold transition-colors ${
                           isDark
                             ? 'text-[#C8BEA8] hover:bg-white/10'
@@ -513,14 +574,15 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                         Grateful For / Highlight
                       </div>
                       <textarea
-                        rows={3}
+                        ref={gratitudeRef}
+                        rows={2}
                         value={gratitudeValue}
                         onChange={(e) => {
                           updateReflection(dateKey, { journalGratitude: e.target.value });
                           triggerSavedPulse();
                         }}
                         placeholder="A warm cup of tea, a kind message, a quiet sunset..."
-                        className="journal-paper-textarea w-full resize-none text-sm leading-relaxed focus:outline-none placeholder:opacity-45"
+                        className="journal-paper-textarea w-full resize-none overflow-hidden text-sm leading-relaxed focus:outline-none placeholder:opacity-45"
                       />
                     </div>
                   </div>
@@ -549,7 +611,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                 <div
                   className={`${
                     mobileSide === 'right' ? 'flex' : 'hidden md:flex'
-                  } flex-col justify-between p-5 sm:p-7 md:pl-9 overflow-y-auto`}
+                  } flex-1 min-h-0 flex-col justify-between p-5 sm:p-7 md:pl-9 overflow-y-auto journal-scroll`}
                 >
                   <div className="flex-1 flex flex-col">
                     <div className="flex items-center justify-between mb-3">
@@ -583,6 +645,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
 
                     {/* Pure Unlined Editorial Canvas */}
                     <textarea
+                      ref={bodyRef}
                       value={bodyValue}
                       onChange={(e) => {
                         updateReflection(dateKey, {
@@ -592,7 +655,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
                         triggerSavedPulse();
                       }}
                       placeholder="Write freely... your thoughts, stories, and quiet moments belong here."
-                      className="journal-paper-textarea flex-1 min-h-[270px] sm:min-h-[340px] w-full resize-none text-[15px] leading-[1.8] focus:outline-none placeholder:opacity-40"
+                      className="journal-paper-textarea w-full resize-none overflow-hidden min-h-[260px] text-[15px] leading-[1.8] focus:outline-none placeholder:opacity-40"
                     />
                   </div>
 

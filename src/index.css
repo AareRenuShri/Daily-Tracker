@@ -671,44 +671,93 @@ html.dark ::-webkit-scrollbar-thumb {
     transform: rotateY(0deg) scale(1);
     opacity: 1;
   }
-  65% {
-    transform: rotateY(-108deg) scale(1.03);
-    opacity: 0.7;
+  55% {
+    transform: rotateY(-100deg) scale(1.02);
+    opacity: 0.92;
   }
   100% {
-    transform: rotateY(-145deg) scale(1.05);
+    transform: rotateY(-175deg) scale(1.04);
     opacity: 0;
+  }
+}
+
+@keyframes journalCoverSwingClose {
+  0% {
+    transform: rotateY(-175deg) scale(1.04);
+    opacity: 0;
+  }
+  45% {
+    transform: rotateY(-90deg) scale(1.02);
+    opacity: 0.92;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
   }
 }
 
 @keyframes journalSpreadReveal {
   0% {
     opacity: 0;
-    transform: scale(0.95) rotateX(4deg);
+    transform: scale(0.96);
   }
   100% {
     opacity: 1;
-    transform: scale(1) rotateX(0deg);
+    transform: scale(1);
+  }
+}
+
+@keyframes journalSpreadHide {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96);
   }
 }
 
 .animate-journal-flip-next {
   transform-origin: left center;
-  animation: journalFlipNext 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: journalFlipNext 580ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
 }
 
 .animate-journal-flip-prev {
   transform-origin: right center;
-  animation: journalFlipPrev 680ms cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+  animation: journalFlipPrev 580ms cubic-bezier(0.45, 0.05, 0.25, 1) forwards;
 }
 
 .animate-journal-cover-open {
   transform-origin: left center;
-  animation: journalCoverSwingOpen 580ms cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+  animation: journalCoverSwingOpen 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-journal-cover-close {
+  transform-origin: left center;
+  animation: journalCoverSwingClose 520ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 .animate-journal-spread-reveal {
-  animation: journalSpreadReveal 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: journalSpreadReveal 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-journal-spread-hide {
+  animation: journalSpreadHide 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.journal-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.journal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.journal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 122, 201, 0.28);
+  border-radius: 9999px;
+}
+html.dark .journal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 169, 98, 0.28);
 }
 
 .journal-paper-day {
