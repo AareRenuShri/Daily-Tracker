@@ -55,6 +55,12 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [dateKey, setDateKey] = useState<string>(today);
   const [flipDirection, setFlipDirection] = useState<'next' | 'prev' | null>(null);
+  const [turningSnapshot, setTurningSnapshot] = useState<{
+    weekday: string;
+    monthDay: string;
+    title: string;
+    bodySnippet: string;
+  } | null>(null);
   const [showIndex, setShowIndex] = useState(false);
   const [mobileSide, setMobileSide] = useState<'left' | 'right'>('right');
   const [savedPulse, setSavedPulse] = useState(false);
@@ -127,13 +133,19 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
     const nextDate = addDays(dateKey, dir === 'next' ? 1 : -1);
     if (nextDate > today) return;
 
+    const currentParts = formatJournalDate(dateKey);
+    setTurningSnapshot({
+      weekday: currentParts.weekday,
+      monthDay: currentParts.monthDay,
+      title: titleValue || 'Journal Page',
+      bodySnippet: bodyValue.slice(0, 260),
+    });
     setFlipDirection(dir);
-    window.setTimeout(() => {
-      setDateKey(nextDate);
-    }, 300);
+    setDateKey(nextDate);
     window.setTimeout(() => {
       setFlipDirection(null);
-    }, 640);
+      setTurningSnapshot(null);
+    }, 680);
   };
 
   const jumpToDate = (target: string) => {
@@ -142,14 +154,20 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
       return;
     }
     const dir = target > dateKey ? 'next' : 'prev';
+    const currentParts = formatJournalDate(dateKey);
     setShowIndex(false);
+    setTurningSnapshot({
+      weekday: currentParts.weekday,
+      monthDay: currentParts.monthDay,
+      title: titleValue || 'Journal Page',
+      bodySnippet: bodyValue.slice(0, 260),
+    });
     setFlipDirection(dir);
-    window.setTimeout(() => {
-      setDateKey(target);
-    }, 300);
+    setDateKey(target);
     window.setTimeout(() => {
       setFlipDirection(null);
-    }, 640);
+      setTurningSnapshot(null);
+    }, 680);
   };
 
   const cyclePrompt = () => {
@@ -639,43 +657,71 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
           </div>
 
           {/* 3D INNER PAGE-TURN LEAF OVERLAY (Earlier Day / Next Day) */}
-          {flipDirection && isOpen && (
-            <div
-              className={`hidden md:block pointer-events-none absolute inset-y-2.5 w-[calc(50%-10px)] z-30 journal-preserve-3d ${
-                flipDirection === 'next'
-                  ? 'right-2.5 animate-journal-flip-next'
-                  : 'left-2.5 animate-journal-flip-prev'
-              }`}
-            >
+          {flipDirection && isOpen && turningSnapshot && (
+            <>
+              {/* Soft Cast Shadow Underneath Turning Page */}
               <div
-                className={`absolute inset-0 journal-backface-hidden rounded-r-[14px] ${
-                  isDark ? 'journal-paper-night' : 'journal-paper-day'
+                className={`pointer-events-none absolute inset-y-2.5 w-[calc(100%-20px)] md:w-[calc(50%-10px)] z-20 rounded-xl animate-journal-under-shadow ${
+                  flipDirection === 'next' ? 'right-2.5 bg-black/25' : 'left-2.5 bg-black/25'
+                }`}
+              />
+              <div
+                className={`pointer-events-none absolute inset-y-2.5 w-[calc(100%-20px)] md:w-[calc(50%-10px)] z-30 journal-preserve-3d ${
+                  flipDirection === 'next'
+                    ? 'right-2.5 animate-journal-flip-next'
+                    : 'left-2.5 animate-journal-flip-prev'
                 }`}
               >
+                {/* Front Face of Turning Leaf (shows outgoing page content!) */}
                 <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      flipDirection === 'next'
-                        ? 'linear-gradient(to right, rgba(0,0,0,0.10), transparent 24%, rgba(0,0,0,0.05))'
-                        : 'linear-gradient(to left, rgba(0,0,0,0.10), transparent 24%, rgba(0,0,0,0.05))',
-                  }}
-                />
-              </div>
-              <div
-                className={`absolute inset-0 journal-backface-hidden rounded-l-[14px] ${
-                  isDark ? 'journal-paper-night' : 'journal-paper-day'
-                }`}
-                style={{ transform: 'rotateY(180deg)' }}
-              >
+                  className={`absolute inset-0 journal-backface-hidden rounded-r-[14px] p-6 sm:p-8 overflow-hidden border ${
+                    isDark
+                      ? 'journal-paper-night border-[#2A344E] text-[#EDE6D6]'
+                      : 'journal-paper-day border-[#E5DAC5] text-[#453D52]'
+                  }`}
+                >
+                  <div className="text-[11px] uppercase tracking-[0.2em] font-bold opacity-60">
+                    {turningSnapshot.weekday} · {turningSnapshot.monthDay}
+                  </div>
+                  <div className="font-journal-serif text-2xl font-semibold mt-2 opacity-90">
+                    {turningSnapshot.title}
+                  </div>
+                  {turningSnapshot.bodySnippet && (
+                    <p className="text-sm leading-relaxed mt-3 opacity-65 line-clamp-6">
+                      {turningSnapshot.bodySnippet}
+                    </p>
+                  )}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background:
+                        flipDirection === 'next'
+                          ? 'linear-gradient(to right, rgba(0,0,0,0.12), transparent 24%, rgba(255,255,255,0.06) 80%, rgba(0,0,0,0.08))'
+                          : 'linear-gradient(to left, rgba(0,0,0,0.12), transparent 24%, rgba(255,255,255,0.06) 80%, rgba(0,0,0,0.08))',
+                    }}
+                  />
+                </div>
+                {/* Back Face of Turning Leaf */}
                 <div
-                  className="absolute inset-0"
-                  style={{
-                    background: 'linear-gradient(to left, rgba(0,0,0,0.10), transparent 24%)',
-                  }}
-                />
+                  className={`absolute inset-0 journal-backface-hidden rounded-l-[14px] p-6 sm:p-8 overflow-hidden border ${
+                    isDark
+                      ? 'journal-paper-night border-[#2A344E] text-[#EDE6D6]'
+                      : 'journal-paper-day border-[#E5DAC5] text-[#453D52]'
+                  }`}
+                  style={{ transform: 'rotateY(180deg)' }}
+                >
+                  <div className="h-full flex items-center justify-center opacity-20">
+                    <Feather className="w-8 h-8" />
+                  </div>
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background: 'linear-gradient(to left, rgba(0,0,0,0.12), transparent 26%)',
+                    }}
+                  />
+                </div>
               </div>
-            </div>
+            </>
           )}
         </div>
 
