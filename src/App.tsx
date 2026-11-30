@@ -94,7 +94,7 @@ function AppShell() {
   return (
     <div className="min-h-screen bg-[#FFFDF8] text-[#514D60] flex flex-col lg:flex-row">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-[#EFEBF9] bg-[#FAF8FF] p-5 justify-between sticky top-0 h-screen">
+      <aside className="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 border-r border-[#EFEBF9] bg-[#FAF8FF] p-4 justify-between sticky top-0 h-screen">
         <div>
           <div className="flex items-center gap-3 px-2 mb-3">
             <button
@@ -124,7 +124,7 @@ function AppShell() {
           </div>
 
           {/* Tiny Level & Nickname badge under Title */}
-          <div className="mb-4 px-3 py-2.5 rounded-2xl bg-white/85 border border-[#E7E2F7]">
+          <div className="mb-3 px-3 py-2 rounded-2xl bg-white/85 border border-[#E7E2F7]">
             <div className="flex items-center gap-2.5">
               {kanhaMode ? (
                 <PixelPeacockFeather className="w-9 h-9" />
@@ -149,7 +149,7 @@ function AppShell() {
             </div>
           </div>
 
-          <nav className="space-y-1.5">
+          <nav className="space-y-1">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = page === item.id;
@@ -157,7 +157,7 @@ function AppShell() {
                 <button
                   key={item.id}
                   onClick={() => setPage(item.id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold transition-all ${
+                  className={`w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl text-sm font-bold transition-all ${
                     active
                       ? 'bg-[#DCD6F7] text-[#514D60] shadow-xs'
                       : 'text-[#7E7991] hover:bg-[#EFEBF9]/70 hover:text-[#514D60]'
@@ -173,7 +173,7 @@ function AppShell() {
 
         {/* Sidebar Bottom Card: Portrait in Kanha Mode only */}
         {kanhaMode && (
-          <div className="mt-4">
+          <div className="mt-2 pb-1">
             <div
               className={`rounded-2xl overflow-hidden border-2 shadow-xs ${
                 isDark ? 'border-[#2A9D8F]/50' : 'border-[#E9C46A]/65'
