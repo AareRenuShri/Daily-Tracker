@@ -256,9 +256,17 @@ export function stopFluteLoop(): void {
   }
 }
 
-export function playKanhaGiggle(variant: number): void {
+export async function playKanhaGiggle(variant: number): Promise<void> {
   const ctx = getAudioContext();
   if (!ctx) return;
+
+  if (ctx.state === 'suspended') {
+    try {
+      await ctx.resume();
+    } catch {
+      // ignore resume errors
+    }
+  }
 
   const now = ctx.currentTime + 0.02;
   const mode = variant % 3;
@@ -277,7 +285,7 @@ export function playKanhaGiggle(variant: number): void {
       osc.frequency.setValueAtTime(c.f1, now + c.t);
       osc.frequency.exponentialRampToValueAtTime(c.f2, now + c.t + c.d * 0.7);
       g.gain.setValueAtTime(0.001, now + c.t);
-      g.gain.linearRampToValueAtTime(0.14, now + c.t + 0.02);
+      g.gain.linearRampToValueAtTime(0.28, now + c.t + 0.02);
       g.gain.exponentialRampToValueAtTime(0.001, now + c.t + c.d);
       osc.connect(g);
       g.connect(ctx.destination);
@@ -292,7 +300,7 @@ export function playKanhaGiggle(variant: number): void {
     osc.frequency.exponentialRampToValueAtTime(680, now + 0.14);
     osc.frequency.exponentialRampToValueAtTime(440, now + 0.48);
     g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.15, now + 0.08);
+    g.gain.linearRampToValueAtTime(0.30, now + 0.08);
     g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
     osc.connect(g);
     g.connect(ctx.destination);
@@ -310,7 +318,7 @@ export function playKanhaGiggle(variant: number): void {
       osc.type = 'sine';
       osc.frequency.setValueAtTime(n.f, now + n.t);
       g.gain.setValueAtTime(0.001, now + n.t);
-      g.gain.linearRampToValueAtTime(0.13, now + n.t + 0.02);
+      g.gain.linearRampToValueAtTime(0.28, now + n.t + 0.02);
       g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
       osc.connect(g);
       g.connect(ctx.destination);
