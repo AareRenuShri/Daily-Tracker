@@ -256,74 +256,74 @@ export function stopFluteLoop(): void {
   }
 }
 
-export async function playKanhaGiggle(variant: number): Promise<void> {
+export function playKanhaGiggle(variant: number): void {
   const ctx = getAudioContext();
   if (!ctx) return;
 
+  const trigger = () => {
+    const now = ctx.currentTime + 0.02;
+    const mode = variant % 3;
+
+    if (mode === 0) {
+      const chirps = [
+        { f1: 620, f2: 880, t: 0.0, d: 0.12 },
+        { f1: 700, f2: 960, t: 0.13, d: 0.12 },
+        { f1: 780, f2: 1060, t: 0.26, d: 0.13 },
+        { f1: 860, f2: 1200, t: 0.40, d: 0.18 },
+      ];
+      for (const c of chirps) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(c.f1, now + c.t);
+        osc.frequency.exponentialRampToValueAtTime(c.f2, now + c.t + c.d * 0.7);
+        g.gain.setValueAtTime(0.001, now + c.t);
+        g.gain.linearRampToValueAtTime(0.36, now + c.t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + c.t + c.d);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now + c.t);
+        osc.stop(now + c.t + c.d + 0.02);
+      }
+    } else if (mode === 1) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(720, now + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(460, now + 0.48);
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.38, now + 0.06);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.52);
+    } else {
+      const notes = [
+        { f: 780, t: 0.0, d: 0.14 },
+        { f: 980, t: 0.14, d: 0.16 },
+        { f: 1175, t: 0.30, d: 0.24 },
+      ];
+      for (const n of notes) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(n.f, now + n.t);
+        g.gain.setValueAtTime(0.001, now + n.t);
+        g.gain.linearRampToValueAtTime(0.35, now + n.t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+        osc.connect(g);
+        g.connect(ctx.destination);
+        osc.start(now + n.t);
+        osc.stop(now + n.t + n.d + 0.02);
+      }
+    }
+  };
+
   if (ctx.state === 'suspended') {
-    try {
-      await ctx.resume();
-    } catch {
-      // ignore resume errors
-    }
-  }
-
-  const now = ctx.currentTime + 0.02;
-  const mode = variant % 3;
-
-  if (mode === 0) {
-    const chirps = [
-      { f1: 620, f2: 860, t: 0.0, d: 0.11 },
-      { f1: 680, f2: 940, t: 0.13, d: 0.11 },
-      { f1: 740, f2: 1020, t: 0.26, d: 0.12 },
-      { f1: 820, f2: 1150, t: 0.40, d: 0.16 },
-    ];
-    for (const c of chirps) {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(c.f1, now + c.t);
-      osc.frequency.exponentialRampToValueAtTime(c.f2, now + c.t + c.d * 0.7);
-      g.gain.setValueAtTime(0.001, now + c.t);
-      g.gain.linearRampToValueAtTime(0.28, now + c.t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, now + c.t + c.d);
-      osc.connect(g);
-      g.connect(ctx.destination);
-      osc.start(now + c.t);
-      osc.stop(now + c.t + c.d + 0.02);
-    }
-  } else if (mode === 1) {
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(520, now);
-    osc.frequency.exponentialRampToValueAtTime(680, now + 0.14);
-    osc.frequency.exponentialRampToValueAtTime(440, now + 0.48);
-    g.gain.setValueAtTime(0.001, now);
-    g.gain.linearRampToValueAtTime(0.30, now + 0.08);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
-    osc.connect(g);
-    g.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.52);
+    ctx.resume().then(trigger).catch(() => {});
   } else {
-    const notes = [
-      { f: 780, t: 0.0, d: 0.13 },
-      { f: 980, t: 0.14, d: 0.15 },
-      { f: 1175, t: 0.30, d: 0.22 },
-    ];
-    for (const n of notes) {
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(n.f, now + n.t);
-      g.gain.setValueAtTime(0.001, now + n.t);
-      g.gain.linearRampToValueAtTime(0.28, now + n.t + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-      osc.connect(g);
-      g.connect(ctx.destination);
-      osc.start(now + n.t);
-      osc.stop(now + n.t + n.d + 0.02);
-    }
+    trigger();
   }
 }
