@@ -69,12 +69,14 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
 
   const bookElRef = useRef<HTMLDivElement | null>(null);
   const pageFlipRef = useRef<PageFlip | null>(null);
+  const cascadeTargetRef = useRef<number | null>(null);
 
   const [currentPage, setCurrentPage] = useState(0);
   const [showIndex, setShowIndex] = useState(false);
   const [savedPulse, setSavedPulse] = useState(false);
 
   const dates = useMemo(() => buildDateRange(startDate, today), [startDate, today]);
+  const INTRO_PAGES = 4; // Pages 1-2: Title endpaper, Pages 3-4: Epigraph endpaper
 
   const savedDates = useMemo(() => {
     return Object.values(data.reflections)
@@ -112,20 +114,46 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
       showCover: true,
       usePortrait: true,
       useMouseEvents: false,
-      flippingTime: 850,
+      flippingTime: 650,
       mobileScrollSupport: false,
     });
 
     pf.loadFromHTML(pageEls);
-    pf.on('flip', (e: { data?: number }) => {
+    pf.on('flip', (e: { data?: number | string }) => {
       if (typeof e.data === 'number') {
         setCurrentPage(e.data);
+      }
+    });
+
+    pf.on('changeState', (e: { data?: number | string }) => {
+      if (e.data !== 'read' || cascadeTargetRef.current === null) return;
+      const target = cascadeTargetRef.current;
+      const cur = pf.getCurrentPageIndex();
+
+      if (cur < target) {
+        if (target - cur > 6) {
+          pf.turnToPage(target - 4);
+        }
+        window.setTimeout(() => {
+          pf.flipNext('bottom');
+        }, 25);
+      } else if (cur > target) {
+        if (cur - target > 6) {
+          pf.turnToPage(target + 4);
+        }
+        window.setTimeout(() => {
+          pf.flipPrev('top');
+        }, 25);
+      } else {
+        cascadeTargetRef.current = null;
+        pf.getSettings().flippingTime = 650;
       }
     });
 
     pageFlipRef.current = pf;
 
     return () => {
+      cascadeTargetRef.current = null;
       try {
         pf.destroy();
       } catch {
@@ -153,34 +181,50 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
   const handleOpenCover = () => {
     const pf = pageFlipRef.current;
     if (!pf) return;
-    // Flip straight to Today's spread (or Day 1 if only 1 day)
-    const todayLeftIndex = Math.max(1, (dates.length - 1) * 2 + 1);
-    if (dates.length === 1) {
-      pf.flipNext('bottom');
-    } else {
-      pf.flip(todayLeftIndex, 'bottom');
-    }
+    const todayLeftIndex = 1 + INTRO_PAGES + (dates.length - 1) * 2;
+    cascadeTargetRef.current = todayLeftIndex;
+    pf.getSettings().flippingTime = 240;
+    pf.flipNext('bottom');
   };
 
   const handleCloseCover = () => {
+    const pf = pageFlipRef.current;
     setShowIndex(false);
-    pageFlipRef.current?.flip(0, 'top');
+    if (!pf) return;
+    cascadeTargetRef.current = 0;
+    pf.getSettings().flippingTime = 220;
+    if (pf.getCurrentPageIndex() > 6) {
+      pf.turnToPage(5);
+    }
+    pf.flipPrev('top');
   };
 
   const handleFlipPrev = () => {
-    pageFlipRef.current?.flipPrev('bottom');
+    cascadeTargetRef.current = null;
+    if (pageFlipRef.current) {
+      pageFlipRef.current.getSettings().flippingTime = 650;
+      pageFlipRef.current.flipPrev('bottom');
+    }
   };
 
   const handleFlipNext = () => {
-    pageFlipRef.current?.flipNext('bottom');
+    cascadeTargetRef.current = null;
+    if (pageFlipRef.current) {
+      pageFlipRef.current.getSettings().flippingTime = 650;
+      pageFlipRef.current.flipNext('bottom');
+    }
   };
 
   const jumpToDate = (targetDate: string) => {
     setShowIndex(false);
     const idx = dates.indexOf(targetDate);
     if (idx === -1) return;
-    const targetPage = idx * 2 + 1;
-    pageFlipRef.current?.flip(targetPage, 'bottom');
+    cascadeTargetRef.current = null;
+    if (pageFlipRef.current) {
+      pageFlipRef.current.getSettings().flippingTime = 650;
+      const targetPage = 1 + INTRO_PAGES + idx * 2;
+      pageFlipRef.current.flip(targetPage, 'bottom');
+    }
   };
 
   if (!open) return null;
@@ -237,6 +281,62 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
               <div className="pointer-events-none absolute inset-y-0 left-0 w-6 bg-gradient-to-r from-black/35 via-black/10 to-transparent" />
               <div className="pointer-events-none absolute inset-y-0 left-4 w-px bg-white/25" />
             </button>
+          </div>
+
+          {/* PAGE 1 & 2: INSIDE COVER + KEEPSAKE TITLE ENDPAPER */}
+          <div className="stf-journal-page">
+            <div
+              className={`h-full w-full flex flex-col justify-center items-center p-8 text-center border-r ${
+                isDark
+                  ? 'bg-[#121829] border-[#2A344E] text-[#C9A962]'
+                  : 'bg-[#F3ECE0] border-[#E5DAC5] text-[#6F5BBF]'
+              }`}
+            >
+              <div className="w-14 h-px bg-current opacity-35 mb-4" />
+              <p className="font-journal-cursive text-2xl opacity-75">Keepsake Edition</p>
+              <div className="w-14 h-px bg-current opacity-35 mt-4" />
+            </div>
+          </div>
+
+          <div className="stf-journal-page">
+            <div
+              className={`h-full w-full flex flex-col justify-center items-center p-8 text-center ${
+                isDark ? 'journal-paper-night text-[#EDE6D6]' : 'journal-paper-day text-[#453D52]'
+              }`}
+            >
+              <span className="text-[11px] uppercase tracking-[0.25em] font-bold opacity-55">
+                This Journal Belongs To
+              </span>
+              <h3 className="font-journal-cursive text-5xl font-normal mt-3 mb-4">
+                {data.profile.name || 'y/n'}
+              </h3>
+              <p className="font-journal-cursive text-xl opacity-60">Qwest</p>
+            </div>
+          </div>
+
+          {/* PAGE 3 & 4: QUIET EPIGRAPH SPREAD */}
+          <div className="stf-journal-page">
+            <div
+              className={`h-full w-full flex flex-col justify-center items-center p-8 text-center border-r ${
+                isDark
+                  ? 'journal-paper-night border-[#2A344E] text-[#EDE6D6]'
+                  : 'journal-paper-day border-[#E5DAC5] text-[#453D52]'
+              }`}
+            >
+              <p className="font-journal-cursive text-2xl opacity-55 max-w-xs leading-relaxed">
+                “Every day holds a small story worth keeping.”
+              </p>
+            </div>
+          </div>
+
+          <div className="stf-journal-page">
+            <div
+              className={`h-full w-full flex flex-col justify-center items-center p-8 text-center ${
+                isDark ? 'journal-paper-night text-[#EDE6D6]' : 'journal-paper-day text-[#453D52]'
+              }`}
+            >
+              <BookOpen className="w-6 h-6 opacity-30" />
+            </div>
           </div>
 
           {/* INNER PAGES: 2 PAGES PER DAY (startDate .. today) */}
