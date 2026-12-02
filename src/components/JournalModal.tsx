@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { getDailySakhiQuote } from '../data/kanhaAssets';
 import { MoodType } from '../types';
 import { addDays, getTodayKey } from '../utils/dateUtils';
 
@@ -36,6 +37,29 @@ const JOURNAL_PROMPTS = [
   'What gave you energy today, and what drained it?',
   'What is one kind thing you can tell yourself tonight?',
 ];
+
+const DAILY_JOURNAL_QUOTES = [
+  'Small, quiet steps every day build a life you are proud to look back on.',
+  'Be gentle with yourself today — growth often happens in the quietest moments.',
+  'You do not have to finish everything today; just begin with one honest step.',
+  'Every morning brings a fresh blank page waiting for your story.',
+  'Peace is found when you slow down enough to notice the good already here.',
+  'Consistency is simply showing up for yourself with kindness, one day at a time.',
+  'Let today be softer than yesterday and brighter than you expected.',
+  'Your calm focus is stronger than any distraction.',
+  'Little joys remembered on paper become treasures you can revisit forever.',
+  'Trust the pace you are moving at; even steady rivers reach the sea.',
+  'Give your best to what matters today, and let the rest wait peacefully.',
+  'Gratitude turns ordinary days into memories worth keeping.',
+  'A rested mind and a hopeful heart can carry you through anything.',
+  'Celebrate the small wins — they are the quiet architecture of big dreams.',
+];
+
+function getDailyJournalQuote(dateKey: string): string {
+  const [y, m, d] = dateKey.split('-').map(Number);
+  const daySeed = y * 372 + m * 31 + d;
+  return DAILY_JOURNAL_QUOTES[daySeed % DAILY_JOURNAL_QUOTES.length];
+}
 
 function formatJournalDate(dateKey: string): { weekday: string; monthDay: string; year: string } {
   const [y, m, d] = dateKey.split('-').map(Number);
@@ -70,6 +94,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
   const bookElRef = useRef<HTMLDivElement | null>(null);
   const pageFlipRef = useRef<PageFlip | null>(null);
   const cascadeTargetRef = useRef<number | null>(null);
+  const openTimerRef = useRef<number | null>(null);
 
   const [currentPage, setCurrentPage] = useState(0);
   const [showIndex, setShowIndex] = useState(false);
@@ -154,6 +179,10 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
 
     return () => {
       cascadeTargetRef.current = null;
+      if (openTimerRef.current) {
+        window.clearTimeout(openTimerRef.current);
+        openTimerRef.current = null;
+      }
       try {
         pf.destroy();
       } catch {
@@ -178,18 +207,43 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
     window.setTimeout(() => setSavedPulse(false), 1200);
   };
 
-  const handleOpenCover = () => {
+  const startCascadeToToday = () => {
     const pf = pageFlipRef.current;
     if (!pf) return;
+    if (openTimerRef.current) {
+      window.clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
     const todayLeftIndex = 1 + INTRO_PAGES + (dates.length - 1) * 2;
     cascadeTargetRef.current = todayLeftIndex;
     pf.getSettings().flippingTime = 240;
     pf.flipNext('bottom');
   };
 
+  const handleOpenCover = () => {
+    const pf = pageFlipRef.current;
+    if (!pf) return;
+    if (openTimerRef.current) {
+      window.clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
+    cascadeTargetRef.current = null;
+    pf.getSettings().flippingTime = 520;
+    pf.flipNext('bottom');
+
+    // Pause on the Starting Page (name + daily quote) before cascading to Today
+    openTimerRef.current = window.setTimeout(() => {
+      startCascadeToToday();
+    }, 1550);
+  };
+
   const handleCloseCover = () => {
     const pf = pageFlipRef.current;
     setShowIndex(false);
+    if (openTimerRef.current) {
+      window.clearTimeout(openTimerRef.current);
+      openTimerRef.current = null;
+    }
     if (!pf) return;
     cascadeTargetRef.current = 0;
     pf.getSettings().flippingTime = 220;
@@ -283,7 +337,7 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
             </button>
           </div>
 
-          {/* PAGE 1 & 2: INSIDE COVER + KEEPSAKE TITLE ENDPAPER */}
+          {/* PAGE 1 & 2: INSIDE COVER + STARTING PAGE (Name & Daily Quote) */}
           <div className="stf-journal-page">
             <div
               className={`h-full w-full flex flex-col justify-center items-center p-8 text-center border-r ${
@@ -293,24 +347,45 @@ export function JournalModal({ open, onClose }: JournalModalProps) {
               }`}
             >
               <div className="w-14 h-px bg-current opacity-35 mb-4" />
-              <p className="font-journal-cursive text-2xl opacity-75">Keepsake Edition</p>
+              <p className="font-journal-cursive text-3xl opacity-80">Keepsake Edition</p>
+              <p className="text-[11px] uppercase tracking-[0.2em] font-semibold opacity-55 mt-2">
+                {formatJournalDate(today).weekday} · {formatJournalDate(today).monthDay}
+              </p>
               <div className="w-14 h-px bg-current opacity-35 mt-4" />
             </div>
           </div>
 
           <div className="stf-journal-page">
             <div
-              className={`h-full w-full flex flex-col justify-center items-center p-8 text-center ${
+              className={`h-full w-full flex flex-col justify-center items-center p-7 sm:p-9 text-center ${
                 isDark ? 'journal-paper-night text-[#EDE6D6]' : 'journal-paper-day text-[#453D52]'
               }`}
             >
               <span className="text-[11px] uppercase tracking-[0.25em] font-bold opacity-55">
                 This Journal Belongs To
               </span>
-              <h3 className="font-journal-cursive text-5xl font-normal mt-3 mb-4">
+              <h3 className="font-journal-cursive text-5xl font-normal mt-2 mb-4">
                 {data.profile.name || 'y/n'}
               </h3>
-              <p className="font-journal-cursive text-xl opacity-60">Qwest</p>
+              <div
+                className={`w-20 h-px mb-5 ${
+                  isDark ? 'bg-[#C9A962]/45' : 'bg-[#B8A7E5]'
+                }`}
+              />
+              <p className="font-journal-cursive text-2xl leading-relaxed opacity-85 max-w-xs">
+                “{kanhaMode ? getDailySakhiQuote(today) : getDailyJournalQuote(today)}”
+              </p>
+              <button
+                type="button"
+                onClick={startCascadeToToday}
+                className={`mt-6 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold transition-colors ${
+                  isDark
+                    ? 'bg-[#26324F] text-[#E5C16C] hover:bg-[#314064]'
+                    : 'bg-[#EDE6FA] text-[#6F5BBF] hover:bg-[#E1D6F7]'
+                }`}
+              >
+                Today&apos;s Page <ChevronRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
 
